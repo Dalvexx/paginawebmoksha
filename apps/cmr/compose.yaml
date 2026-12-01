@@ -1,0 +1,95 @@
+name: moksha-crm
+
+services:
+  db:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-moksha_crm}
+      MYSQL_ROOT_PASSWORD_FILE: /run/secrets/mysql_root_password
+      MYSQL_ROOT_HOST: "%"
+      TZ: America/Bogota
+    command: ["--mysqlx=0"]
+    secrets: [mysql_root_password]
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks: [private]
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=$$(cat /run/secrets/mysql_root_password) mysql -h 127.0.0.1 -u root -e 'SELECT 1' >/dev/null 2>&1"]
+      interval: 10s
+      timeout: 5s
+      retries: 18
+      start_period: 45s
+    security_opt: ["no-new-privileges:true"]
+
+  installer:
+    build: .
+    profiles: [setup]
+    restart: "no"
+    environment:
+      MOKSHA_DB: mysql
+      MOKSHA_DATA_DIR: /app/data
+      MYSQL_HOST: db
+      MYSQL_PORT: "3306"
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-moksha_crm}
+      MYSQL_USER: root
+      MYSQL_PASSWORD_FILE: /run/secrets/mysql_root_password
+      MOKSHA_RUNTIME_USER: ${MOKSHA_RUNTIME_USER:-moksha_app}
+      MOKSHA_RUNTIME_PASSWORD_FILE: /run/secrets/mysql_app_password
+    secrets: [mysql_root_password, mysql_app_password]
+    volumes:
+      - app_data:/app/data
+    networks:
+      private:
+    depends_on:
+      db: {condition: service_healthy}
+    command: ["sh", "-c", "node scripts/mysql-init.mjs --no-demo && node scripts/vps-grant.mjs"]
+    security_opt: ["no-new-privileges:true"]
+
+  app:
+    build: .
+    restart: unless-stopped
+    init: true
+    environment:
+      MOKSHA_DB: mysql
+      MOKSHA_DATA_DIR: /app/data
+      MOKSHA_LISTEN_HOST: 0.0.0.0
+      MOKSHA_PUBLIC_ORIGIN: ${MOKSHA_PUBLIC_ORIGIN:-}
+      MOKSHA_SETUP_DISABLED: "1"
+      PORT: "4310"
+      MYSQL_HOST: db
+      MYSQL_PORT: "3306"
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-moksha_crm}
+      MYSQL_USER: ${MOKSHA_RUNTIME_USER:-moksha_app}
+      MYSQL_PASSWORD_FILE: /run/secrets/mysql_app_password
+    secrets: [mysql_app_password]
+    volumes:
+      - app_data:/app/data
+    ports:
+      - "127.0.0.1:${MOKSHA_HOST_PORT:-4310}:4310"
+    networks:
+      private:
+    depends_on:
+      db: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:4310/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+    read_only: true
+    tmpfs: [/tmp]
+    security_opt: ["no-new-privileges:true"]
+
+secrets:
+  mysql_root_password:
+    file: ./deploy/vps/secrets/mysql-root-password
+  mysql_app_password:
+    file: ./deploy/vps/secrets/mysql-app-password
+
+volumes:
+  mysql_data:
+  app_data:
+
+networks:
+  private:

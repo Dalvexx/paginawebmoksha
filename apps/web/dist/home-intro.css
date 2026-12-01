@@ -1,0 +1,15 @@
+/* A quiet opening; content remains usable when scripts or assets fail. */
+.home-intro{display:none;position:fixed;inset:0;z-index:1000;pointer-events:none;overflow:hidden}
+.home-intro-pending .home-intro{display:block}
+.home-intro__veil{position:absolute;inset:0;background:#090909}
+.home-intro__logo{position:absolute;left:50%;top:50%;width:132px;height:132px;object-fit:contain;margin:-66px 0 0 -66px;transform-origin:center;animation:intro-logo-appear .45s ease both}
+.home-intro__pulse{position:absolute;left:50%;top:50%;width:174px;height:174px;margin:-87px;border:1px solid #ffc70029;border-radius:50%;animation:intro-ring 2s ease-in-out infinite;transition:opacity .25s}
+.home-intro.is-ready .home-intro__pulse{opacity:0;animation:none}
+.home-intro-pending{overflow:hidden;background:#090909;scrollbar-gutter:stable}
+.home-intro-pending .site-header .centered-brand img{visibility:hidden}
+.home-intro-pending:not(.home-intro-revealing) .moksha-hero-content>*,.home-intro-pending:not(.home-intro-revealing) .home-photo-ribbon{opacity:0}
+.moksha-hero.hero-fallback::before{background-image:linear-gradient(125deg,#22251e,#141714 55%,#343126)}
+@keyframes intro-logo-appear{from{opacity:0}to{opacity:1}}
+@keyframes intro-ring{0%,100%{opacity:.2}50%{opacity:.65}}
+@media(max-width:700px){.home-intro__logo{width:108px;height:108px;margin:-54px 0 0 -54px}.home-intro__pulse{width:144px;height:144px;margin:-72px}}
+@media(prefers-reduced-motion:reduce){.home-intro-pending .home-intro{display:none}.home-intro-pending{overflow:auto}.home-intro-pending .site-header .centered-brand img{visibility:visible}.home-intro-pending .moksha-hero-content>*,.home-intro-pending .home-photo-ribbon{opacity:1}}

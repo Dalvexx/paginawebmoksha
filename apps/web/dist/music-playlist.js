@@ -1,0 +1,10 @@
+export const mokshaPlaylist = {
+  url:'https://open.spotify.com/playlist/4gefbaJ0XzXtoLNPjpIphp',
+  cover:'/assets/music/moksha-playlist.webp',
+  title:'Música medicina',
+};
+const spotifyIcon='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24ZM5.3 7.4c4.4-1.3 9.4-.9 13.5 1.3a.9.9 0 0 1-.8 1.6C14.3 8.3 9.9 8 5.8 9.1a.9.9 0 0 1-.5-1.7Zm.6 4c3.8-1.1 8.3-.7 11.7 1.2a.8.8 0 0 1-.8 1.4c-3-1.7-7-2-10.5-1a.8.8 0 0 1-.4-1.6Zm.6 3.8c3.3-.8 6.9-.6 9.8.9a.7.7 0 0 1-.6 1.2c-2.6-1.3-5.7-1.5-8.9-.8a.7.7 0 0 1-.3-1.3Z"/></svg>';
+const cover=()=>`<img src="${mokshaPlaylist.cover}" alt="Portada de la playlist Música medicina de Moksha en Spotify" width="300" height="300" loading="lazy" decoding="async">`;
+const cta=(label)=>`<a class="moksha-pill music-playlist-cta" href="${mokshaPlaylist.url}" target="_blank" rel="noopener noreferrer">${spotifyIcon}<span>${label}</span><span aria-hidden="true">↗</span></a>`;
+export function playlistCard(){return `<aside class="music-playlist-card" aria-label="Playlist de Moksha">${cover()}<div><p class="music-playlist-kicker">DE NUESTROS ENCUENTROS A TU ESCUCHA</p><h2>La música que nos acompaña.</h2><p>Nuestra selección de música medicina, reunida en una playlist para seguir escuchando.</p></div>${cta('Escuchar playlist')}</aside>`;}
+export function playlistFeature(){return `<section class="music-playlist-feature" aria-labelledby="playlist-title"><div class="music-playlist-feature-art">${cover()}<span>${spotifyIcon} Una selección de Moksha</span></div><div class="music-playlist-feature-copy"><p class="eyebrow">MOKSHA / ESCUCHA</p><h2 id="playlist-title">Hay canciones que se quedan contigo.</h2><p>Reunimos las voces y los cantos que acompañan nuestros encuentros con medicinas ancestrales y nuestros procesos terapéuticos.</p><p>Esta playlist es una invitación a escuchar con calma, descubrir a sus intérpretes y volver a las canciones que resonaron contigo. Un espacio para seguir explorando, también fuera del encuentro.</p>${cta('Escuchar en Spotify')}<small>Gratuita para explorar en Spotify · Música medicina</small></div></section>`;}

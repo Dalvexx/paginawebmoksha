@@ -1,0 +1,10 @@
+services:
+  app:
+    networks:
+      proxy:
+        aliases: [moksha-crm]
+
+networks:
+  proxy:
+    external: true
+    name: ${MOKSHA_PROXY_NETWORK}

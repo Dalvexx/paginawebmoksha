@@ -1,0 +1,1 @@
+export const config = { name:'Moksha', whatsapp:'573113970708', youtube:'https://www.youtube.com/@MeditaconMoksha', location:'Villavicencio, Colombia', timezone:'America/Bogota', logo:'/assets/isotipo-amarillo.lossless.webp', brandYellow:'#FFC700', brandDark:'#202020', review:true };

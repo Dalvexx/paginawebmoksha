@@ -1,0 +1,401 @@
+{
+  "version": 1,
+  "collected_on": "2026-11-05",
+  "timezone": "America/Bogota",
+  "collection": "Comentarios reales aportados por el usuario",
+  "attribution_policy": "El usuario confirmó usar los @ de Instagram como atribución; no completar nombres reales por inferencia.",
+  "source_access": "El enlace de Instagram fue aportado por el usuario. La consulta web fue limitada por Instagram; las capturas son la fuente de transcripción.",
+  "transcription_note": "Se conserva la redacción y la puntuación visibles. Los saltos de línea de la interfaz se normalizaron como espacios. La captura original es la referencia para los emojis y sus variantes de tono.",
+  "usage_notes": [
+    "Son testimonios aportados por el usuario, distintos de los testimonios ilustrativos del diseño.",
+    "Conservar la atribución exacta con @.",
+    "El contexto general es Moksha y sus procesos. Solo @fercho_casallas menciona expresamente técnicas de respiración.",
+    "No atribuir los demás comentarios a Breathwork, a un nivel o a una sesión concreta sin confirmar ese contexto.",
+    "No se conoce la fecha absoluta de publicación; las etiquetas relativas se conservan tal como aparecen en las capturas."
+  ],
+  "testimonials": [
+    {
+      "id": "instagram-DZ55pUuGbNk-01",
+      "attribution": "@karenferrer95",
+      "instagram_handle": "karenferrer95",
+      "profile_url": "https://www.instagram.com/karenferrer95/",
+      "full_name": null,
+      "attribution_confirmed_by_user": true,
+      "text_original": "Siempre diré que es mi lugar seguro... ❤️ ❤️ 🙌 🙌 fue un antes y después de mi vida!! Y agradezco al destino por cruzarnos en ese momento que tanto necesite 👏 🔥",
+      "topics": [
+        "comunidad",
+        "acompañamiento",
+        "transformación personal"
+      ],
+      "experience_explicitly_mentioned": null,
+      "source": {
+        "type": "instagram_comment_screenshot",
+        "post_url": "https://www.instagram.com/p/DZ55pUuGbNk/?img_index=1",
+        "capture": "capturas/01-karenferrer95.png",
+        "sha256": "2d8d1c7543818dc368880984b22fed989504d3b28e7a927ecaa265aced03d324",
+        "relative_age_visible": "18 sem",
+        "published_at": null
+      },
+      "status": "publicado_en_sitio"
+    },
+    {
+      "id": "instagram-DZ55pUuGbNk-02",
+      "attribution": "@tarotsanando",
+      "instagram_handle": "tarotsanando",
+      "profile_url": "https://www.instagram.com/tarotsanando/",
+      "full_name": null,
+      "attribution_confirmed_by_user": true,
+      "text_original": "🙌 Gracias por esa conexión tan especial que se siente en cada encuentro 🙌Yo encontré mi lugar seguro dónde conecto conmigo misma y mi tribu 🙌",
+      "topics": [
+        "comunidad",
+        "conexión",
+        "pertenencia"
+      ],
+      "experience_explicitly_mentioned": null,
+      "source": {
+        "type": "instagram_comment_screenshot",
+        "post_url": "https://www.instagram.com/p/DZ55pUuGbNk/?img_index=1",
+        "capture": "capturas/02-tarotsanando.png",
+        "sha256": "0896c9b272c1fb4109f31acdd1397763451de072563546c12b7d19ffc88a92a7",
+        "relative_age_visible": "19 sem",
+        "published_at": null
+      },
+      "status": "publicado_en_sitio"
+    },
+    {
+      "id": "instagram-DZ55pUuGbNk-03",
+      "attribution": "@lauratobar_00",
+      "instagram_handle": "lauratobar_00",
+      "profile_url": "https://www.instagram.com/lauratobar_00/",
+      "full_name": null,
+      "attribution_confirmed_by_user": true,
+      "text_original": "Tengo mucho agradecimiento hacia Moksha, por las herramientas que he recibido durante mi proceso y como han forjado a la mujer que soy hoy en día, gracias gracias 🫶!",
+      "topics": [
+        "proceso personal",
+        "herramientas para la vida",
+        "gratitud"
+      ],
+      "experience_explicitly_mentioned": null,
+      "source": {
+        "type": "instagram_comment_screenshot",
+        "post_url": "https://www.instagram.com/p/DZ55pUuGbNk/?img_index=1",
+        "capture": "capturas/03-lauratobar_00.png",
+        "sha256": "2456100e0e9278dd55d4ef5a1323d84d4621e5fd29e94ba5b2ad8f2d9f8b0da1",
+        "relative_age_visible": "19 sem",
+        "published_at": null
+      },
+      "status": "publicado_en_sitio"
+    },
+    {
+      "id": "instagram-DZ55pUuGbNk-04",
+      "attribution": "@mlaura0711",
+      "instagram_handle": "mlaura0711",
+      "profile_url": "https://www.instagram.com/mlaura0711/",
+      "full_name": null,
+      "attribution_confirmed_by_user": true,
+      "text_original": "La bendición más grande que he podido tener es conocerlos , Gracias a ustedes hoy mi vida es otra , donde cada propósito se logró ! Eternamente agradecida y muy feliz de poder decir que hoy mi vida es maravillosa ! 🫶",
+      "topics": [
+        "transformación personal",
+        "gratitud",
+        "bienestar"
+      ],
+      "experience_explicitly_mentioned": null,
+      "source": {
+        "type": "instagram_comment_screenshot",
+        "post_url": "https://www.instagram.com/p/DZ55pUuGbNk/?img_index=1",
+        "capture": "capturas/04-mlaura0711.png",
+        "sha256": "eaad65a41d9feaed08bc54f7229cd5a52efac194b62e496dda02214a45aec2e2",
+        "relative_age_visible": "19 sem",
+        "published_at": null
+      },
+      "status": "publicado_en_sitio"
+    },
+    {
+      "id": "instagram-DZ55pUuGbNk-05",
+      "attribution": "@stefcruzz",
+      "instagram_handle": "stefcruzz",
+      "profile_url": "https://www.instagram.com/stefcruzz/",
+      "full_name": null,
+      "attribution_confirmed_by_user": true,
+      "text_original": "Tuve un experiencia con Moksha increíble, siento que volví a conectar con mi poder como mujer que por experiencias de la vida se me había olvidado, y me ayudó a encontrar el camino para aliviar ansiedades por lo que esta fuera de mi control que para mí es un gran logro 🧡 mil gracias desde lo más profundo de mi corazón",
+      "topics": [
+        "proceso personal",
+        "reconexión",
+        "acompañamiento"
+      ],
+      "experience_explicitly_mentioned": null,
+      "source": {
+        "type": "instagram_comment_screenshot",
+        "post_url": "https://www.instagram.com/p/DZ55pUuGbNk/?img_index=1",
+        "capture": "capturas/05-stefcruzz.png",
+        "sha256": "4e4b283f0bcca3a415e4136a2711e3c8687003ab1df4fd65aae5cf0baae17ef3",
+        "relative_age_visible": "19 sem",
+        "published_at": null
+      },
+      "status": "publicado_en_sitio"
+    },
+    {
+      "id": "instagram-DZ55pUuGbNk-06",
+      "attribution": "@andre20hernandez",
+      "instagram_handle": "andre20hernandez",
+      "profile_url": "https://www.instagram.com/andre20hernandez/",
+      "full_name": null,
+      "attribution_confirmed_by_user": true,
+      "text_original": "Mi experiencia en Moksha transformó mi vida. Me ayudó a reencontrarme conmigo misma, sanar heridas, creer más en mi potencial y dejar de vivir en modo supervivencia para empezar a vivir desde el amor. Gracias a Moksha renací desde el amor. Hoy veo la vida con más confianza, paz, gratitud y una nueva forma de caminar mi proceso de sanación. 💚 ✨ 🌱",
+      "topics": [
+        "transformación personal",
+        "confianza",
+        "acompañamiento"
+      ],
+      "experience_explicitly_mentioned": null,
+      "source": {
+        "type": "instagram_comment_screenshot",
+        "post_url": "https://www.instagram.com/p/DZ55pUuGbNk/?img_index=1",
+        "capture": "capturas/06-andre20hernandez.png",
+        "sha256": "9718605769011ccd7226c2e1ad5dbbb6139be4d7b08eb841ccb3ad33a37fe29d",
+        "relative_age_visible": "19 sem",
+        "published_at": null
+      },
+      "status": "publicado_en_sitio"
+    },
+    {
+      "id": "instagram-DZ55pUuGbNk-07",
+      "attribution": "@davidleonardoramirezurrego",
+      "instagram_handle": "davidleonardoramirezurrego",
+      "profile_url": "https://www.instagram.com/davidleonardoramirezurrego/",
+      "full_name": null,
+      "attribution_confirmed_by_user": true,
+      "text_original": "Gracias 🪻 una experiencia transformadora🙌 la vida es mejor cuando te acompañan desde el amor el respeto",
+      "topics": [
+        "transformación personal",
+        "acompañamiento",
+        "respeto"
+      ],
+      "experience_explicitly_mentioned": null,
+      "source": {
+        "type": "instagram_comment_screenshot",
+        "post_url": "https://www.instagram.com/p/DZ55pUuGbNk/?img_index=1",
+        "capture": "capturas/07-davidleonardoramirezurrego.png",
+        "sha256": "ec87cab7084d5360107b71a19d5520b6be57ed48b82e749f59a0a7a3328680f3",
+        "relative_age_visible": "19 sem",
+        "published_at": null
+      },
+      "status": "publicado_en_sitio"
+    },
+    {
+      "id": "instagram-DZ55pUuGbNk-08",
+      "attribution": "@tattoorangel99",
+      "instagram_handle": "tattoorangel99",
+      "profile_url": "https://www.instagram.com/tattoorangel99/",
+      "full_name": null,
+      "attribution_confirmed_by_user": true,
+      "text_original": "Dios bendiga Moksha, gracias por los momentos✨ 🌙",
+      "topics": [
+        "gratitud",
+        "comunidad"
+      ],
+      "experience_explicitly_mentioned": null,
+      "source": {
+        "type": "instagram_comment_screenshot",
+        "post_url": "https://www.instagram.com/p/DZ55pUuGbNk/?img_index=1",
+        "capture": "capturas/08-tattoorangel99.png",
+        "sha256": "9e3f1c2270fd14de97aef8a6ca378bc3990c972050f71d877c4cfefacd998b5d",
+        "relative_age_visible": "19 sem",
+        "published_at": null
+      },
+      "status": "publicado_en_sitio"
+    },
+    {
+      "id": "instagram-DZ55pUuGbNk-09",
+      "attribution": "@fercho_casallas",
+      "instagram_handle": "fercho_casallas",
+      "profile_url": "https://www.instagram.com/fercho_casallas/",
+      "full_name": null,
+      "attribution_confirmed_by_user": true,
+      "text_original": "Buenas tardes estuve en una sección de técnicas de respiración, la verdad me gustó mucho y lo recomiendo 100% salí muy liviano, y reiniciado..en este momento me encuentro en medellin y me encantaría volver a experimentar esa paz y armonía que sentí... 👏 👏 👏",
+      "topics": [
+        "técnicas de respiración",
+        "paz",
+        "experiencia de sesión"
+      ],
+      "experience_explicitly_mentioned": "Técnicas de respiración",
+      "source": {
+        "type": "instagram_comment_screenshot",
+        "post_url": "https://www.instagram.com/p/DZ55pUuGbNk/?img_index=1",
+        "capture": "capturas/09-fercho_casallas.png",
+        "sha256": "fbb361c3bfdef71a12752c5173c66d542aac1dd2edd19aad7a9b95e46a466ab0",
+        "relative_age_visible": "19 sem",
+        "published_at": null
+      },
+      "status": "publicado_en_sitio"
+    },
+    {
+      "id": "instagram-DZ55pUuGbNk-10",
+      "attribution": "@_sal.hada",
+      "instagram_handle": "_sal.hada",
+      "profile_url": "https://www.instagram.com/_sal.hada/",
+      "full_name": null,
+      "attribution_confirmed_by_user": true,
+      "text_original": "Gracias a ustedes me he encontrado y aunque el proceso aún continúa, es mucho más sencillo, tengo herramientas y bases que ustedes ayudaron a formar y fortalecer. Me ayudaron a cambiar, pensar distinto y sobre todo a entender que \"Sólo tú puedes, pero solo no puedes\" necesitar apoyo y brindarlo nunca estará mal. Mucho amor a @moksha_universal",
+      "topics": [
+        "proceso personal",
+        "herramientas para la vida",
+        "acompañamiento"
+      ],
+      "experience_explicitly_mentioned": null,
+      "source": {
+        "type": "instagram_comment_screenshot",
+        "post_url": "https://www.instagram.com/p/DZ55pUuGbNk/?img_index=1",
+        "capture": "capturas/10-_sal.hada.png",
+        "sha256": "cb5b892884a3c60f7b451441fc9df9265e7d06ecf65041410d8b624e69de9097",
+        "relative_age_visible": "19 sem",
+        "published_at": null
+      },
+      "status": "publicado_en_sitio"
+    },
+    {
+      "id": "instagram-DZ55pUuGbNk-11",
+      "attribution": "@egna_333",
+      "instagram_handle": "egna_333",
+      "profile_url": "https://www.instagram.com/egna_333/",
+      "full_name": null,
+      "attribution_confirmed_by_user": true,
+      "text_original": "Gracias por acompañarme por ofrecer todo con amor por respetarse cada parte de mi proceso y verme crecer ,por una buena y nueva vida @moksha_universal @meditaconmoksha",
+      "topics": [
+        "acompañamiento",
+        "proceso personal",
+        "gratitud"
+      ],
+      "experience_explicitly_mentioned": null,
+      "source": {
+        "type": "instagram_comment_screenshot",
+        "comment_type": "comment",
+        "reply_to": null,
+        "post_url": "https://www.instagram.com/p/DZ55pUuGbNk/?img_index=1",
+        "capture": "capturas/11-12-egna_333.png",
+        "comment_index_in_capture": 1,
+        "sha256": "7add5679481f73592688c3db2e01e8c8a9c65ba881b261b9e00e0ff633e4c3e0",
+        "relative_age_visible": "19 sem",
+        "published_at": null
+      },
+      "status": "publicado_en_sitio"
+    },
+    {
+      "id": "instagram-DZ55pUuGbNk-12",
+      "attribution": "@egna_333",
+      "instagram_handle": "egna_333",
+      "profile_url": "https://www.instagram.com/egna_333/",
+      "full_name": null,
+      "attribution_confirmed_by_user": true,
+      "text_original": "Gracias a que un día una familia dedicada a su labor de ayudar estoy aquí desde en otro lugar de mi vida con toda la esperanza y fe. .\nGracias a que me acompañaron y respetaron mi proceso sin juzgar y con tanto amor puedo decir que soy la misma persona pero con otra visión de vida y de realidad .\nInfinito amor @moksha_universal",
+      "topics": [
+        "acompañamiento",
+        "proceso personal",
+        "gratitud"
+      ],
+      "experience_explicitly_mentioned": null,
+      "source": {
+        "type": "instagram_comment_screenshot",
+        "comment_type": "comment",
+        "reply_to": null,
+        "post_url": "https://www.instagram.com/p/DZ55pUuGbNk/?img_index=1",
+        "capture": "capturas/11-12-egna_333.png",
+        "comment_index_in_capture": 2,
+        "sha256": "7add5679481f73592688c3db2e01e8c8a9c65ba881b261b9e00e0ff633e4c3e0",
+        "relative_age_visible": "19 sem",
+        "published_at": null
+      },
+      "status": "publicado_en_sitio"
+    },
+    {
+      "id": "instagram-DZ55pUuGbNk-13",
+      "attribution": "@ronald.fuentes05",
+      "instagram_handle": "ronald.fuentes05",
+      "profile_url": "https://www.instagram.com/ronald.fuentes05/",
+      "full_name": null,
+      "attribution_confirmed_by_user": true,
+      "text_original": "@davidleonardoramirezurrego Que chimba poder aportar cosas buenas a las personas, recuerdo esa conversación hermano 🪻 🙌",
+      "topics": [
+        "comunidad",
+        "conversación",
+        "acompañamiento"
+      ],
+      "experience_explicitly_mentioned": null,
+      "source": {
+        "type": "instagram_comment_screenshot",
+        "comment_type": "reply",
+        "reply_to": "@davidleonardoramirezurrego",
+        "post_url": "https://www.instagram.com/p/DZ55pUuGbNk/?img_index=1",
+        "capture": "capturas/13-ronald.fuentes05.png",
+        "comment_index_in_capture": 1,
+        "sha256": "074d014a77c61b1a3e471279f5733cafaadbe76af038268516e7ce83d1166505",
+        "relative_age_visible": "19 sem",
+        "published_at": null
+      },
+      "status": "publicado_en_sitio"
+    },
+    {
+      "id": "instagram-DZ55pUuGbNk-14",
+      "attribution": "@rochi.cortesnino",
+      "instagram_handle": "rochi.cortesnino",
+      "profile_url": "https://www.instagram.com/rochi.cortesnino/",
+      "full_name": null,
+      "attribution_confirmed_by_user": true,
+      "text_original": "Moksha Universal no es simplemente un espacio de meditaciones o terapias; es un camino de transformación consciente. He recibido acompañamiento en el despertar de mi esencia, brindándome herramientas, guía y apoyo para que, desde mi propio sentir y sabiduría interior, construya mi propio Moksha: un estado de libertad, plenitud y conexión.\nComunidad que crece desde el amor, la empatía y el respeto por cada proceso. Creo que nadie recorre su camino solo; por eso aprecio el espacio que me brindan donde cada paso es sostenido por corazones que comparten el propósito de evolucionar, sanar y recordar quiénes somos realmente.",
+      "topics": [
+        "transformación personal",
+        "comunidad",
+        "acompañamiento"
+      ],
+      "experience_explicitly_mentioned": null,
+      "source": {
+        "type": "instagram_comment_screenshot",
+        "comment_type": "comment",
+        "reply_to": null,
+        "post_url": "https://www.instagram.com/p/DZ55pUuGbNk/?img_index=1",
+        "capture": "capturas/14-rochi.cortesnino.png",
+        "comment_index_in_capture": 1,
+        "sha256": "b1646a81f8659bc88e7fac38891ca795e065441f36e23dc04f55e29ecc3d9119",
+        "relative_age_visible": "19 sem",
+        "published_at": null
+      },
+      "status": "publicado_en_sitio"
+    },
+    {
+      "id": "instagram-DZ55pUuGbNk-15",
+      "attribution": "@o.m.a.r.a.l.v.a.r.e.z",
+      "instagram_handle": "o.m.a.r.a.l.v.a.r.e.z",
+      "profile_url": "https://www.instagram.com/o.m.a.r.a.l.v.a.r.e.z/",
+      "full_name": null,
+      "attribution_confirmed_by_user": true,
+      "text_original": "A veces sentimos que vamos por la vida caminando solos, con ideas destructivas de no ser suficiente para el mundo ó para nosotros mismos, entramos en depresión y perdemos el enfoque.\nLa primera vez que llegué a @moksha_universal lo hice desde la necesidad de soltar, con ganas de experimentar, de buscar un lugar al cual pertenecer; Llegué con muchas heridas que creí no tener, con el corazón roto.\nComencé a caminar por un sendero de transformación bastante caótico, pues todo lo que conocía tenía que cambiar, y así fue.\nMoksha me abrió sus puertas de la manera más honesta y amorosa que he podido sentir, tanto como terapeutas, como amigos, hermanos ó padres, pero más que todo como humanos. (Entendiendo que todos somos humanos aprendiendo a ser humanos).\nEncontré aceptación y desde ese momento sentí su amor. El amor a la vocación que desempeña cada uno de sus integrantes. @tomas_guarin @jodaguarin @mariateresacalvospina Hoy en día doy gracias al universo, la conciencia mayor, a los elementales, la Pachamama, Dios ó el destino, gracias a todo lo que han tenido que atravesar internamente en Moksha, pues cada pequeña acción los llevó a ser lo que son hoy en día. Un puente de transmutación entre el dolor y el amor.\nSi me preguntan sí recomendaría al 100% Una experiencia con Moksha, mi respuesta sería un rotundo no. Eso queda corto, 1.000.000 de veces Moksha y mucho más.\nUn abrazo a la distancia a toda la tribu, a todos los que han transformado sus vidas con la guía que nos brindan en todos los procesos aquí vividos.\nVamos por más.\nHAKUNA MATATA. 🪻",
+      "topics": [
+        "transformación personal",
+        "pertenencia",
+        "acompañamiento",
+        "comunidad"
+      ],
+      "experience_explicitly_mentioned": null,
+      "source": {
+        "type": "instagram_comment_screenshot",
+        "comment_type": "comment",
+        "reply_to": null,
+        "post_url": "https://www.instagram.com/p/DZ55pUuGbNk/?img_index=1",
+        "capture": "capturas/15-o.m.a.r.a.l.v.a.r.e.z.png",
+        "comment_index_in_capture": 1,
+        "sha256": "c228cff7b9ae02d2138d0fb862473252e80185e5f4a14ed3ee807445c8792ff7",
+        "relative_age_visible": "19 sem",
+        "published_at": null
+      },
+      "status": "publicado_en_sitio"
+    }
+  ],
+  "published_locations": [
+    {
+      "route": "/experiencias/breathwork",
+      "section": "Voces de un proceso",
+      "published_on": "2026-11-05",
+      "public_data": "dist/data/testimonials.js"
+    }
+  ]
+}

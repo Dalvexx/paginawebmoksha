@@ -1,0 +1,41 @@
+{
+  "intervalSeconds": 7,
+  "slides": [
+    {
+      "id": "ec666d72-613c-4973-b3f0-a487512b1c51",
+      "alt": "Nueva fotografía: sustituye la imagen de ejemplo",
+      "text": "Bienestar que se practica. Meditación, respiración consciente y experiencias corporales para cultivar claridad mental, equilibrio emocional y una transformación sostenible.",
+      "primaryText": "Conocer nuestras prácticas",
+      "secondaryText": "Ver próximos encuentros",
+      "image": "/assets/hero/b92e4415-a9a8-4254-864d-093c937a6abf.jpg",
+      "primaryUrl": "/#nuestras-practicas",
+      "secondaryUrl": "/#proximos-encuentros",
+      "x": 60,
+      "y": 12,
+      "width": 520,
+      "fontSize": 21,
+      "imageX": 50,
+      "imageY": 50,
+      "shade": 35,
+      "fit": "cover"
+    },
+    {
+      "id": "naturaleza",
+      "alt": "Vuelve a ti, Moksha",
+      "text": "Bienestar que se practica. Meditación, respiración consciente y experiencias corporales para cultivar claridad mental, equilibrio emocional y una transformación sostenible.",
+      "primaryText": "Conocer nuestras prácticas",
+      "secondaryText": "Ver próximos encuentros",
+      "image": "/assets/hero/dd68e453-304f-4e03-90d2-b81ea2188911.jpg",
+      "primaryUrl": "/#nuestras-practicas",
+      "secondaryUrl": "/#proximos-encuentros",
+      "x": 59,
+      "y": 12,
+      "width": 520,
+      "fontSize": 21,
+      "imageX": 51,
+      "imageY": 50,
+      "shade": 35,
+      "fit": "contain"
+    }
+  ]
+}

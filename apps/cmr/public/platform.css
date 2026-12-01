@@ -1,0 +1,59 @@
+.platform-sidebar nav{min-height:0;overflow:auto}
+.platform-sidebar [hidden],.platform-content [hidden]{display:none!important}
+.platform-mobile-menu,.platform-mobile-web{display:none}
+.platform-content{max-width:1660px}
+.platform-content .pagehead{margin-bottom:19px}
+.platform-status{margin:0 0 17px;padding:11px 14px;border:1px solid #e8e8dc;background:#fffef8;border-radius:9px;font-size:11px;color:#656b5d}
+.platform-status:empty{display:none}
+.platform-status[data-kind="error"]{background:#fff0eb;border-color:#f0d3c8;color:#9c4934}
+.platform-stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:19px}
+.platform-stats .stat{padding:18px 20px}
+.platform-stats .stat-value{font-size:26px;margin:9px 0 5px}
+.platform-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(320px,1fr);gap:18px;align-items:start}
+.platform-grid .panel{margin-bottom:19px}
+.platform-rows{border-top:1px solid var(--line)}
+.platform-row{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 24px;border-bottom:1px solid var(--line)}
+.platform-row:last-child{border-bottom:0}
+.platform-row-main{min-width:0}
+.platform-row-title{font-size:12px;font-weight:600;margin:0 0 5px;color:var(--ink)}
+.platform-row-meta{font-size:10px;color:#81877c;margin:0;line-height:1.5}
+.platform-row-actions{display:flex;align-items:center;gap:7px;flex-shrink:0;flex-wrap:wrap;justify-content:flex-end}
+.platform-row .badge{margin-right:3px}
+.platform-empty{padding:35px 26px 37px;display:flex;align-items:flex-start;gap:16px}
+.platform-empty-icon{width:40px;height:40px;flex:0 0 40px;display:grid;place-items:center;border-radius:11px;background:#f5f3e8;color:#8d7b40;font-size:20px}
+.platform-empty strong{display:block;font-size:12px;font-weight:600;margin:2px 0 5px}
+.platform-empty p{font-size:11px;color:#83897d;margin:0 0 11px;line-height:1.55}
+.platform-empty .btn{min-height:30px}
+.platform-account-avatar{width:36px;height:36px;border-radius:10px;display:inline-grid;place-items:center;background:#eeeae0;color:#4c5145;font-size:11px;font-weight:700;flex-shrink:0}
+.platform-account-info{display:flex;gap:11px;align-items:center;min-width:0}
+.platform-account-info .platform-row-title{margin:0 0 3px}
+.platform-grants{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.platform-grants span{font-size:9px;color:#646b5e;background:#f2f4ec;border:1px solid #e5e9db;padding:4px 7px;border-radius:5px}
+.platform-grants .none{background:#fafafa;color:#92988d}
+.platform-content .footnote{margin-top:3px}
+#platform-dialog{border:1px solid #e4e7df;border-radius:17px;padding:0;background:#fff;color:var(--ink);width:min(560px,calc(100vw - 28px));max-height:min(90vh,850px);box-shadow:0 25px 80px #171c1a35}
+#platform-dialog::backdrop{background:#1014119c;backdrop-filter:blur(3px)}
+.platform-dialog-head{display:flex;justify-content:space-between;align-items:flex-start;padding:23px 25px 16px;border-bottom:1px solid var(--line)}
+.platform-dialog-head h2{font-size:21px;letter-spacing:-.6px;font-weight:560}
+.platform-dialog-head .eyebrow{margin-bottom:7px}
+#platform-account-form{padding:20px 25px 25px}
+.platform-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.platform-field{display:block;font-size:11px;font-weight:600;color:#596052}
+.platform-field.full{grid-column:1/-1}
+.platform-field input{display:block;width:100%;margin-top:7px;border:1px solid #dce1d5;border-radius:8px;background:#fff;padding:11px 12px;color:var(--ink);outline:none}
+.platform-field input:focus{border-color:#b9a441;box-shadow:0 0 0 3px #ffc70026}
+.platform-permission-title{font-size:11px;font-weight:650;margin:20px 0 10px}
+.platform-permission-list{display:grid;gap:7px}
+.platform-permission{display:flex;gap:12px;align-items:flex-start;border:1px solid #e5e8df;border-radius:9px;padding:10px 12px;cursor:pointer}
+.platform-permission:has(input:checked){background:#fffae3;border-color:#e5ca66}
+.platform-permission input{width:16px;height:16px;accent-color:var(--yellow);flex-shrink:0;margin:2px 0 0}
+.platform-permission strong{display:block;font-size:11px;font-weight:600}
+.platform-permission small{display:block;font-size:10px;color:#83897c;margin-top:3px;line-height:1.5}
+.platform-dialog-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:21px;padding-top:17px;border-top:1px solid var(--line)}
+.platform-form-error{color:#a13c3c;font-size:11px;margin:12px 0 0}
+.platform-form-error:empty{display:none}
+@media(max-width:1150px){.platform-grid{grid-template-columns:1fr}}
+@media(max-width:850px){.platform-content{padding:23px 20px}.platform-stats{gap:9px}.platform-stats .stat{padding:15px}.platform-sidebar{position:relative;height:auto}.layout{grid-template-columns:1fr}.platform-sidebar{padding:14px 18px;display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between}.platform-sidebar .brand{padding:0;margin:0}.platform-sidebar .brand img{max-height:33px}.platform-sidebar .navlabel,.platform-sidebar nav,.platform-sidebar .sidefooter{display:none}.platform-mobile-menu{display:inline-grid;place-items:center;width:38px;height:36px;border:1px solid #555b57;border-radius:8px;background:transparent;color:#fff;font-size:18px}.platform-sidebar.open nav{display:block;flex-basis:100%;padding-top:15px;max-height:60vh;overflow:auto}.platform-sidebar.open .platform-mobile-web{display:flex}.platform-content .pagehead{flex-wrap:wrap}.topbar{padding:0 20px;height:58px}}
+@media(max-width:850px){.platform-sidebar.open .nav{display:flex;justify-content:flex-start;width:100%;gap:13px}.platform-sidebar.open .nav span{display:inline!important}.platform-sidebar.open .nav svg{display:block}}
+@media(max-width:580px){.platform-stats{grid-template-columns:1fr 1fr}.platform-stats .stat:last-child{grid-column:1/-1}.platform-row{align-items:flex-start;flex-direction:column;padding:15px 18px}.platform-row-actions{justify-content:flex-start}.platform-content .pagehead h1{font-size:27px}.platform-web-link{display:none}.platform-form-grid{grid-template-columns:1fr}.platform-field.full{grid-column:auto}}
+@media(prefers-reduced-motion:reduce){#platform-dialog::backdrop{backdrop-filter:none}}

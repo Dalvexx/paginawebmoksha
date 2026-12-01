@@ -1,0 +1,108 @@
+.weekly-page main{background:#f7f7f5}
+.weekly-booking-page{padding:58px 0 94px;color:#202020}
+.weekly-booking-container{max-width:1370px}
+.weekly-booking-heading{margin-bottom:30px}
+.weekly-booking-page .eyebrow{color:#bd8f00;font-size:.72rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+.weekly-booking-page .eyebrow:before{background:#ffc700}
+.weekly-booking-heading h1{margin:10px 0 7px;font-size:clamp(2.7rem,4.8vw,4.15rem);font-weight:500;letter-spacing:-.07em;line-height:1.04}
+.weekly-booking-heading>p:last-child{font-size:clamp(.98rem,1.4vw,1.16rem);color:#70706c;margin:0}
+.weekly-booking-layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(330px,.82fr);gap:32px;align-items:start}
+.weekly-booking-filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:19px}
+.weekly-booking-filters button,.weekly-date-quick button,.weekly-slot-options button{background:#fff;border:1px solid #dededb;border-radius:999px;color:#42423f;padding:10px 17px;font-size:.78rem;transition:background .25s,border-color .25s,color .25s,box-shadow .25s}
+.weekly-booking-filters button:hover,.weekly-date-quick button:hover,.weekly-slot-options button:hover{border-color:#cda200}
+.weekly-booking-filters [aria-pressed=true]{background:#202020;border-color:#202020;color:#fff}
+.weekly-options{display:grid;gap:11px}
+.weekly-option{width:100%;display:grid;grid-template-columns:125px minmax(0,1fr) 24px;gap:18px;align-items:center;padding:8px;text-align:left;background:#fff;border:1px solid #e0e0dc;border-radius:14px;color:#202020;box-shadow:0 8px 25px #2221;transition:border-color .25s,background .25s,box-shadow .3s,transform .3s}
+.weekly-option:hover{transform:translateY(-2px);box-shadow:0 12px 30px #2222}
+.weekly-option[aria-pressed=true]{border-color:#ebb900;background:#fffdf5;box-shadow:0 0 0 2px #ffc7002b,0 13px 30px #2221}
+.weekly-option>img{display:block;width:125px;height:102px;object-fit:cover;border-radius:9px}
+.weekly-option-copy{min-width:0;display:flex;flex-direction:column;align-items:flex-start;line-height:1.35}
+.weekly-option-day{font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:#bd8f00;font-weight:800}
+.weekly-option-copy strong{font-size:1.18rem;letter-spacing:-.035em;margin:2px 0}
+.weekly-option-benefit{font-size:.75rem;color:#55554e;font-weight:600}
+.weekly-option-meta{font-size:.7rem;color:#777772;margin-top:7px}
+.weekly-option-meta i{font-style:normal;padding:0 4px}
+.weekly-option-check{width:20px;height:20px;border:1px solid #cacac5;border-radius:50%;position:relative;margin-right:9px}
+.weekly-option[aria-pressed=true] .weekly-option-check{background:#ffc700;border-color:#ffc700}
+.weekly-option[aria-pressed=true] .weekly-option-check:after{content:"";position:absolute;inset:6px;border-radius:50%;background:#202020}
+.weekly-availability-note{font-size:.72rem;line-height:1.5;color:#81817b;margin:15px 3px 0}
+.weekly-booking-sidebar{position:sticky;top:100px;scroll-margin-top:90px}
+.weekly-booking-panel{background:#fff;border:1px solid #e2e2de;border-radius:20px;padding:27px;box-shadow:0 16px 48px #20202012}
+.weekly-booking-panel>.eyebrow{margin:0 0 19px}
+.weekly-selected{display:grid;grid-template-columns:82px 1fr;gap:15px;align-items:center}
+.weekly-selected img{width:82px;height:82px;border-radius:10px;object-fit:cover}
+.weekly-selected span{display:block;color:#b48800;font-size:.67rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.weekly-selected h2{font-size:1.28rem;letter-spacing:-.045em;line-height:1.15;margin:3px 0 4px}
+.weekly-selected p{margin:0;font-size:.72rem;color:#777}
+.weekly-change-practice{display:none}
+.weekly-selected-explainer{margin:20px 0 4px;padding:16px;border-radius:11px;background:#fff9e6;border:1px solid #fae5a8}
+.weekly-selected-explainer strong{display:block;font-size:.8rem;color:#3d3520}
+.weekly-selected-explainer p{margin:5px 0 0;font-size:.72rem;line-height:1.55;color:#676052}
+.weekly-field{border-top:1px solid #e8e8e3;padding-top:19px;margin-top:19px}
+.weekly-field-title{display:block;font-size:.79rem;font-weight:700;margin-bottom:10px}
+.weekly-slot-options,.weekly-date-quick{display:flex;gap:7px;flex-wrap:wrap}
+.weekly-slot-options button,.weekly-date-quick button{padding:9px 12px;font-size:.7rem}
+.weekly-slot-options [aria-pressed=true],.weekly-date-quick [aria-pressed=true]{background:#fff3c9;border-color:#ffc700;color:#26221a;box-shadow:inset 0 0 0 1px #ffc700}
+.weekly-custom-date{display:block;margin-top:13px;color:#64645e;font-size:.7rem}
+.weekly-custom-date input{display:block;width:100%;height:42px;min-height:42px;margin-top:6px;padding:7px 11px;border:1px solid #d7d7d0;border-radius:9px;background:#fff;color:#252522;font-size:.77rem}
+.weekly-date-help{margin:-3px 0 13px;color:#777770;font-size:.69rem;line-height:1.4}
+.weekly-date-navigation{display:flex;align-items:center;justify-content:space-between;gap:9px;margin-bottom:10px}
+.weekly-date-navigation span{text-transform:capitalize;color:#55554d;font-size:.73rem;font-weight:700;text-align:center}
+.weekly-date-navigation button{display:grid;place-items:center;width:31px;height:31px;flex:none;border:1px solid #e3e3df;border-radius:50%;background:#fff;color:#2b2b27;font-size:1rem;line-height:1;transition:background .2s,border-color .2s}
+.weekly-date-navigation button:hover:not(:disabled){background:#fff7db;border-color:#e8bf29}
+.weekly-date-options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.weekly-date-option{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-width:0;min-height:84px;padding:8px 3px;border:1px solid #e4e4de;border-radius:12px;background:#fafaf8;color:#252520;transition:background .2s,border-color .2s,transform .2s,box-shadow .2s}
+.weekly-date-option:hover{transform:translateY(-2px);border-color:#dfb52b}
+.weekly-date-option[aria-pressed=true]{background:#fff5cf;border-color:#e4b900;box-shadow:inset 0 0 0 1px #f7c600,0 5px 12px #c89d0021}
+.weekly-date-option span:first-child{display:block;min-height:20px;color:#8a7741;font-size:.55rem;font-weight:700;line-height:1.15;text-align:center}
+.weekly-date-option strong{font-size:1.46rem;line-height:1.05;letter-spacing:-.04em}
+.weekly-date-option span:last-child{color:#77736a;font-size:.62rem;text-transform:uppercase;font-weight:700;letter-spacing:.09em}
+.weekly-date-selected{margin:10px 0 0;color:#393934;font-size:.69rem;font-weight:650}
+.weekly-date-error{color:#9f4232;font-size:.7rem;margin:7px 0 0}
+.weekly-quantity{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.weekly-quantity .weekly-field-title{margin-bottom:2px}
+.weekly-quantity small{display:block;color:#85857d;font-size:.68rem;line-height:1.4}
+.weekly-quantity-stepper{display:flex;align-items:center;border:1px solid #deded9;border-radius:999px;overflow:hidden;flex-shrink:0}
+.weekly-quantity-stepper button{border:0;background:#f8f8f6;width:33px;height:34px;font-size:1.14rem;line-height:1}
+.weekly-quantity-stepper output{min-width:30px;text-align:center;font-size:.82rem;font-weight:700}
+.weekly-payment{border-top:1px solid #e8e8e3;margin-top:19px;padding-top:17px}
+.weekly-payment .weekly-field-title{margin-bottom:10px}
+.weekly-payment-options{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.weekly-payment-option{display:flex;align-items:center;justify-content:center;min-width:0;height:38px;padding:5px;border:1px solid #deded8;border-radius:8px;background:#fff;transition:background .2s,border-color .2s,box-shadow .2s}
+.weekly-payment-option:hover{border-color:#d7ab16}
+.weekly-payment-option[aria-pressed=true]{border-color:#e3b900;background:#fff6d5;box-shadow:inset 0 0 0 1px #e3b900}
+.weekly-payment-option img{display:block;max-width:100%;max-height:23px;width:auto;height:auto;object-fit:contain}
+.weekly-payment-option:nth-child(1) img{width:44px;max-width:none;max-height:none;transform:scale(1.15)}
+.weekly-payment-option:nth-child(2) img{max-width:27px;max-height:24px}
+.weekly-payment-option:nth-child(3) img{max-height:17px}
+.weekly-payment-option:nth-child(4) img{max-height:18px}
+.weekly-payment-option:nth-child(5) img{max-height:22px}
+.weekly-payment>p:last-child{margin:9px 0 0;color:#85857d;font-size:.65rem;line-height:1.45}
+.weekly-booking-actions{display:grid;gap:8px;margin-top:22px}
+.weekly-booking-actions .btn{width:100%;display:flex;justify-content:space-between;align-items:center;padding:10px 16px;min-height:46px;font-size:.76rem;line-height:1.25;border-radius:999px;text-align:left}
+.weekly-booking-actions .ghost{background:#fff;border:1px solid #bfc0ba;color:#202020}
+.weekly-booking-actions .ghost:hover{border-color:#202020;background:#f8f8f6}
+.weekly-booking-actions [aria-disabled=true]{opacity:.5;cursor:not-allowed}
+.weekly-booking-disclaimer{font-size:.65rem;color:#909088;text-align:center;line-height:1.45;margin:10px 0 0}
+.weekly-booking-info{margin-top:46px;display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:12px;padding:25px;background:#fffaf0;border:1px solid #f4ead5;border-radius:19px}
+.weekly-booking-info>div{padding:5px 19px 5px 0}
+.weekly-booking-info h2{font-size:1.55rem;line-height:1.1;letter-spacing:-.055em;margin:10px 0}
+.weekly-booking-info>div>p:last-child,.weekly-booking-info article p{font-size:.72rem;color:#77736c;line-height:1.5;margin:0}
+.weekly-booking-info article{background:#fff;border:1px solid #eee6d7;border-radius:12px;padding:18px}
+.weekly-booking-info article span{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#fff4d4;color:#be9000;font-size:1.2rem}
+.weekly-booking-info h3{font-size:.79rem;margin:13px 0 6px}
+.weekly-practice-dialog{width:min(600px,calc(100vw - 30px));max-width:600px;max-height:min(82dvh,750px);padding:24px;border:1px solid #e6e6e0;border-radius:20px;box-shadow:0 25px 80px #0004;overflow:auto}
+.weekly-practice-dialog::backdrop{background:#131313a8;backdrop-filter:blur(5px)}
+.weekly-picker-heading{display:flex;justify-content:space-between;align-items:start;gap:15px;margin-bottom:20px}
+.weekly-picker-heading .eyebrow{margin:0 0 7px}
+.weekly-picker-heading h2{margin:0;font-size:1.55rem;letter-spacing:-.05em}
+.weekly-picker-heading>button{display:grid;place-items:center;width:38px;height:38px;flex:none;border:1px solid #ddddda;border-radius:50%;background:#fff;color:#333;font-size:1.5rem;line-height:1}
+.weekly-picker-options{display:grid;gap:8px}
+.weekly-picker-options .weekly-option{box-shadow:none}
+@media(max-width:1050px){.weekly-booking-layout{grid-template-columns:minmax(0,1fr) 335px;gap:18px}.weekly-booking-panel{padding:21px}.weekly-booking-info{grid-template-columns:repeat(3,1fr)}.weekly-booking-info>div{grid-column:1/-1}}
+@media(max-width:800px){.weekly-booking-page{padding:20px 0 65px}.weekly-booking-layout{display:flex;flex-direction:column}.weekly-booking-main{display:contents}.weekly-booking-heading{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.weekly-booking-filters,.weekly-options,.weekly-availability-note{display:none}.weekly-booking-sidebar{position:static;order:1;width:100%}.weekly-change-practice{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:42px;margin:15px 0 0;padding:9px 13px;border:1px solid #deded9;border-radius:10px;background:#fafaf8;color:#2a2925;font-size:.75rem;font-weight:700;text-align:left}.weekly-change-practice span{font-size:1.2rem;font-weight:400}.weekly-booking-info{margin-top:26px}}
+@media(max-width:560px){.weekly-booking-page .container{padding:0 14px}.weekly-booking-panel{padding:22px 18px;border-radius:19px}.weekly-selected{grid-template-columns:72px 1fr;gap:13px}.weekly-selected img{width:72px;height:72px}.weekly-date-options{grid-template-columns:repeat(2,minmax(0,1fr))}.weekly-date-option{min-height:77px}.weekly-option{grid-template-columns:78px minmax(0,1fr) 18px;gap:10px;padding:7px}.weekly-option>img{width:78px;height:91px}.weekly-option-copy strong{font-size:.94rem}.weekly-option-benefit,.weekly-option-meta{font-size:.64rem}.weekly-option-check{width:17px;height:17px;margin-right:1px}.weekly-option[aria-pressed=true] .weekly-option-check:after{inset:5px}.weekly-booking-info{grid-template-columns:1fr}.weekly-booking-info>div{grid-column:auto}.weekly-practice-dialog{width:calc(100vw - 20px);max-height:86dvh;padding:19px}}
+@media(prefers-reduced-motion:reduce){.weekly-option,.weekly-booking-filters button,.weekly-date-quick button,.weekly-slot-options button{transition:none}}
+/* Encuadre de la miniatura de respiración: conservar el rostro en el formato cuadrado. */
+.weekly-selected>img[src="/assets/breathwork/banner-respiracion-iridiscente.lossless.webp"],
+.weekly-option>img[src="/assets/breathwork/banner-respiracion-iridiscente.lossless.webp"]{object-position:92% 50%}

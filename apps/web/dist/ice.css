@@ -1,0 +1,72 @@
+.ice-page{--ice:#a9dce5;--ice-deep:#12343d;--ice-line:#c8dde0;background:#f6faf9}.ice-page .bw-hero{min-height:700px;padding:120px 0 135px;background:#102b32}.ice-page .bw-hero__image{object-position:70% 43%}.ice-page .bw-hero__veil{background:linear-gradient(90deg,#071c23ed 0%,#0b293bd5 42%,#10273133 80%),linear-gradient(0deg,#09202aaa,transparent 55%)}.ice-frost{position:absolute;inset:0;pointer-events:none;opacity:.55;background:radial-gradient(ellipse at 1% 2%,#dffaff6b,transparent 24%),radial-gradient(ellipse at 99% 0%,#bcefff70,transparent 22%),linear-gradient(135deg,transparent 75%,#c5f2f43d);mix-blend-mode:screen}.ice-page .bw-hero__content{max-width:none}.ice-page .bw-hero h1{font-size:clamp(64px,7.7vw,122px);line-height:.82;margin:12px 0 25px;max-width:900px}.ice-page .bw-hero h1 em{margin:0;color:#c9f0f3;font-style:normal;text-shadow:0 0 25px #b4f7ff66,0 2px 1px #fff9}.ice-page .bw-hero__tagline{max-width:850px}.ice-page .bw-hero__lead{max-width:720px}.ice-page .bw-btn--primary{background:#caf2f0;border-color:#caf2f0}.ice-page .bw-btn--primary:hover{background:#fff;border-color:#fff}.ice-page .bw-eyebrow span{background:#78b9c9}.ice-page .bw-hero__facts{border-color:#d5f3f855}.ice-page .bw-hero__facts span{color:#d8e9ea}.ice-page h2 em{color:#3b7d8d;font-weight:400}.ice-page .bw-section{padding:110px 0}.ice-split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,7vw,130px);align-items:start}.ice-split h2{max-width:720px}.ice-split>div:last-child>p:first-child{font-size:20px;color:#263d42}.ice-intro{background:#f6faf9}.ice-intro .bw-btn{margin-top:18px}.ice-method{background:#dcebed;position:relative}.ice-method:before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,#fff8,transparent 42%),repeating-linear-gradient(110deg,transparent 0 110px,#ffffff29 111px 112px);pointer-events:none}.ice-method .bw-shell{position:relative}.ice-section-head{display:grid;grid-template-columns:1.2fr .8fr;gap:55px;align-items:end;margin-bottom:55px}.ice-section-head h2,.ice-section-head p{margin:0}.ice-pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.ice-pillars article{background:#f7fbfaf0;border:1px solid #b8d4d9;border-radius:22px;padding:34px;min-height:340px;box-shadow:0 16px 40px #274f5310}.ice-pillars span{font-size:11px;letter-spacing:.18em;font-weight:800;color:#498391}.ice-pillars h3{font-size:32px;letter-spacing:-.04em;margin:80px 0 18px}.ice-pillars p{font-size:14px}.ice-method-cta{margin-top:32px}.ice-journey{background:#122d36;color:#fff}.ice-journey h2,.ice-races h2{color:#fff}.ice-journey h2 em,.ice-races h2 em{color:#aee0e6}.ice-journey p{color:#c7d9db}.ice-journey ol{list-style:none;margin:0;padding:0;border-top:1px solid #6a9da558}.ice-journey li{display:grid;grid-template-columns:54px 1fr;gap:22px;padding:26px 0;border-bottom:1px solid #6a9da558}.ice-journey li>b{font-size:12px;color:#aee0e6}.ice-journey li h3{font-size:23px;margin:0 0 10px}.ice-journey li p{font-size:13px;margin:0}.ice-journey .bw-btn{margin-top:24px}.ice-races{background:linear-gradient(135deg,#1a3d48,#0c252e);color:#fff}.ice-races-head{max-width:870px}.ice-races-head>p:last-child{color:#d3e3e5;font-size:19px}.ice-races-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:10%;padding-top:48px;margin-top:48px;border-top:1px solid #b2dce455}.ice-number strong{display:block;font-size:clamp(92px,13vw,200px);line-height:.8;letter-spacing:-.09em;color:#c5eef0}.ice-number span{display:block;max-width:240px;margin-top:26px;font-size:14px;line-height:1.5;text-transform:uppercase;letter-spacing:.1em}.ice-races-grid h3{font-size:34px;margin:0 0 18px}.ice-races-grid p{color:#d5e4e6;font-size:15px}.ice-races-grid .ice-races-note{font-size:11px;color:#a6c2c6}.ice-races-grid .bw-btn{margin-top:18px}.ice-private{background:#edf4f3}.ice-private-grid{display:grid;grid-template-columns:1fr 1fr;gap:8%;align-items:center}.ice-private-grid>div:first-child{border-radius:24px;overflow:hidden;aspect-ratio:1.05;border:8px solid #ffffffc9;box-shadow:0 20px 60px #14363b24}.ice-private img{width:100%;height:100%;object-fit:cover;object-position:center 36%}.ice-tags{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 30px}.ice-tags span{padding:9px 16px;border:1px solid #a8cbd0;border-radius:99px;font-size:11px;font-weight:700;color:#326673}.ice-dates{background:#fff;scroll-margin-top:80px}.ice-events-list{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.ice-event{padding:28px;border:1px solid #c6dce0;border-radius:20px;background:#f2f8f8;display:flex;flex-direction:column;min-height:270px}.ice-event time{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:#4c7880}.ice-event h3{font-size:26px;margin:20px 0 10px}.ice-event p{font-size:13px}.ice-event a{color:#164c5b;font-size:13px;font-weight:800;margin-top:auto}.ice-events-status{padding:25px;border:1px solid #c6dce0;border-radius:16px;background:#f2f8f8;color:#365d64!important}.ice-events-status:empty{display:none}.ice-dates-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}.ice-care{background:#e3eef0}.ice-mobile-cta{display:none}@media(max-width:900px){.ice-page .bw-section{padding:80px 0}.ice-split,.ice-section-head,.ice-private-grid,.ice-races-grid{grid-template-columns:1fr;gap:30px}.ice-pillars{grid-template-columns:1fr}.ice-pillars article{min-height:0}.ice-pillars h3{margin:35px 0 15px}.ice-events-list{grid-template-columns:1fr 1fr}.ice-page .bw-hero{min-height:760px}.ice-page .bw-hero__image{object-position:70% 44%}}@media(max-width:700px){.ice-page .bw-hero{min-height:770px;padding:112px 0 185px}.ice-page .bw-hero__image{object-position:64% center}.ice-page .bw-hero__veil{background:linear-gradient(90deg,#071c23e8,#0b293bc2),linear-gradient(0deg,#071c23d9,transparent 75%)}.ice-page .bw-hero h1{font-size:clamp(49px,12.5vw,70px);line-height:.9}.ice-page .bw-hero h1 em{margin:0}.ice-page .bw-hero__tagline{font-size:24px!important}.ice-page .bw-hero__lead{font-size:13px!important}.ice-page .bw-hero__facts{padding:13px 0}.ice-page .bw-hero__facts div{grid-template-columns:115px 1fr}.ice-page .bw-section{padding:70px 0}.ice-page h2{font-size:clamp(40px,11vw,56px)}.ice-split{gap:20px}.ice-split>div:last-child>p:first-child{font-size:17px}.ice-races-grid{margin-top:30px;padding-top:30px}.ice-number strong{font-size:110px}.ice-private-grid>div:first-child{aspect-ratio:1.2}.ice-events-list{grid-template-columns:1fr}.ice-dates-actions{display:grid}.ice-dates-actions .bw-btn{width:100%}.ice-mobile-cta{display:flex;position:fixed;z-index:70;bottom:12px;left:12px;right:12px;align-items:center;justify-content:space-between;padding:15px 23px;background:#caf2f0;color:#132e38;border-radius:99px;text-decoration:none;font-weight:800;font-size:13px;box-shadow:0 12px 35px #0b262866}}
+
+/* Ajustes editoriales: proporciones consistentes con la página de breathwork. */
+.ice-page .ice-hero{min-height:max(60vh,496px);padding:70px 0 105px}
+.ice-page .ice-hero h1{font-size:clamp(58px,5.5vw,70px);line-height:.9;margin:8px 0 12px;max-width:660px}
+.ice-page .ice-hero .bw-crumb{margin-bottom:10px}
+.ice-page .ice-hero .bw-eyebrow{margin-bottom:10px}
+.ice-page .ice-hero .bw-hero__tagline{font-size:clamp(24px,2.1vw,28px)!important;margin-bottom:8px!important}
+.ice-page .ice-hero .bw-hero__lead{font-size:13px!important;line-height:1.5!important;margin-bottom:17px!important;max-width:740px}
+.ice-page .ice-hero .bw-hero__facts{padding:12px 0 14px}
+.ice-intro-photo,.ice-journey-photo{margin:32px 0 0;border-radius:20px;overflow:hidden;position:relative}
+.ice-intro-photo{aspect-ratio:1.15;max-width:550px}
+.ice-intro-photo img,.ice-journey-photo img{display:block;width:100%;height:100%;object-fit:cover}
+.ice-intro-photo img{object-position:center 45%}
+.ice-journey-photo{aspect-ratio:1.65;max-width:540px}
+.ice-journey-photo img{object-position:center 56%}
+.ice-journey-photo figcaption,.ice-image-note{position:absolute;left:14px;bottom:14px;padding:6px 10px;border-radius:99px;background:#0c2731bd;color:#fff;font-size:10px;letter-spacing:.04em}
+.ice-races-gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:50px}
+.ice-races-gallery figure{margin:0;position:relative;aspect-ratio:1.05;border-radius:18px;overflow:hidden;background:#102d36}
+.ice-races-gallery img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 38%}
+.ice-races-gallery figure:nth-child(2) img{object-position:center 48%}
+.ice-races-gallery figure:nth-child(3) img{object-position:center 38%}
+.ice-races-gallery figure:after{content:"";position:absolute;inset:50% 0 0;background:linear-gradient(transparent,#081f2bbd)}
+.ice-races-gallery figcaption{position:absolute;z-index:1;left:20px;bottom:17px;color:#fff;font-weight:750;font-size:14px}
+.ice-private-grid>div:first-child{position:relative}
+.ice-event--example{border-style:dashed;background:#eaf4f5}
+.ice-event__badge{display:inline-flex;align-self:flex-start;background:#d4e9ec;color:#1c5664;padding:7px 11px;border-radius:99px;font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;margin-bottom:17px}
+.ice-event__place{margin-top:auto;color:#50727a!important}
+@media(max-width:900px){.ice-page .ice-hero{min-height:650px;padding:85px 0 145px}.ice-races-gallery{gap:10px}}
+@media(max-width:700px){.ice-page .ice-hero{min-height:690px;padding:95px 0 175px}.ice-page .ice-hero h1{font-size:clamp(48px,12vw,66px);line-height:.92}.ice-page .ice-hero .bw-hero__tagline{font-size:23px!important}.ice-races-gallery{grid-template-columns:1fr 1fr}.ice-races-gallery figure:last-child{grid-column:1/-1;aspect-ratio:1.6}.ice-races-gallery figcaption{font-size:11px;left:12px;bottom:12px}.ice-intro-photo{aspect-ratio:1.25}.ice-journey-photo{aspect-ratio:1.5}}
+
+/* Identidad Moksha: blanco, gris, carbón y amarillo; el azul queda como acento frío. */
+.ice-page{--bw-yellow:#ffc700;--ice:#d9e8eb;background:#fff;color:#202020}
+.ice-page .bw-eyebrow span{background:#ffc700}
+.ice-page h2 em{color:#9a7b00}
+.ice-page .bw-btn--primary{background:#ffc700;border-color:#ffc700;color:#181818}
+.ice-page .bw-btn--primary:hover{background:#ffda40;border-color:#ffda40}
+.ice-page .bw-btn--outline-dark{color:#202020;border-color:#202020}
+.ice-page .bw-btn--outline-dark:hover{background:#202020;color:#fff}
+.ice-page .ice-hero{background:#202020}
+.ice-page .ice-hero .bw-hero__image{left:auto;right:0;width:52%;object-position:center 25%}
+.ice-page .ice-hero .bw-hero__veil{background:linear-gradient(90deg,#202020 0%,#202020 45%,#202020e0 58%,#2020202b 83%),linear-gradient(0deg,#202020b8,transparent 40%)}
+.ice-page .ice-hero .bw-hero__content{z-index:3}
+.ice-page .ice-hero h1 em{display:inline-block;width:fit-content;font-weight:850;letter-spacing:-.07em;color:#e8f5f6;background:linear-gradient(172deg,#fff 12%,#d2e3e6 35%,#faffff 49%,#91abb4 71%,#f7ffff 94%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:0 1px 1px #ffffff46,0 0 13px #c8eff45c;filter:drop-shadow(0 3px 1px #6c868d)}
+.ice-page .ice-hero h1 em:after{content:"✦";display:inline-block;margin-left:12px;vertical-align:top;font-family:Georgia,serif;font-size:20px;color:#fff;-webkit-text-fill-color:#fff;text-shadow:0 0 12px #d6faff}
+.ice-page .ice-hero .bw-hero__facts{border-color:#ffffff42}
+.ice-intro{background:#fff}
+.ice-method{background:#f3f2ee}
+.ice-method:before{background:linear-gradient(135deg,#fff9,transparent 45%),repeating-linear-gradient(110deg,transparent 0 110px,#cbd5d42e 111px 112px)}
+.ice-pillars article{background:#fff;border-color:#dedbd3;box-shadow:0 12px 32px #2020200a}
+.ice-pillars span{color:#a68500}
+.ice-journey{background:#202020}
+.ice-journey h2 em{color:#ffcf20}
+.ice-journey li{border-color:#ffffff30}
+.ice-journey ol{border-color:#ffffff30}
+.ice-journey li>b{color:#ffc700}
+.ice-journey p{color:#d1d0cb}
+.ice-races{background:linear-gradient(135deg,#1d3b43,#102730)}
+.ice-races h2 em{color:#ffd535}
+.ice-number strong{color:#ffc700}
+.ice-private{background:#fff}
+.ice-private-grid>div:first-child{border-color:#efeee9;box-shadow:0 20px 60px #20202019}
+.ice-tags span{border-color:#d6d2c8;color:#47453e}
+.ice-dates{background:#f4f3ef}
+.ice-event{background:#fff;border-color:#dcd9d0}
+.ice-event time{color:#947700}
+.ice-event a{color:#202020}
+.ice-events-status{background:#fff;border-color:#dcd9d0;color:#57544b!important}
+.ice-care{background:#fff}
+.ice-mobile-cta{background:#ffc700;color:#202020}
+@media(max-width:900px){.ice-page .ice-hero .bw-hero__image{width:62%;object-position:center 44%}.ice-page .ice-hero .bw-hero__veil{background:linear-gradient(90deg,#202020 0%,#202020ed 42%,#20202058 100%),linear-gradient(0deg,#202020bb,transparent 48%)}}
+@media(max-width:700px){.ice-page .ice-hero .bw-hero__image{width:100%;object-position:center 35%}.ice-page .ice-hero .bw-hero__veil{background:linear-gradient(90deg,#202020e8,#2020208a),linear-gradient(0deg,#202020f5,transparent 70%)}.ice-page .ice-hero h1 em:after{font-size:14px;margin-left:7px}}

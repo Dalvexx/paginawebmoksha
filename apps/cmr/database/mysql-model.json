@@ -1,0 +1,1560 @@
+{
+  "real": {
+    "clients": {
+      "columns": [
+        "id",
+        "name",
+        "cedula",
+        "phone",
+        "email",
+        "birth_date",
+        "occupation",
+        "first_contact_date",
+        "interests",
+        "observations",
+        "created_at"
+      ],
+      "primary": [
+        "id"
+      ],
+      "foreign": []
+    },
+    "events": {
+      "columns": [
+        "id",
+        "title",
+        "category",
+        "activity_type",
+        "start_time",
+        "end_time",
+        "location",
+        "address",
+        "price",
+        "reservation",
+        "capacity",
+        "status",
+        "notes",
+        "google_event_id",
+        "legacy_post_id",
+        "kind",
+        "modality",
+        "description",
+        "includes",
+        "recommendations",
+        "preparation",
+        "bring",
+        "activities_json",
+        "facilitators_json",
+        "contraindications_json",
+        "series_id",
+        "sequence_no",
+        "is_exception",
+        "locked_at"
+      ],
+      "primary": [
+        "id"
+      ],
+      "foreign": []
+    },
+    "tickets": {
+      "columns": [
+        "id",
+        "client_id",
+        "activity_type",
+        "total_classes",
+        "remaining_classes",
+        "start_date",
+        "expiry_date",
+        "status"
+      ],
+      "primary": [
+        "id"
+      ],
+      "foreign": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "clients",
+          "from": "client_id",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        }
+      ]
+    },
+    "enrollments": {
+      "columns": [
+        "id",
+        "event_id",
+        "client_id",
+        "price",
+        "attended",
+        "attended_at",
+        "notes",
+        "contacted",
+        "ticket_id",
+        "base_price",
+        "price_responsible",
+        "price_reason",
+        "status",
+        "removed_at",
+        "removed_reason",
+        "attendance_status",
+        "settlement"
+      ],
+      "primary": [
+        "id"
+      ],
+      "foreign": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "tickets",
+          "from": "ticket_id",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        },
+        {
+          "id": 1,
+          "seq": 0,
+          "table": "clients",
+          "from": "client_id",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        },
+        {
+          "id": 2,
+          "seq": 0,
+          "table": "events",
+          "from": "event_id",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        }
+      ]
+    },
+    "payments": {
+      "columns": [
+        "id",
+        "enrollment_id",
+        "amount",
+        "date",
+        "method",
+        "note",
+        "responsible",
+        "recorded_by",
+        "recorded_key",
+        "updated_by",
+        "updated_at",
+        "event_id_at_payment"
+      ],
+      "primary": [
+        "id"
+      ],
+      "foreign": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "enrollments",
+          "from": "enrollment_id",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        }
+      ]
+    },
+    "participations": {
+      "columns": [
+        "id",
+        "client_id",
+        "event_date",
+        "activity_type",
+        "event_name",
+        "notes"
+      ],
+      "primary": [
+        "id"
+      ],
+      "foreign": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "clients",
+          "from": "client_id",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        }
+      ]
+    },
+    "reminders": {
+      "columns": [
+        "id",
+        "client_id",
+        "reminder_date",
+        "message",
+        "status"
+      ],
+      "primary": [
+        "id"
+      ],
+      "foreign": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "clients",
+          "from": "client_id",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        }
+      ]
+    },
+    "settings": {
+      "columns": [
+        "key",
+        "value"
+      ],
+      "primary": [
+        "key"
+      ],
+      "foreign": []
+    },
+    "legacy_archive": {
+      "columns": [
+        "id",
+        "imported_at",
+        "payload"
+      ],
+      "primary": [
+        "id"
+      ],
+      "foreign": []
+    },
+    "activity_log": {
+      "columns": [
+        "id",
+        "actor_id",
+        "actor_name",
+        "actor_username",
+        "action",
+        "entity",
+        "entity_id",
+        "summary",
+        "details",
+        "created_at",
+        "actor_key"
+      ],
+      "primary": [
+        "id"
+      ],
+      "foreign": []
+    },
+    "payment_revisions": {
+      "columns": [
+        "id",
+        "payment_id",
+        "before_json",
+        "after_json",
+        "reason",
+        "actor_name",
+        "actor_key",
+        "created_at"
+      ],
+      "primary": [
+        "id"
+      ],
+      "foreign": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "payments",
+          "from": "payment_id",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        }
+      ]
+    },
+    "enrollment_history": {
+      "columns": [
+        "id",
+        "enrollment_id",
+        "kind",
+        "from_event_id",
+        "to_event_id",
+        "before_json",
+        "after_json",
+        "reason",
+        "responsible",
+        "actor_name",
+        "actor_key",
+        "created_at"
+      ],
+      "primary": [
+        "id"
+      ],
+      "foreign": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "events",
+          "from": "to_event_id",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        },
+        {
+          "id": 1,
+          "seq": 0,
+          "table": "events",
+          "from": "from_event_id",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        },
+        {
+          "id": 2,
+          "seq": 0,
+          "table": "enrollments",
+          "from": "enrollment_id",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        }
+      ]
+    },
+    "activity_catalog": {
+      "columns": [
+        "id",
+        "kind",
+        "label",
+        "color",
+        "active",
+        "aliases_json"
+      ],
+      "primary": [
+        "id"
+      ],
+      "foreign": []
+    },
+    "session_series": {
+      "columns": [
+        "id",
+        "title",
+        "config_json",
+        "active",
+        "next_date",
+        "next_sequence",
+        "created_at"
+      ],
+      "primary": [
+        "id"
+      ],
+      "foreign": []
+    },
+    "event_templates": {
+      "columns": [
+        "id",
+        "name",
+        "kind",
+        "config_json",
+        "created_at"
+      ],
+      "primary": [
+        "id"
+      ],
+      "foreign": []
+    },
+    "facilitators": {
+      "columns": [
+        "id",
+        "name",
+        "bio",
+        "description",
+        "contact",
+        "phone",
+        "email",
+        "notes"
+      ],
+      "primary": [
+        "id"
+      ],
+      "foreign": []
+    },
+    "contraindication_options": {
+      "columns": [
+        "id",
+        "label"
+      ],
+      "primary": [
+        "id"
+      ],
+      "foreign": []
+    },
+    "closure_issues": {
+      "columns": [
+        "id",
+        "enrollment_id",
+        "event_id",
+        "type",
+        "status",
+        "resolution",
+        "reason",
+        "created_at",
+        "resolved_at"
+      ],
+      "primary": [
+        "id"
+      ],
+      "foreign": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "events",
+          "from": "event_id",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        },
+        {
+          "id": 1,
+          "seq": 0,
+          "table": "enrollments",
+          "from": "enrollment_id",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        }
+      ]
+    },
+    "refunds": {
+      "columns": [
+        "id",
+        "enrollment_id",
+        "amount",
+        "date",
+        "method",
+        "responsible",
+        "reason",
+        "actor_name",
+        "actor_key",
+        "event_id_at_refund",
+        "created_at"
+      ],
+      "primary": [
+        "id"
+      ],
+      "foreign": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "events",
+          "from": "event_id_at_refund",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        },
+        {
+          "id": 1,
+          "seq": 0,
+          "table": "enrollments",
+          "from": "enrollment_id",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        }
+      ]
+    },
+    "accounting_entries": {
+      "columns": [
+        "id",
+        "type",
+        "amount",
+        "date",
+        "method",
+        "responsible",
+        "description",
+        "category",
+        "event_id",
+        "reference",
+        "status",
+        "actor_name",
+        "actor_key",
+        "created_at",
+        "updated_at"
+      ],
+      "primary": [
+        "id"
+      ],
+      "foreign": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "events",
+          "from": "event_id",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        }
+      ]
+    },
+    "accounting_revisions": {
+      "columns": [
+        "id",
+        "entry_id",
+        "before_json",
+        "after_json",
+        "reason",
+        "actor_name",
+        "actor_key",
+        "created_at"
+      ],
+      "primary": [
+        "id"
+      ],
+      "foreign": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "accounting_entries",
+          "from": "entry_id",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        }
+      ]
+    },
+    "monthly_statements": {
+      "columns": [
+        "id",
+        "month",
+        "version",
+        "snapshot_json",
+        "fingerprint",
+        "opening",
+        "income",
+        "expense",
+        "closing",
+        "actor_name",
+        "actor_key",
+        "reason",
+        "created_at"
+      ],
+      "primary": [
+        "id"
+      ],
+      "foreign": []
+    },
+    "event_publications": {
+      "columns": [
+        "event_id",
+        "published_at",
+        "published_by"
+      ],
+      "primary": [
+        "event_id"
+      ],
+      "foreign": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "events",
+          "from": "event_id",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        }
+      ]
+    },
+    "registration_requests": {
+      "columns": [
+        "id",
+        "event_id",
+        "name",
+        "phone",
+        "email",
+        "consent_at",
+        "marketing_consent",
+        "state",
+        "created_at",
+        "reviewed_at",
+        "reviewer_id",
+        "client_id",
+        "enrollment_id",
+        "address_hash"
+      ],
+      "primary": [
+        "id"
+      ],
+      "foreign": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "events",
+          "from": "event_id",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        }
+      ]
+    },
+    "content_items": {
+      "columns": [
+        "id",
+        "kind",
+        "slug",
+        "payload",
+        "draft_payload",
+        "status",
+        "updated_at",
+        "published_at",
+        "updated_by"
+      ],
+      "primary": [
+        "id"
+      ],
+      "foreign": []
+    },
+    "editorial_meta": {
+      "columns": [
+        "content_id",
+        "owner_id",
+        "created_at",
+        "imported_at",
+        "revision",
+        "review_state",
+        "review_note",
+        "reviewed_by",
+        "reviewed_at"
+      ],
+      "primary": [
+        "content_id"
+      ],
+      "foreign": []
+    },
+    "editorial_assignments": {
+      "columns": [
+        "content_id",
+        "user_id"
+      ],
+      "primary": [
+        "content_id",
+        "user_id"
+      ],
+      "foreign": []
+    },
+    "editorial_versions": {
+      "columns": [
+        "id",
+        "content_id",
+        "payload",
+        "actor_id",
+        "created_at"
+      ],
+      "primary": [
+        "id"
+      ],
+      "foreign": []
+    },
+    "music_profiles": {
+      "columns": [
+        "id",
+        "slug",
+        "name",
+        "youtube",
+        "spotify",
+        "created_at"
+      ],
+      "primary": [
+        "id"
+      ],
+      "foreign": []
+    }
+  },
+  "demo": {
+    "clients": {
+      "columns": [
+        "id",
+        "name",
+        "cedula",
+        "phone",
+        "email",
+        "birth_date",
+        "occupation",
+        "first_contact_date",
+        "interests",
+        "observations",
+        "created_at"
+      ],
+      "primary": [
+        "id"
+      ],
+      "foreign": []
+    },
+    "events": {
+      "columns": [
+        "id",
+        "title",
+        "category",
+        "activity_type",
+        "start_time",
+        "end_time",
+        "location",
+        "address",
+        "price",
+        "reservation",
+        "capacity",
+        "status",
+        "notes",
+        "google_event_id",
+        "legacy_post_id",
+        "kind",
+        "modality",
+        "description",
+        "includes",
+        "recommendations",
+        "preparation",
+        "bring",
+        "activities_json",
+        "facilitators_json",
+        "contraindications_json",
+        "series_id",
+        "sequence_no",
+        "is_exception",
+        "locked_at"
+      ],
+      "primary": [
+        "id"
+      ],
+      "foreign": []
+    },
+    "tickets": {
+      "columns": [
+        "id",
+        "client_id",
+        "activity_type",
+        "total_classes",
+        "remaining_classes",
+        "start_date",
+        "expiry_date",
+        "status"
+      ],
+      "primary": [
+        "id"
+      ],
+      "foreign": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "clients",
+          "from": "client_id",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        }
+      ]
+    },
+    "enrollments": {
+      "columns": [
+        "id",
+        "event_id",
+        "client_id",
+        "price",
+        "attended",
+        "attended_at",
+        "notes",
+        "contacted",
+        "ticket_id",
+        "base_price",
+        "price_responsible",
+        "price_reason",
+        "status",
+        "removed_at",
+        "removed_reason",
+        "attendance_status",
+        "settlement"
+      ],
+      "primary": [
+        "id"
+      ],
+      "foreign": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "tickets",
+          "from": "ticket_id",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        },
+        {
+          "id": 1,
+          "seq": 0,
+          "table": "clients",
+          "from": "client_id",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        },
+        {
+          "id": 2,
+          "seq": 0,
+          "table": "events",
+          "from": "event_id",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        }
+      ]
+    },
+    "payments": {
+      "columns": [
+        "id",
+        "enrollment_id",
+        "amount",
+        "date",
+        "method",
+        "note",
+        "responsible",
+        "recorded_by",
+        "recorded_key",
+        "updated_by",
+        "updated_at",
+        "event_id_at_payment"
+      ],
+      "primary": [
+        "id"
+      ],
+      "foreign": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "enrollments",
+          "from": "enrollment_id",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        }
+      ]
+    },
+    "participations": {
+      "columns": [
+        "id",
+        "client_id",
+        "event_date",
+        "activity_type",
+        "event_name",
+        "notes"
+      ],
+      "primary": [
+        "id"
+      ],
+      "foreign": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "clients",
+          "from": "client_id",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        }
+      ]
+    },
+    "reminders": {
+      "columns": [
+        "id",
+        "client_id",
+        "reminder_date",
+        "message",
+        "status"
+      ],
+      "primary": [
+        "id"
+      ],
+      "foreign": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "clients",
+          "from": "client_id",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        }
+      ]
+    },
+    "settings": {
+      "columns": [
+        "key",
+        "value"
+      ],
+      "primary": [
+        "key"
+      ],
+      "foreign": []
+    },
+    "legacy_archive": {
+      "columns": [
+        "id",
+        "imported_at",
+        "payload"
+      ],
+      "primary": [
+        "id"
+      ],
+      "foreign": []
+    },
+    "activity_log": {
+      "columns": [
+        "id",
+        "actor_id",
+        "actor_name",
+        "actor_username",
+        "action",
+        "entity",
+        "entity_id",
+        "summary",
+        "details",
+        "created_at",
+        "actor_key"
+      ],
+      "primary": [
+        "id"
+      ],
+      "foreign": []
+    },
+    "payment_revisions": {
+      "columns": [
+        "id",
+        "payment_id",
+        "before_json",
+        "after_json",
+        "reason",
+        "actor_name",
+        "actor_key",
+        "created_at"
+      ],
+      "primary": [
+        "id"
+      ],
+      "foreign": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "payments",
+          "from": "payment_id",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        }
+      ]
+    },
+    "enrollment_history": {
+      "columns": [
+        "id",
+        "enrollment_id",
+        "kind",
+        "from_event_id",
+        "to_event_id",
+        "before_json",
+        "after_json",
+        "reason",
+        "responsible",
+        "actor_name",
+        "actor_key",
+        "created_at"
+      ],
+      "primary": [
+        "id"
+      ],
+      "foreign": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "events",
+          "from": "to_event_id",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        },
+        {
+          "id": 1,
+          "seq": 0,
+          "table": "events",
+          "from": "from_event_id",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        },
+        {
+          "id": 2,
+          "seq": 0,
+          "table": "enrollments",
+          "from": "enrollment_id",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        }
+      ]
+    },
+    "activity_catalog": {
+      "columns": [
+        "id",
+        "kind",
+        "label",
+        "color",
+        "active",
+        "aliases_json"
+      ],
+      "primary": [
+        "id"
+      ],
+      "foreign": []
+    },
+    "session_series": {
+      "columns": [
+        "id",
+        "title",
+        "config_json",
+        "active",
+        "next_date",
+        "next_sequence",
+        "created_at"
+      ],
+      "primary": [
+        "id"
+      ],
+      "foreign": []
+    },
+    "event_templates": {
+      "columns": [
+        "id",
+        "name",
+        "kind",
+        "config_json",
+        "created_at"
+      ],
+      "primary": [
+        "id"
+      ],
+      "foreign": []
+    },
+    "facilitators": {
+      "columns": [
+        "id",
+        "name",
+        "bio",
+        "description",
+        "contact",
+        "phone",
+        "email",
+        "notes"
+      ],
+      "primary": [
+        "id"
+      ],
+      "foreign": []
+    },
+    "contraindication_options": {
+      "columns": [
+        "id",
+        "label"
+      ],
+      "primary": [
+        "id"
+      ],
+      "foreign": []
+    },
+    "closure_issues": {
+      "columns": [
+        "id",
+        "enrollment_id",
+        "event_id",
+        "type",
+        "status",
+        "resolution",
+        "reason",
+        "created_at",
+        "resolved_at"
+      ],
+      "primary": [
+        "id"
+      ],
+      "foreign": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "events",
+          "from": "event_id",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        },
+        {
+          "id": 1,
+          "seq": 0,
+          "table": "enrollments",
+          "from": "enrollment_id",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        }
+      ]
+    },
+    "refunds": {
+      "columns": [
+        "id",
+        "enrollment_id",
+        "amount",
+        "date",
+        "method",
+        "responsible",
+        "reason",
+        "actor_name",
+        "actor_key",
+        "event_id_at_refund",
+        "created_at"
+      ],
+      "primary": [
+        "id"
+      ],
+      "foreign": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "events",
+          "from": "event_id_at_refund",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        },
+        {
+          "id": 1,
+          "seq": 0,
+          "table": "enrollments",
+          "from": "enrollment_id",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        }
+      ]
+    },
+    "accounting_entries": {
+      "columns": [
+        "id",
+        "type",
+        "amount",
+        "date",
+        "method",
+        "responsible",
+        "description",
+        "category",
+        "event_id",
+        "reference",
+        "status",
+        "actor_name",
+        "actor_key",
+        "created_at",
+        "updated_at"
+      ],
+      "primary": [
+        "id"
+      ],
+      "foreign": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "events",
+          "from": "event_id",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        }
+      ]
+    },
+    "accounting_revisions": {
+      "columns": [
+        "id",
+        "entry_id",
+        "before_json",
+        "after_json",
+        "reason",
+        "actor_name",
+        "actor_key",
+        "created_at"
+      ],
+      "primary": [
+        "id"
+      ],
+      "foreign": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "accounting_entries",
+          "from": "entry_id",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        }
+      ]
+    },
+    "monthly_statements": {
+      "columns": [
+        "id",
+        "month",
+        "version",
+        "snapshot_json",
+        "fingerprint",
+        "opening",
+        "income",
+        "expense",
+        "closing",
+        "actor_name",
+        "actor_key",
+        "reason",
+        "created_at"
+      ],
+      "primary": [
+        "id"
+      ],
+      "foreign": []
+    },
+    "event_publications": {
+      "columns": [
+        "event_id",
+        "published_at",
+        "published_by"
+      ],
+      "primary": [
+        "event_id"
+      ],
+      "foreign": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "events",
+          "from": "event_id",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        }
+      ]
+    },
+    "registration_requests": {
+      "columns": [
+        "id",
+        "event_id",
+        "name",
+        "phone",
+        "email",
+        "consent_at",
+        "marketing_consent",
+        "state",
+        "created_at",
+        "reviewed_at",
+        "reviewer_id",
+        "client_id",
+        "enrollment_id",
+        "address_hash"
+      ],
+      "primary": [
+        "id"
+      ],
+      "foreign": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "events",
+          "from": "event_id",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        }
+      ]
+    },
+    "content_items": {
+      "columns": [
+        "id",
+        "kind",
+        "slug",
+        "payload",
+        "draft_payload",
+        "status",
+        "updated_at",
+        "published_at",
+        "updated_by"
+      ],
+      "primary": [
+        "id"
+      ],
+      "foreign": []
+    },
+    "editorial_meta": {
+      "columns": [
+        "content_id",
+        "owner_id",
+        "created_at",
+        "imported_at",
+        "revision",
+        "review_state",
+        "review_note",
+        "reviewed_by",
+        "reviewed_at"
+      ],
+      "primary": [
+        "content_id"
+      ],
+      "foreign": []
+    },
+    "editorial_assignments": {
+      "columns": [
+        "content_id",
+        "user_id"
+      ],
+      "primary": [
+        "content_id",
+        "user_id"
+      ],
+      "foreign": []
+    },
+    "editorial_versions": {
+      "columns": [
+        "id",
+        "content_id",
+        "payload",
+        "actor_id",
+        "created_at"
+      ],
+      "primary": [
+        "id"
+      ],
+      "foreign": []
+    },
+    "music_profiles": {
+      "columns": [
+        "id",
+        "slug",
+        "name",
+        "youtube",
+        "spotify",
+        "created_at"
+      ],
+      "primary": [
+        "id"
+      ],
+      "foreign": []
+    }
+  },
+  "access": {
+    "users": {
+      "columns": [
+        "id",
+        "name",
+        "username",
+        "password_hash",
+        "password_salt",
+        "role",
+        "active",
+        "created_at",
+        "audit_key"
+      ],
+      "primary": [
+        "id"
+      ],
+      "foreign": []
+    },
+    "sessions": {
+      "columns": [
+        "token_hash",
+        "user_id",
+        "csrf",
+        "created_at",
+        "last_seen",
+        "expires_at"
+      ],
+      "primary": [
+        "token_hash"
+      ],
+      "foreign": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "users",
+          "from": "user_id",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        }
+      ]
+    },
+    "login_attempts": {
+      "columns": [
+        "id",
+        "username",
+        "address",
+        "created_at"
+      ],
+      "primary": [
+        "id"
+      ],
+      "foreign": []
+    },
+    "activity_log": {
+      "columns": [
+        "id",
+        "actor_id",
+        "actor_name",
+        "actor_username",
+        "action",
+        "entity",
+        "entity_id",
+        "summary",
+        "details",
+        "created_at",
+        "actor_key"
+      ],
+      "primary": [
+        "id"
+      ],
+      "foreign": []
+    },
+    "site_permissions": {
+      "columns": [
+        "user_id",
+        "scope"
+      ],
+      "primary": [
+        "user_id",
+        "scope"
+      ],
+      "foreign": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "users",
+          "from": "user_id",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        }
+      ]
+    },
+    "site_only": {
+      "columns": [
+        "user_id"
+      ],
+      "primary": [
+        "user_id"
+      ],
+      "foreign": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "users",
+          "from": "user_id",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        }
+      ]
+    },
+    "site_sessions": {
+      "columns": [
+        "token_hash",
+        "user_id",
+        "csrf",
+        "created_at",
+        "last_seen",
+        "expires_at"
+      ],
+      "primary": [
+        "token_hash"
+      ],
+      "foreign": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "users",
+          "from": "user_id",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        }
+      ]
+    }
+  },
+  "google": {
+    "meta": {
+      "columns": [
+        "key",
+        "value"
+      ],
+      "primary": [
+        "key"
+      ],
+      "foreign": []
+    },
+    "links": {
+      "columns": [
+        "calendar_id",
+        "local_id",
+        "generation",
+        "remote_id",
+        "hash",
+        "state",
+        "last_sync"
+      ],
+      "primary": [
+        "calendar_id",
+        "local_id"
+      ],
+      "foreign": []
+    }
+  }
+}

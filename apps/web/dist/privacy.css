@@ -1,0 +1,38 @@
+.privacy-page{padding-top:115px;padding-bottom:75px}
+.pp-heading{padding:35px 0 45px;border-bottom:1px solid #dad6ca;margin-bottom:45px}
+.pp-heading .eyebrow{font-size:10px;letter-spacing:.15em;color:#8b710c}
+.pp-heading h1{font-size:clamp(34px,4.8vw,62px);font-weight:600;letter-spacing:-.05em;line-height:1.05;margin:20px 0}
+.pp-heading h1 em{font-family:Georgia,serif;font-weight:400;color:#8c7100}
+.pp-heading>p:not(.eyebrow){font-size:14px;line-height:1.7;color:#6b675c;max-width:610px}
+.pp-meta{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:10px;color:#837b68;margin-top:23px}
+.pp-layout{display:grid;grid-template-columns:265px minmax(0,1fr);gap:65px;align-items:start}
+.pp-index{position:sticky;top:130px;font-size:11px}
+.pp-index>p{text-transform:uppercase;font-size:9px;letter-spacing:.13em;font-weight:750;color:#84713c;margin:0 0 13px}
+.pp-index nav{display:grid;gap:3px}
+.pp-index nav a{display:flex;align-items:baseline;gap:10px;line-height:1.45;padding:7px 0;color:#635e52;font-size:10px;text-decoration:none}
+.pp-index nav a>span{font-size:9px;color:#a58a25;flex:none}
+.pp-index nav a:hover{color:#867000}
+.pp-contact-link{display:inline-flex;padding:14px 0;border-top:1px solid #d8d2c2;margin-top:16px;font-size:10px;color:#6b5815;font-weight:700}
+.pp-content{min-width:0}
+.pp-content>section{scroll-margin-top:130px;border-bottom:1px solid #dedacf;padding-bottom:25px;margin-bottom:30px}
+.pp-content h2{display:flex;align-items:baseline;gap:12px;font-size:23px;letter-spacing:-.03em;line-height:1.3;font-weight:650;margin:0 0 18px}
+.pp-content h2>span{color:#a48306;font-size:10px;letter-spacing:0;flex:none}
+.pp-content p,.pp-content li{font-size:13px;line-height:1.85;color:#656055;max-width:none}
+.pp-content p{margin:0 0 16px}
+.pp-content ul{padding-left:19px;margin:0 0 18px;display:grid;gap:11px}
+.pp-content li::marker{color:#ad8c1c}
+.pp-content strong{color:#353329;font-weight:650}
+.pp-content a{color:#786018;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.pp-contact{margin:22px 0 0;padding:20px 24px;background:#fff;border:1px solid #ded8c9;border-radius:16px}
+.pp-contact>div{display:grid;grid-template-columns:155px 1fr;gap:16px;padding:11px 0;border-bottom:1px solid #e8e3d7}
+.pp-contact>div:last-child{border:0}
+.pp-contact dt{font-size:11px;color:#504b3c;font-weight:650}
+.pp-contact dd{font-size:12px;line-height:1.7;margin:0;color:#6b6557;overflow-wrap:anywhere}
+.pp-final{padding:25px 28px;background:#24251f;color:#fff;border-radius:17px}
+.pp-final strong{color:#f0c62e;font-size:16px}
+.pp-final p,.pp-final a{color:#e3dfd2;font-size:12px;margin:10px 0 0}
+.privacy-page :is(a,button):focus-visible{outline:2px solid #a9870d;outline-offset:4px}
+@media(max-width:1000px){.pp-layout{grid-template-columns:220px minmax(0,1fr);gap:35px}.pp-contact>div{grid-template-columns:1fr;gap:6px}}
+@media(max-width:750px){.privacy-page{padding-top:85px;padding-bottom:48px}.pp-heading{padding:25px 0 30px;margin-bottom:27px}.pp-heading h1{font-size:38px;line-height:1.1}.pp-heading>p:not(.eyebrow){font-size:13px}.pp-layout{display:block}.pp-index{position:static;margin-bottom:32px;padding-bottom:20px;border-bottom:1px solid #d8d2c2}.pp-index nav{grid-template-columns:1fr 1fr;gap:2px 18px}.pp-index nav a{font-size:10px}.pp-contact-link{margin-top:12px;border:0;padding-bottom:0}.pp-content h2{font-size:22px;gap:9px}.pp-content p,.pp-content li{font-size:13px;line-height:1.8}.pp-content>section{scroll-margin-top:105px;padding-bottom:19px;margin-bottom:25px}.pp-contact{padding:13px 18px}.pp-final{padding:23px}}
+@media(max-width:360px){.pp-heading h1{font-size:32px}.pp-index nav{grid-template-columns:1fr}}
+@media print{.site-header,.site-menu,.site-footer,.review,.skip,.pp-index,#message-dialog{display:none!important}.privacy-page{padding:0;width:100%;max-width:none}.pp-heading{padding-top:0}.pp-layout{display:block}.pp-content section{break-inside:auto}.pp-content h2{break-after:avoid}.pp-content p,.pp-content li{font-size:10pt}.pp-final{background:#fff;border:1px solid #aaa}.pp-final strong,.pp-final p,.pp-final a{color:#111}}
