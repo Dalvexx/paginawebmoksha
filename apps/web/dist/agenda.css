@@ -253,3 +253,15 @@
 .agenda-feature-grid .agenda-feature-head>a span{display:inline;width:auto;height:auto;border-radius:0;background:none;color:inherit;font-size:14px;line-height:1}
 @media(max-width:600px){.agenda-feature-grid .agenda-feature-head{grid-template-columns:39px minmax(0,1fr)}.agenda-feature-grid .agenda-feature-head>a{grid-column:2;justify-self:start;min-height:34px;padding:8px 14px;font-size:10px}}
 @media(prefers-reduced-motion:reduce){.agenda-feature-grid .agenda-feature-head>a{transition:none}.agenda-feature-grid .agenda-feature-head>a::before{animation:none}}
+
+/* Agenda en celular: una clase semanal por pantalla, legible, deslizable con las flechas. */
+@media(max-width:600px){
+  .agenda-feature-weekly .agenda-class-tile{flex-basis:100%;min-height:0;padding:14px}
+  .agenda-feature-weekly .agenda-class-day{font-size:12px}
+  .agenda-feature-weekly .agenda-class-tile img{height:180px;margin:10px 0 12px;border-radius:12px}
+  .agenda-feature-weekly .agenda-class-tile strong{font-size:18px;min-height:0}
+  .agenda-feature-weekly .agenda-class-time{font-size:13px;padding-top:10px}
+  .agenda-feature-weekly .agenda-class-time b{flex-basis:34px;width:34px;height:34px}
+  .agenda-weekly-position{font-size:12px}
+  .agenda-weekly-controls button{width:38px;height:38px}
+}

@@ -161,3 +161,20 @@ body:not(:has(#photo-hero,.moksha-hero,main > .bw-page,main > .event-detail-page
 html{scroll-behavior:smooth;scroll-padding-top:100px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .nav-right .nav-login{display:inline-flex;align-items:center;min-height:42px;margin-right:14px;color:inherit;font-size:.84rem;font-weight:700;text-decoration:none}.nav-right .nav-login:hover{text-decoration:underline;text-decoration-color:#ffc700;text-underline-offset:5px}@media(max-width:660px){.nav-right .nav-login{margin-right:8px;font-size:.78rem}}
+
+/* Header en celular: "Ingresar" pasa a ícono para que quepa junto a "Hablemos" en una sola fila. */
+.nav-right{display:flex;align-items:center;justify-content:flex-end;flex-wrap:nowrap;gap:0}
+.nav-right .nav-login{gap:7px;white-space:nowrap}
+.nav-login-icon{display:none;flex:none}
+@media(max-width:600px){
+  .nav-right{gap:6px}
+  .nav-right .nav-login,body .nav-right .nav-login{justify-content:center;width:36px;min-height:36px;height:36px;margin:0;padding:0;border:1px solid #ffffff40;border-radius:50%}
+  .nav-right .nav-login span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .nav-login-icon{display:block}
+  .nav-right .btn,body .nav-right .btn{min-width:0;white-space:nowrap}
+}
+/* Footer: logos de YouTube y WhatsApp en SVG. */
+.footer-socials a{gap:7px;grid-auto-flow:column;padding:0 12px}
+.footer-socials a svg{flex:none}
+.footer-socials a span{font-size:12px}
+@media(max-width:600px){.footer-socials a{width:44px;padding:0}.footer-socials a span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
