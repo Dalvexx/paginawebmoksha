@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {openAuth,createUser} from '../auth.mjs';
-import {openDatabase,saveEvent} from '../db.mjs';
+import {openDatabase,saveEvent,saveClient} from '../db.mjs';
 import {initPlatform,createEditor,setGrants,hasCrmAccess,loginSite,siteSession,logoutSite,setPublication,listPublicEvents,submitRequest,listRequests,decideRequest,saveContent,getContent,publishContent} from '../platform.mjs';
 
 test('permisos separados, publicación real, solicitud pendiente y revisión editorial',async()=>{
@@ -26,19 +26,30 @@ test('permisos separados, publicación real, solicitud pendiente y revisión edi
     assert.equal(getContent(real,'blog','lectura',false).payload.title,'Cambio sin aprobar');
     publishContent(real,auth,'blog','lectura',true,admin);
     assert.equal(getContent(real,'blog','lectura').payload.title,'Cambio sin aprobar');
-    const id=saveEvent(real,{title:'Encuentro real',category:'Meditación',start_time:'2030-05-20T09:00',end_time:'2030-05-20T12:00',price:80000,reservation:0,capacity:2,status:'Confirmado'});
+    const id=saveEvent(real,{title:'Encuentro real',category:'Meditación',start_time:'2030-05-20T09:00',end_time:'2030-05-20T12:00',price:80000,reservation:0,capacity:5,status:'Confirmado'});
     assert.equal(listPublicEvents(real).length,0);
     assert.throws(()=>setPublication(real,id,true,editor),/administrador/);
     setPublication(real,id,true,admin);
     assert.equal(listPublicEvents(real).length,1);
     const request=submitRequest(real,id,{name:'Participante',phone:'3001234567',consent:true},'127.0.0.1','local-secret');
-    assert.equal(listPublicEvents(real)[0].available,2);
+    assert.equal(listPublicEvents(real)[0].available,5);
     assert.equal(listRequests(real).length,1);
     assert.throws(()=>submitRequest(real,id,{name:'Participante',phone:'3001234567',consent:true},'127.0.0.1','local-secret'),/pendiente/);
     const approved=decideRequest(real,request.id,'approved',admin);
     assert.equal(approved.state,'approved');
-    assert.equal(listPublicEvents(real)[0].available,1);
+    assert.equal(listPublicEvents(real)[0].available,4);
     assert.equal(listRequests(real).length,0);
+    // "Ya soy cliente": se reconoce por celular o cédula sin pedir los datos otra vez.
+    const known=saveClient(real,{name:'Clienta Conocida',cedula:'1.121.000.111',phone:'+57 310 555 1234',email:'conocida@example.com'});
+    assert.throws(()=>submitRequest(real,id,{existingClient:true,identifier:'3109999999',consent:true},'10.0.0.9','local-secret'),/No encontramos/);
+    const byPhone=submitRequest(real,id,{existingClient:true,identifier:'310 555 1234',consent:true},'10.0.0.9','local-secret');
+    assert.equal(byPhone.notice.existing_client,true);
+    assert.equal(byPhone.notice.name,'Clienta Conocida');
+    assert.equal(listRequests(real)[0].client_id,known);
+    assert.throws(()=>submitRequest(real,id,{existingClient:true,identifier:'1121000111',consent:true},'10.0.0.9','local-secret'),/pendiente/);
+    assert.equal(decideRequest(real,byPhone.id,'approved',admin).client_id,known);
+    for(let i=0;i<5;i++)assert.throws(()=>submitRequest(real,id,{existingClient:true,identifier:'3000000'+i+'99',consent:true},'10.0.0.8','local-secret'));
+    assert.throws(()=>submitRequest(real,id,{existingClient:true,identifier:'1121000111',consent:true},'10.0.0.8','local-secret'),/Demasiados/);
     logoutSite(auth,siteSession(auth,login.token));
     assert.equal(siteSession(auth,login.token),null);
   }finally{real.close();auth.close();}

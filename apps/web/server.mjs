@@ -15,6 +15,7 @@ import {handleNewsletter} from './newsletter-api.mjs';
 import {handleMusicAudio} from './music-audio-api.mjs';
 import {resolveMusicVersion,handleMusicRating,handleMusicVersion,handleMusicVersions,handleMusicPdf} from './music-extras-api.mjs';
 import {platform,apiJson,jsonBody,validOrigin,siteCookie,tokenFrom} from './platform-client.mjs';
+import {notifyBooking} from './booking-notify.mjs';
 import {platformPage,platformShell} from './platform-pages.mjs';
 import {handleMediaUpload,serveMedia,validateMediaReferences} from './site-media-api.mjs';
 import {setEvents} from './dist/repository.js';
@@ -80,7 +81,10 @@ const server=http.createServer(async(req,res)=>{
     if(/^\/api\/v1\/events\/\d+$/.test(p)&&req.method==='GET'){const result=await platform('events/'+p.split('/')[4]);return apiJson(res,result.status,result.body);}
     if(/^\/api\/v1\/events\/\d+\/requests$/.test(p)&&req.method==='POST'){
       if(!validOrigin(req))return apiJson(res,403,{error:'Origen no autorizado.'});
-      const b=await jsonBody(req),result=await platform('events/'+p.split('/')[4]+'/requests','POST',{...b,address:req.socket.remoteAddress||'local'});return apiJson(res,result.status,result.body);
+      const b=await jsonBody(req),result=await platform('events/'+p.split('/')[4]+'/requests','POST',{...b,address:req.headers['x-real-ip']||req.socket.remoteAddress||'local'});
+      // El aviso interno (con los datos del cliente reconocido) nunca vuelve al navegador.
+      const {notice,...publicBody}=result.body||{};if(result.status===201&&notice)notifyBooking(notice).catch(()=>{});
+      return apiJson(res,result.status,publicBody);
     }
     if(p==='/api/v1/music-index'&&req.method==='GET'){const result=await platform('content/music');if(result.status!==200)return apiJson(res,result.status,result.body);return apiJson(res,200,{data:result.body.data.map(({payload:s})=>({slug:s.slug,title:s.title,artist:s.artist,artistSlug:s.artistSlug,key:s.key,hasChords:s.hasChords,credits:s.credits,version:s.version}))});}
     if(/^\/api\/v1\/content\/(blog|music)(\/[a-z0-9-]+)?$/.test(p)&&req.method==='GET'){const result=await platform('content/'+p.slice('/api/v1/content/'.length));return apiJson(res,result.status,result.body);}

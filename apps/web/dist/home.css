@@ -1522,3 +1522,6 @@ body:has(#medita-con-moksha-home) :is(section[id],main[id]):not(#medita-con-moks
 .menu-is-open .home-meditate-card,.menu-is-open .home-trust-track,.menu-is-open .home-stories-loop-track,.menu-is-open .home-photo-track,.menu-is-open .moksha-hero-actions>.btn::after{animation-play-state:paused!important}
 
 .home-special-controls[hidden]{display:none}.home-events-empty{grid-column:1/-1;min-height:260px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:32px 22px;color:#747474}.home-events-empty strong{font-size:20px;color:#242424;font-weight:600}.home-events-empty p{max-width:380px;line-height:1.6}.home-events-empty .text-link{margin-top:12px}
+
+/* Inicio en celular: las tarjetas de prácticas respetan el margen lateral de la página. */
+@media(max-width:760px){.home-experience-scroll{margin-right:0}}
