@@ -8,4 +8,6 @@ Original media is outside the public tree in originales. Historical source and o
 
 ## GitHub sync
 
-After verifying a requested code or documentation change, commit only the files and hunks you changed. Add the commit trailer `Moksha-Auto-Push: yes` to mark it ready for scheduled sync to `Dalvexx/paginawebmoksha` on `main`. Leave unrelated user edits and private data out. Keep changes on a different branch until they reach `main` through the intended workflow. The scheduled push only publishes a fast-forward consisting entirely of marked commits.
+At the start of a requested change, or when the user asks to sync, check the worktree and fetch `origin/main` from `Dalvexx/paginawebmoksha`. Compare the local and remote commits and review any incoming changes. If `main` is only behind and the incoming changes preserve local edits, update it with `git merge --ff-only origin/main`. Leave the worktree as it is when there are no incoming commits. If histories diverge or incoming changes overlap local edits, review both sides before integrating and preserve both contributors' work. Respect the intended branch workflow for changes made outside `main`.
+
+After completing and verifying a requested change, commit only your changes with the trailer `Moksha-Auto-Push: yes`. If the change is on `main`, run `/bin/bash scripts/sync-github.sh` from this root. Leave unrelated user edits and private data out. Do not schedule syncs or run them for read-only work unless the user explicitly asks to check GitHub and sync.
