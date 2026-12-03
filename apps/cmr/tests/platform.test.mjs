@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {openAuth,createUser} from '../auth.mjs';
 import {openDatabase,saveEvent,saveClient} from '../db.mjs';
-import {initPlatform,createEditor,setGrants,hasCrmAccess,loginSite,siteSession,logoutSite,setPublication,listPublicEvents,submitRequest,listRequests,decideRequest,saveContent,getContent,publishContent} from '../platform.mjs';
+import {botClient,botReservation,initPlatform,createEditor,setGrants,hasCrmAccess,loginSite,siteSession,logoutSite,setPublication,listPublicEvents,submitRequest,listRequests,decideRequest,saveContent,getContent,publishContent} from '../platform.mjs';
 
 test('permisos separados, publicación real, solicitud pendiente y revisión editorial',async()=>{
   const auth=openAuth(':memory:'),real=openDatabase(':memory:');
@@ -50,6 +50,18 @@ test('permisos separados, publicación real, solicitud pendiente y revisión edi
     assert.equal(decideRequest(real,byPhone.id,'approved',admin).client_id,known);
     for(let i=0;i<5;i++)assert.throws(()=>submitRequest(real,id,{existingClient:true,identifier:'3000000'+i+'99',consent:true},'10.0.0.8','local-secret'));
     assert.throws(()=>submitRequest(real,id,{existingClient:true,identifier:'1121000111',consent:true},'10.0.0.8','local-secret'),/Demasiados/);
+    // Bot de WhatsApp: prerreserva de dos personas (una ya es cliente), sin duplicar fichas.
+    assert.equal(botClient(real,'+57 310-555-1234').name,'Clienta Conocida');
+    assert.equal(botClient(real,'3999999999'),null);
+    const before=real.prepare('SELECT COUNT(*) n FROM clients').get().n;
+    const bot=botReservation(real,id,{participants:[{name:'Clienta Conocida',cedula:'1121000111',phone:'3105551234'},{name:'Hermana Nueva',cedula:'40.111.222',phone:'3201112233'}]});
+    assert.deepEqual(bot.requests.map(r=>[r.existing,r.duplicate]),[[true,false],[false,false]]);
+    assert.equal(real.prepare('SELECT COUNT(*) n FROM clients').get().n,before+1);
+    assert.equal(real.prepare("SELECT cedula FROM clients WHERE name='Hermana Nueva'").get().cedula,'40.111.222');
+    assert.equal(listRequests(real).find(r=>r.name==='Hermana Nueva').source,'whatsapp');
+    assert.equal(botReservation(real,id,{participants:[{name:'Hermana Nueva',cedula:'40111222',phone:'3201112233'}]}).requests[0].duplicate,true);
+    assert.throws(()=>botReservation(real,id,{participants:[{name:'Sin datos',cedula:'',phone:''}]}),/cédula/);
+    assert.throws(()=>botReservation(real,id,{participants:Array.from({length:6},(_,i)=>({name:'Persona '+i,cedula:'9900'+i+'11',phone:'30000000'+i+'1'}))}),/cupos/);
     logoutSite(auth,siteSession(auth,login.token));
     assert.equal(siteSession(auth,login.token),null);
   }finally{real.close();auth.close();}

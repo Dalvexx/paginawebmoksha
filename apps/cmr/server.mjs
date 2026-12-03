@@ -16,7 +16,7 @@ import {accountingReport,maintainStatements,statementList,saveStatement,saveAcco
 import {GoogleCalendar} from './google-calendar.mjs';
 import {publicExperience,previewHTML} from './public-preview.mjs';
 import {timingSafeEqual} from 'node:crypto';
-import {initPlatform,seedPlatformContent,hasCrmAccess,listPlatformUsers,createEditor,setGrants,loginSite,siteSession,logoutSite,listPublicEvents,listPublicWeekly,publicEvent,setPublication,submitRequest,listRequests,decideRequest,listContent,getContent,saveContent,publishContent} from './platform.mjs';
+import {botClient,botReservation,initPlatform,seedPlatformContent,hasCrmAccess,listPlatformUsers,createEditor,setGrants,loginSite,siteSession,logoutSite,listPublicEvents,listPublicWeekly,publicEvent,setPublication,submitRequest,listRequests,decideRequest,listContent,getContent,saveContent,publishContent} from './platform.mjs';
 const root=dirname(fileURLToPath(import.meta.url)),dataDir=process.env.MOKSHA_DATA_DIR||join(root,'..','..','.local-data','cmr');
 mkdirSync(dataDir,{recursive:true});
 const realPath=join(dataDir,'moksha.sqlite');
@@ -72,6 +72,8 @@ const server=http.createServer(async(req,res)=>{
       if(p==='/api/platform/internal/events'&&req.method==='GET')return json(res,200,{data:listPublicEvents(real)});
       if(p==='/api/platform/internal/weekly'&&req.method==='GET')return json(res,200,{data:listPublicWeekly(real)});
       if(/^\/api\/platform\/internal\/events\/\d+$/.test(p)&&req.method==='GET')return json(res,200,publicEvent(real,p.split('/')[5]));
+      if(p==='/api/platform/internal/bot/client'&&req.method==='GET')return json(res,200,{client:botClient(real,url.searchParams.get('phone')||'')});
+      if(/^\/api\/platform\/internal\/bot\/events\/\d+\/reservations$/.test(p)&&req.method==='POST')return json(res,201,botReservation(real,p.split('/')[6],b));
       if(/^\/api\/platform\/internal\/events\/\d+\/requests$/.test(p)&&req.method==='POST')return json(res,201,submitRequest(real,p.split('/')[5],b,String(b.address||req.socket.remoteAddress||'local'),platformKey));
       if(/^\/api\/platform\/internal\/content\/(blog|music)$/.test(p)&&req.method==='GET')return json(res,200,{data:listContent(real,p.split('/')[5])});
       if(/^\/api\/platform\/internal\/content\/(blog|music)\/[a-z0-9-]+$/.test(p)&&req.method==='GET')return json(res,200,getContent(real,p.split('/')[5],p.split('/')[6]));
