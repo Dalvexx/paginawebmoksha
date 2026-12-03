@@ -13,6 +13,8 @@ export function upgradeFinance(db){
 export function responsible(value){if(!RESPONSIBLES.includes(value))fail('Selecciona quién recibió el dinero o autorizó el valor.');return value;}
 export function row(db,table,id){const r=db.prepare(`SELECT * FROM ${table} WHERE id=?`).get(Number(id));if(!r)fail('No se encontró el registro.',404);return r;}
 export function totalPaid(db,id,except=0){return db.prepare('SELECT COALESCE(SUM(amount),0) n FROM payments WHERE enrollment_id=? AND id<>?').get(id,except).n-db.prepare('SELECT COALESCE(SUM(amount),0) n FROM refunds WHERE enrollment_id=?').get(id).n;}
+// Same result as totalPaid for every enrollment, in two grouped queries.
+export function paidTotals(db){const net=new Map();for(const r of db.prepare('SELECT enrollment_id,SUM(amount) n FROM payments GROUP BY enrollment_id').all())net.set(Number(r.enrollment_id),Number(r.n));for(const r of db.prepare('SELECT enrollment_id,SUM(amount) n FROM refunds GROUP BY enrollment_id').all())net.set(Number(r.enrollment_id),(net.get(Number(r.enrollment_id))||0)-Number(r.n));return id=>net.get(Number(id))||0;}
 export function active(e){if(e.status==='removed')fail('Esta persona fue retirada del evento.');}
 export function priceData(db,e,b){if(pairInfo(db,e.id)?.payer_id&&b.price!==undefined&&Number(b.price)!==0)fail('El cobro del 2×1 está en la persona principal.');const event=row(db,'events',e.event_id),price=e.ticket_id?0:amount(b.price??e.price??event.price,'Precio acordado'),changed=price!==e.price;
   if(price<totalPaid(db,e.id||0))fail('El precio no puede ser menor a los abonos registrados.');
