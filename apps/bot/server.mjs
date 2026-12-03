@@ -29,7 +29,7 @@ export function createBot({config,store,evolution,cmr,llm,now=()=>new Date(),wai
   async function processChat(phone){
     const pending=buffers.get(phone);buffers.delete(phone);
     if(!pending?.parts.length)return;
-    const who={phone,name:pending.name};
+    const who={phone,name:pending.name,lid:pending.lid};
     const to=pending.to;
     const userText=pending.parts.join('\n');
     if(/^\/reiniciar\b/i.test(userText.trim())){store.reset(phone);turns.delete(phone);await evolution.sendText(to,'Conversación reiniciada para pruebas ✅');return;}
@@ -42,7 +42,7 @@ export function createBot({config,store,evolution,cmr,llm,now=()=>new Date(),wai
     silenced.delete(phone);recent.push(now().getTime());turns.set(phone,recent);
     try{
       await evolution.typing(to,2000);
-      const contact=await cmr.client(phone).catch(()=>null);
+      const contact=who.lid?null:await cmr.client(phone).catch(()=>null);
       const {replies,entries}=await runTurn({config,cmr,history:store.history(phone,config.historyLimit),userText,contact,who,llm,now:now(),notifyTeam:(kind,detail)=>notifyTeam(who,kind,detail),log});
       for(const e of entries)store.append(phone,e);
       for(const [i,text] of replies.entries()){if(i){await evolution.typing(to,1200);await wait(1200);}await evolution.sendText(to,text);}
@@ -56,7 +56,7 @@ export function createBot({config,store,evolution,cmr,llm,now=()=>new Date(),wai
 
   // Varios mensajes seguidos se responden juntos; cada contacto se atiende en orden, uno a la vez.
   function enqueue(msg){
-    const current=buffers.get(msg.phone)||{parts:[],name:msg.name,to:msg.phone||msg.jid,timer:null};
+    const current=buffers.get(msg.phone)||{parts:[],name:msg.name,to:msg.lid?msg.jid:msg.phone,lid:Boolean(msg.lid),timer:null};
     current.parts.push(describe(msg));current.name=msg.name||current.name;
     clearTimeout(current.timer);
     current.timer=setTimeout(()=>{
@@ -70,8 +70,10 @@ export function createBot({config,store,evolution,cmr,llm,now=()=>new Date(),wai
   function handle(body){
     const msg=parseIncoming(body);
     if(!msg)return 'ignorado';
-    if(!msg.phone)return log('sin_numero',{jid:msg.jid}),'sin_numero';
-    if(config.allowed.length&&!config.allowed.includes(msg.phone))return 'fuera_de_prueba';
+    // Con LID (ID privado de WhatsApp) no llega el número: se atiende igual usando el ID y se le responde al jid.
+    if(!msg.phone){msg.phone=msg.jid.replace(/\D/g,'');msg.lid=true;}
+    if(!msg.phone)return 'sin_numero';
+    if(config.allowed.length&&!config.allowed.includes(msg.phone))return log('fuera_de_prueba',msg.lid?{lid:msg.phone}:{id:msg.phone.slice(-4)}),'fuera_de_prueba';
     if(!store.claim(msg.id))return 'duplicado';
     store.touchContact(msg.phone,msg.name);
     enqueue(msg);

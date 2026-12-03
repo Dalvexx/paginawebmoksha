@@ -28,7 +28,7 @@ No hace: verificar pagos, confirmar cupos, mover o cancelar inscripciones en el 
 | `EVOLUTION_URL` / `EVOLUTION_KEY` / `EVOLUTION_INSTANCE` | `http://evolution_api:8080` / apikey / `finabotnumber` |
 | `BOT_ALLOWED` | `573187440021,573214373957` (vacío = todos) |
 | `BOT_TEAM_NOTIFY` | números que reciben los avisos |
-| `CMR_URL` / `CMR_HOST` | `http://app:4310` / `127.0.0.1:4310` (Host que acepta el CMR) |
+| `CMR_URL` / `CMR_HOST` | `http://moksha-crm-app-1:4310` / `127.0.0.1:4310` (Host que acepta el CMR) |
 | `MOKSHA_PLATFORM_SERVICE_KEY` | llave de servicio web↔CMR |
 | `DEEPSEEK_API_KEY` / `DEEPSEEK_MODEL` | llave / `deepseek-flash` |
 | `BOT_DATA_DIR` | carpeta del SQLite con el historial (`/data`) |
