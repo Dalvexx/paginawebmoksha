@@ -91,3 +91,12 @@ test('freno anti-bucle: tras el máximo de respuestas por hora deja de contestar
   assert.equal(toUser,3);
   assert.equal(alerts,1);
 });
+
+test('contactos con LID (sin número visible): se atienden y se responde al jid',async()=>{
+  const h=harness({allowed:['257088169209952'],llmScript:()=>({content:'¡Hola! 😊'})});
+  assert.equal(h.bot.handle(upsert({remoteJid:'999000111222333@lid',id:'l0'})),'fuera_de_prueba');
+  assert.equal(h.bot.handle(upsert({remoteJid:'257088169209952@lid',id:'l1'})),'encolado');
+  await h.bot.idle();
+  assert.deepEqual(h.sent,[['257088169209952@lid','¡Hola! 😊']]);
+  assert.match(teamText('humano',{phone:'257088169209952',name:'Ana',lid:true},'x','u'),/sin número visible \(ID de WhatsApp 257088169209952\) \(Ana\)/);
+});

@@ -29,9 +29,9 @@ export function splitMessages(text){
   return String(text||'').split(new RegExp('^\\s*'+MESSAGE_SEPARATOR+'\\s*$','m')).map(x=>x.trim()).filter(Boolean);
 }
 
-export function teamText(kind,{phone,name},detail,crmUrl){
+export function teamText(kind,{phone,name,lid},detail,crmUrl){
   const head={prerreserva:'Nueva prerreserva por WhatsApp',comprobante:'Comprobante de pago recibido',humano:'Piden hablar con una persona',salud:'Consulta de salud para revisar',empresas:'Consulta de empresas',personalizado:'Sesión personalizada',queja:'Queja o reclamo','cambio de fecha':'Cambio de fecha',error:'El bot no pudo responder',otro:'Revisión del equipo'}[kind]||'Revisión del equipo';
-  return `*Moksha bot · ${head}*\n\nContacto: +${phone}${name?` (${name})`:''}\n${detail}\n\n${kind==='prerreserva'?`Confírmala o recházala en el CMR → Web y publicaciones: ${crmUrl}`:'Continúa la conversación desde el WhatsApp del bot.'}`;
+  return `*Moksha bot · ${head}*\n\nContacto: ${lid?`sin número visible (ID de WhatsApp ${phone})`:'+'+phone}${name?` (${name})`:''}\n${detail}\n\n${kind==='prerreserva'?`Confírmala o recházala en el CMR → Web y publicaciones: ${crmUrl}`:'Continúa la conversación desde el WhatsApp del bot.'}`;
 }
 
 export async function llmChat({url,key,model},messages,send=fetch){
