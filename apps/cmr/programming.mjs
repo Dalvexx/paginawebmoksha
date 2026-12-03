@@ -1,7 +1,7 @@
 import {serviceConfig,snapshotService,eventService,ticketEligible,addCompanion} from './services.mjs';
 import {upgradeCatalog,catalogState,catalogAllowed,catalogItem} from './catalog.mjs';
 import {transaction,saveEvent,saveClient,addPayment,updateEnrollment,enroll,fail,required,amount} from './db.mjs';
-import {row,totalPaid,responsible,METHODS,enrollmentHistory} from './finance.mjs';
+import {row,totalPaid,paidTotals,responsible,METHODS,enrollmentHistory} from './finance.mjs';
 import {audit} from './audit.mjs';
 export const CATEGORIES=['Meditación','Ceremonia de Hongos','Sesión empresarial','Taller de breathwork','Ceremonia de rapé','Inmersión en hielo'];
 export const TECHNIQUES=['Meditación de visualización','Meditación mindfulness','Meditación sonoterapia','Meditación técnicas de respiración'];
@@ -60,13 +60,18 @@ export function maintainClosures(db,now=new Date(),mode='real'){return transacti
     audit(db,system,'automatic_close','event',ev.id,'Cerró con candado '+ev.title+' después de seis días',{mode,closed_at:stamp});
   }
   // Re-evaluate locked records after corrections and after a later moved occurrence closes.
+  // Totals are computed once (payments do not change here) and writes that change nothing are skipped: this runs every minute.
+  const paid=paidTotals(db),issues=new Map(db.prepare('SELECT * FROM closure_issues').all().map(i=>[i.enrollment_id+':'+i.event_id,i]));
   for(const e of db.prepare("SELECT n.* FROM enrollments n JOIN events e ON e.id=n.event_id WHERE e.locked_at IS NOT NULL AND n.status='active'").all()){
-    const net=totalPaid(db,e.id);if(['refund','forfeit'].includes(e.settlement))continue;
-    if(!e.attended&&net===0){db.prepare("UPDATE enrollments SET attendance_status='absent',settlement='no_show_unpaid' WHERE id=?").run(e.id);continue;}
+    const net=paid(e.id);if(['refund','forfeit'].includes(e.settlement))continue;
+    if(!e.attended&&net===0){if(e.attendance_status!=='absent'||e.settlement!=='no_show_unpaid')db.prepare("UPDATE enrollments SET attendance_status='absent',settlement='no_show_unpaid' WHERE id=?").run(e.id);continue;}
     if(e.settlement==='no_show_unpaid')db.prepare("UPDATE enrollments SET settlement='' WHERE id=?").run(e.id);
-    if(!e.attended||net<e.price){db.prepare('UPDATE enrollments SET attendance_status=? WHERE id=?').run(e.attended?'attended':'pending_review',e.id);db.prepare("INSERT INTO closure_issues(enrollment_id,event_id,type,created_at) VALUES(?,?,?,?) ON CONFLICT(enrollment_id,event_id) DO UPDATE SET status='open',type=excluded.type,resolution='',resolved_at=NULL").run(e.id,e.event_id,e.attended?'balance_due':'paid_without_attendance',stamp);}
+    if(!e.attended||net<e.price){const status=e.attended?'attended':'pending_review',type=e.attended?'balance_due':'paid_without_attendance',issue=issues.get(e.id+':'+e.event_id);
+      if(e.attendance_status!==status)db.prepare('UPDATE enrollments SET attendance_status=? WHERE id=?').run(status,e.id);
+      if(!(issue&&issue.status==='open'&&issue.type===type&&issue.resolution===''&&issue.resolved_at===null))db.prepare("INSERT INTO closure_issues(enrollment_id,event_id,type,created_at) VALUES(?,?,?,?) ON CONFLICT(enrollment_id,event_id) DO UPDATE SET status='open',type=excluded.type,resolution='',resolved_at=NULL").run(e.id,e.event_id,type,stamp);}
   }
-  for(const issue of db.prepare("SELECT * FROM closure_issues WHERE status='open'").all()){const e=row(db,'enrollments',issue.enrollment_id);if(e.event_id!==issue.event_id||e.status==='removed'||e.settlement||e.attended&&totalPaid(db,e.id)>=e.price){db.prepare("UPDATE closure_issues SET status='resolved',resolution=?,resolved_at=? WHERE id=?").run(e.event_id!==issue.event_id?'move':e.status==='removed'?'remove':e.settlement||'paid',stamp,issue.id);}}
+  const enrollments=new Map(db.prepare('SELECT * FROM enrollments').all().map(e=>[Number(e.id),e]));
+  for(const issue of db.prepare("SELECT * FROM closure_issues WHERE status='open'").all()){const e=enrollments.get(Number(issue.enrollment_id));if(!e)fail('No se encontró el registro.',404);if(e.event_id!==issue.event_id||e.status==='removed'||e.settlement||e.attended&&paid(e.id)>=e.price){db.prepare("UPDATE closure_issues SET status='resolved',resolution=?,resolved_at=? WHERE id=?").run(e.event_id!==issue.event_id?'move':e.status==='removed'?'remove':e.settlement||'paid',stamp,issue.id);}}
 });}
 export function guardLocked(db,path,b,actor,mode){let ids=[];const id=Number(path.split('/')[3]);if(/^\/api\/events\/\d+$/.test(path))ids=[id];else if(path.startsWith('/api/enrollments/')&&Number.isFinite(id))ids=[row(db,'enrollments',id).event_id];else if(path==='/api/enrollments')ids=[Number(b.event_id)];else if(path==='/api/payments'||path==='/api/refunds')ids=[row(db,'enrollments',b.enrollment_id).event_id];else if(/^\/api\/payments\/\d+$/.test(path))ids=[row(db,'enrollments',row(db,'payments',id).enrollment_id).event_id];else if(/^\/api\/closure-issues\/\d+/.test(path))ids=[row(db,'closure_issues',id).event_id];
   if(path.startsWith('/api/accounting-entries')){const existing=id?row(db,'accounting_entries',id):null;ids.push(...[existing?.event_id,b.event_id].filter(Boolean).map(Number));}if(path.endsWith('/move'))ids.push(Number(b.event_id));const locked=[...new Set(ids)].map(id=>row(db,'events',id)).filter(e=>e.locked_at);if(!locked.length)return;

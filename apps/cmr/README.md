@@ -83,13 +83,15 @@ El proyecto de GitHub no trae la base del sitio original. Por eso no se ha migra
    ```
 
 4. Revisar `nueva-base.sqlite.informe.json`. Comparar conteos, abonos, inscritos, cupos, asistencias y saldo total con WordPress. La operación revierte ante vínculos rotos o ambigüedades que puedan perder relaciones.
+
+   El plugin de WordPress no borraba en cascada: al eliminar una persona o un evento quedaban sus tiqueteras, inscripciones o participaciones sin dueño. Si el informe de la reversión muestra solo ese caso, `--omitir-huerfanos` los excluye y los lista en el informe como `huerfano_omitido`; siguen en `legacy_archive`. Un evento existente pero sin fechas válidas sigue abortando la importación.
 5. Con servidor detenido, respaldar la base local actual y usar el archivo revisado como `data/moksha.sqlite`. No reemplazar una base en uso ni copiar únicamente un `.sqlite` mientras haya archivos WAL pendientes.
 
 La unión utiliza vínculos explícitos: `cpt_post_id`, `_crm_event_id` y el identificador de Google. No se unen eventos sólo por parecerse sus títulos. Las publicaciones sin vínculo permanecen separadas para revisión. Inscripciones duplicadas tras una unión requieren resolver sus pagos antes de importar.
 
 Se importa clientes, eventos, asistentes, pagos, tiqueteras, participaciones previas y recordatorios. Se guarda **toda la exportación original** dentro de `legacy_archive`; incluye metadatos, plantillas, borradores, fechas tentativas, contenido público y campos aún sin pantalla propia. Los informes conservan las correspondencias de IDs. No implica que cada campo archivado ya tenga funcionalidad en la interfaz.
 
-Los datos antiguos sin fecha de abono usan una fecha provisional señalada en el informe. Los eventos sin capacidad usan una capacidad provisional y requieren revisión. Los conflictos de documentos, vínculos o fechas de eventos con inscritos abortan la importación. Valores monetarios nuevos son pesos enteros; importaciones con centavos requieren acordar su tratamiento explícito. Los sobrepagos históricos se preservan y señalan.
+Los datos antiguos sin fecha de abono usan una fecha provisional señalada en el informe, incluidos los abonos del formato anterior (`{"abono1":…}`), que se importan con método Otro. Los eventos sin capacidad, o con capacidad 0 (sin límite en WordPress), usan una capacidad provisional y requieren revisión. Los conflictos de documentos, vínculos o fechas de eventos con inscritos abortan la importación. Valores monetarios nuevos son pesos enteros; importaciones con centavos requieren acordar su tratamiento explícito. Los sobrepagos históricos se preservan y señalan.
 
 No exportar las credenciales de Google / Evolution API: se configuran de nuevo en el servicio definitivo. El exportador no las recopila. Mantener las configuraciones y plantillas del sitio original hasta implementar sus equivalentes.
 
