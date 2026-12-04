@@ -10,12 +10,12 @@ const eyebrow=text=>`<p class="bw-eyebrow"><span></span>${text}</p>`;
 const link=(label,href,kind='primary',external=false)=>`<a class="bw-btn bw-btn--${kind}" href="${href}"${external?' target="_blank" rel="noopener noreferrer"':''}>${label}<span aria-hidden="true">↗</span></a>`;
 
 const benefits=[
-  ['Claridad mental','Reduce el ruido mental y observa tus pensamientos con mayor perspectiva.'],
-  ['Regulación emocional','Reconoce lo que sientes y desarrolla respuestas más conscientes.'],
-  ['Gestión del estrés','Entrena tu capacidad de recuperar la calma ante las exigencias cotidianas.'],
-  ['Concentración','Fortalece tu atención y conecta con el momento presente.'],
-  ['Mejores decisiones','Desarrolla claridad para actuar desde la consciencia, no desde el impulso.'],
-  ['Autoconocimiento','Reconoce los patrones que influyen en tu manera de vivir.']
+  ['Claridad mental','Observa tus pensamientos y reduce la sensación de saturación mental.'],
+  ['Regulación emocional','Reconoce tus emociones y desarrolla respuestas más conscientes.'],
+  ['Estrés y ansiedad','Cultiva herramientas para recuperar la calma ante las exigencias cotidianas.'],
+  ['Atención y concentración','Entrena tu capacidad de enfocarte y conectar con el momento presente.'],
+  ['Mejores decisiones','Desarrolla mayor consciencia para responder en lugar de reaccionar.'],
+  ['Autoconocimiento','Reconoce los patrones mentales y emocionales que influyen en tu vida.']
 ];
 
 const benefitIcons=[
@@ -29,10 +29,10 @@ const benefitIcons=[
 const benefitIcon=index=>`<svg class="meditation-benefit-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${benefitIcons[index]}</svg>`;
 
 const steps=[
-  ['Conocimiento y orientación','Comenzamos comprendiendo el propósito de la práctica y las herramientas de la sesión.'],
-  ['Círculo de palabra y focalización','Creamos un espacio de encuentro y reflexión para reconocer nuestro estado emocional y establecer una intención consciente.'],
-  ['Meditación guiada','Integramos atención plena, respiración, visualización y recursos sonoros según el enfoque de cada clase.'],
-  ['Integración','Cerramos con herramientas y reflexiones para llevar lo aprendido a la vida diaria.']
+  ['Conocimiento y orientación','Comprendemos el propósito de la meditación y las técnicas que utilizaremos durante la sesión.'],
+  ['Círculo de palabra y focalización','Creamos un espacio de escucha y reflexión para reconocer nuestro estado emocional y establecer una intención.'],
+  ['Meditación guiada','Practicamos mindfulness, respiración consciente, visualización y recursos sonoros según el enfoque de cada clase.'],
+  ['Integración','Compartimos herramientas y reflexiones para aplicar lo aprendido en la gestión emocional y la vida cotidiana.']
 ];
 
 const methodIcons=[
@@ -44,35 +44,35 @@ const methodIcons=[
 
 export const meditationFaq=[
   ['¿Necesito experiencia previa para meditar?',[
-    'No. En Moksha nuestras sesiones están diseñadas tanto para personas que nunca han meditado como para quienes ya tienen experiencia. Te acompañamos y guiamos durante todo el proceso, para que puedas disfrutar de la experiencia a tu propio ritmo.'
+    'No. Las clases de meditación guiada en Moksha están diseñadas tanto para principiantes como para personas con experiencia. Te acompañamos durante toda la práctica para que puedas comenzar a tu propio ritmo.'
   ]],
-  ['¿Cómo es una sesión de meditación en Moksha?',[
-    'Comenzamos con una bienvenida y un círculo de palabra para conectar con el propósito de la experiencia. Después, explicamos la práctica, resolvemos tus preguntas y damos inicio a la meditación correspondiente al día. Finalmente, compartimos un espacio de integración acompañado de una aromática.'
+  ['¿Cómo es una clase de meditación en Moksha?',[
+    'Nuestras sesiones integran una introducción a la práctica, un círculo de palabra, meditación guiada y un espacio de integración. Dependiendo de la clase, utilizamos técnicas de mindfulness, visualización, respiración consciente o recursos sonoros.'
   ]],
-  ['¿Todas las sesiones de meditación son iguales?',[
-    'No. Cada día exploramos una práctica diferente: visualización, sonoterapia, mindfulness o técnicas de respiración. En Sábados de Conexión combinamos técnicas y exploramos nuevas estructuras. Aunque las modalidades se repiten semanalmente, cada sesión tiene un enfoque y una experiencia únicos. Siempre encontrarás algo nuevo por descubrir.'
+  ['¿Dónde puedo meditar en Villavicencio?',[
+    'En Moksha Universal ofrecemos clases presenciales de meditación guiada y prácticas de bienestar en Villavicencio, Meta. Puedes consultar nuestra agenda semanal y reservar la sesión que mejor se adapte a tus necesidades.'
   ]],
-  ['¿Cuánto dura cada sesión?',[
-    'Las clases semanales duran entre 2 y 3 horas, según la práctica. Sábados de Conexión dura 2 horas y media, de 4:30 a 7:00 p. m. Este tiempo incluye la bienvenida, la preparación, la práctica guiada y el espacio de integración final. En la reserva de cada clase encontrarás su horario completo.'
+  ['¿Cuánto cuesta una clase de meditación en Villavicencio?',[
+    'En Moksha contamos con sesiones individuales, paquetes de clases y membresías. Consulta nuestros planes y la agenda actualizada para conocer el valor de cada práctica.'
   ]],
-  ['¿Qué debo llevar a mi sesión de meditación?',[
-    'Solo necesitas ropa cómoda y disposición para disfrutar de la experiencia. En Moksha facilitamos todos los elementos necesarios para que puedas concentrarte en lo más importante: conectar contigo mismo y disfrutar de tu espacio.'
+  ['¿La meditación puede ayudarme con la ansiedad y el estrés?',[
+    'La meditación puede contribuir a la gestión del estrés, la regulación emocional y el desarrollo de una relación más consciente con los pensamientos. Es una herramienta complementaria de bienestar y no sustituye la atención médica o psicológica cuando es necesaria.'
   ]],
-  ['¿Qué beneficios puedo obtener al practicar meditación?',[
-    'La práctica constante de meditación puede ayudarte a gestionar el estrés, encontrar mayor tranquilidad mental, mejorar tu concentración, desarrollar el autoconocimiento y relacionarte de una manera más consciente con tus pensamientos y emociones.',
-    'Más que una experiencia de un solo día, buscamos que desarrolles herramientas que puedas incorporar a tu vida cotidiana.'
+  ['¿Qué tipos de meditación puedo practicar en Moksha?',[
+    'Ofrecemos prácticas de mindfulness o atención plena, meditación con visualización, respiración consciente y experiencias de meditación acompañadas de recursos sonoros.',
+    'Cada clase tiene un enfoque diferente.'
   ]],
   ['¿Qué tipo de meditación me recomiendan para comenzar?',[
     'Puedes comenzar con cualquiera de nuestras modalidades. Sin embargo, si buscas una experiencia tranquila, relajante y profunda, te recomendamos nuestras sesiones de sonoterapia de los miércoles.',
     'Si prefieres una experiencia más intensa, enfocada en explorar tus emociones y conectar profundamente contigo, puedes conocer nuestras sesiones de técnicas de respiración de los viernes, siempre que no presentes contraindicaciones.'
   ]],
-  ['¿Qué hace diferente meditar en Moksha?',[
-    'En Moksha no se trata simplemente de seguir una meditación. Cada encuentro es una experiencia acompañada, donde encontrarás orientación personalizada, un ambiente preparado para tu bienestar y una comunidad con la que puedes conectar.',
-    'Queremos que encuentres un espacio al que puedas regresar, sentirte parte y desarrollar tu práctica con confianza.'
+  ['¿Qué debo llevar a mi primera clase de meditación?',[
+    'Te recomendamos asistir con ropa cómoda y consultar las indicaciones específicas de la práctica que hayas reservado.',
+    'No necesitas conocimientos previos para comenzar.'
   ]],
-  ['¿Necesito tener alguna creencia religiosa o espiritual para asistir?',[
-    'No. La meditación es una práctica abierta a todas las personas, independientemente de sus creencias, religión o filosofía de vida.',
-    'En Moksha respetamos las diferentes formas de comprender el mundo. Nuestro propósito es brindarte herramientas para cultivar tu bienestar, conocerte mejor y conectar contigo mismo.'
+  ['¿Puedo aprender a meditar desde casa?',[
+    'Sí.',
+    'Moksha ofrece clases virtuales de meditación guiada en vivo y meditaciones gratuitas a través del proyecto Medita con Moksha, para que puedas practicar desde cualquier lugar.'
   ]],
   ['¿Quiénes pueden participar en las sesiones?',[
     'Nuestras experiencias están abiertas a personas de diferentes edades y niveles de experiencia. No necesitas conocimientos previos ni habilidades especiales.',
@@ -118,44 +118,44 @@ export function meditationPage(){
       <img class="bw-hero__image" src="/assets/experiencias/meditacion-banner-real.jpg" alt="Grupo en una clase presencial de meditación guiada en Moksha" width="1920" height="700" fetchpriority="high">
       <div class="bw-hero__veil"></div><div class="bw-shell bw-hero__content bw-reveal">
         <nav class="bw-crumb" aria-label="Migas de pan"><a href="/">Inicio</a><span>/</span><a href="/experiencias">Prácticas</a><span>/</span><b>Meditación</b></nav>
-        ${eyebrow('Meditación presencial en Villavicencio')}<h1 id="meditation-title" class="experience-title">MEDITACIÓN.</h1>
+        ${eyebrow('MEDITACIÓN PRESENCIAL EN VILLAVICENCIO')}<h1 id="meditation-title" class="experience-title">MEDITACIÓN.</h1>
         <p class="bw-hero__tagline">Un espacio para pausar, reconectar y transformar tu manera de vivir.</p>
-        <p class="bw-hero__lead">Clases presenciales de meditación guiada en Villavicencio.</p>
+        <p class="bw-hero__lead">Clases de meditación guiada y mindfulness en Villavicencio, Meta.</p>
         <div class="bw-actions">${link('Ver horarios y reservar',booking)}</div>
-      </div><div class="bw-hero__facts bw-shell"><div><b>Clases semanales</b><span>Encuentra un horario para tu semana.</span></div><div><b>Acompañamiento guiado</b><span>Puedes comenzar sin experiencia previa.</span></div><div><b>En Villavicencio</b><span>Practica en un espacio compartido.</span></div></div>
+      </div><div class="bw-hero__facts bw-shell"><div><b>Clases semanales</b><span>Encuentra tu práctica de meditación.</span></div><div><b>Meditación guiada</b><span>Puedes comenzar sin experiencia previa.</span></div><div><b>En Villavicencio, Meta</b><span>Practica en nuestro centro de bienestar.</span></div></div>
     </section>
 
     ${meditationBookingView()}
 
-    <section class="bw-section bw-five meditation-benefits" id="beneficios-meditacion" aria-labelledby="meditation-benefits-title"><div class="bw-shell"><div class="bw-section-head bw-reveal"><div>${eyebrow('Beneficios de meditar')}<h2 id="meditation-benefits-title">¿Qué cambia cuando<br>comienzas a meditar?</h2></div><p>No se trata de dejar de pensar. Se trata de aprender a relacionarte de otra manera con <em>tu mente, tus emociones y tu vida.</em></p></div><div class="bw-five__grid experience-benefit-grid">${benefits.map(([title,description],index)=>`<article class="meditation-benefit-card meditation-benefit-card--${index+1} bw-reveal"><span>0${index+1}</span><h3>${title}</h3><p>${description}</p>${benefitIcon(index)}</article>`).join('')}</div><div class="meditation-section-action">${link('Comienza a meditar en Moksha',booking)}</div></div></section>
+    <section class="bw-section bw-five meditation-benefits" id="beneficios-meditacion" aria-labelledby="meditation-benefits-title"><div class="bw-shell"><div class="bw-section-head bw-reveal"><div>${eyebrow('BENEFICIOS DE LA MEDITACIÓN')}<h2 id="meditation-benefits-title">¿Cuáles son los beneficios<br>de meditar?</h2></div><p>La meditación te ayuda a cultivar la atención, gestionar el estrés y desarrollar una relación más consciente con <em>tu mente, tus emociones y tu vida.</em></p></div><div class="bw-five__grid experience-benefit-grid">${benefits.map(([title,description],index)=>`<article class="meditation-benefit-card meditation-benefit-card--${index+1} bw-reveal"><span>0${index+1}</span><h3>${title}</h3><p>${description}</p>${benefitIcon(index)}</article>`).join('')}</div><div class="meditation-section-action">${link('Comienza a meditar en Moksha',booking)}</div></div></section>
 
-    <section class="bw-section bw-definition" id="que-es-la-meditacion" aria-labelledby="meditation-definition-title"><div class="bw-shell bw-editorial"><div class="bw-copy bw-reveal">${eyebrow('Comprender la práctica')}<figure class="bw-photo-card meditation-definition-photo-mobile"><img src="/assets/experiencias/meditacion-practica-exterior.jpg" alt="Hombre practicando meditación al aire libre" loading="lazy" width="540" height="500"><figcaption><span>Atención</span><span>Consciencia</span><span>Práctica cotidiana</span></figcaption></figure><h2 id="meditation-definition-title">¿Qué es la meditación?</h2><p>La meditación es una práctica milenaria de entrenamiento mental que desarrolla la atención, la consciencia y la capacidad de observar nuestros pensamientos y emociones.</p><p>Meditar no significa dejar la mente en blanco. Significa reconocer lo que sucede dentro de nosotros, comprender nuestras reacciones y cultivar una relación más consciente con nuestra experiencia.</p><p>En Moksha acercamos la meditación guiada a la vida cotidiana con herramientas sencillas, acompañamiento y espacios de aprendizaje en Villavicencio.</p><div class="meditation-section-action">${link('Ver horarios disponibles',booking)}</div></div><figure class="bw-photo-card bw-reveal"><img src="/assets/experiencias/meditacion-practica-exterior.jpg" alt="Hombre practicando meditación al aire libre" loading="lazy" width="540" height="500"><figcaption><span>Atención</span><span>Consciencia</span><span>Práctica cotidiana</span></figcaption></figure></div></section>
+    <section class="bw-section bw-definition" id="que-es-la-meditacion" aria-labelledby="meditation-definition-title"><div class="bw-shell bw-editorial"><div class="bw-copy bw-reveal">${eyebrow('COMPRENDER LA PRÁCTICA')}<figure class="bw-photo-card meditation-definition-photo-mobile"><img src="/assets/experiencias/meditacion-practica-exterior.jpg" alt="Hombre practicando meditación al aire libre" loading="lazy" width="540" height="500"><figcaption><span>Mindfulness</span><span>Atención plena</span><span>Bienestar emocional</span></figcaption></figure><h2 id="meditation-definition-title">¿Qué es la meditación?</h2><p>La meditación es una práctica de entrenamiento mental que desarrolla la atención, la consciencia y la capacidad de observar nuestros pensamientos y emociones. Su práctica regular puede contribuir al bienestar emocional, la concentración y la gestión del estrés.</p><p>Meditar no significa dejar la mente en blanco. Técnicas como el mindfulness, la visualización y la respiración consciente nos ayudan a conectar con el presente y comprender nuestra experiencia interna.</p><p>En Moksha Universal ofrecemos clases de meditación guiada en Villavicencio, Meta, para principiantes y personas con experiencia que desean integrar el bienestar mental y emocional en su vida cotidiana.</p><div class="meditation-section-action">${link('Ver horarios disponibles',booking)}</div></div><figure class="bw-photo-card bw-reveal"><img src="/assets/experiencias/meditacion-practica-exterior.jpg" alt="Hombre practicando meditación al aire libre" loading="lazy" width="540" height="500"><figcaption><span>Mindfulness</span><span>Atención plena</span><span>Bienestar emocional</span></figcaption></figure></div></section>
 
     <section class="bw-section bw-process meditation-method" id="metodologia-meditacion" aria-labelledby="meditation-method-title">
       <div class="bw-shell">
         <div class="bw-section-head bw-reveal">
-          <div>${eyebrow('Nuestra experiencia')}<h2 id="meditation-method-title">Así vivimos la<br><em>meditación</em> en Moksha.</h2></div>
-          <p>Más que sentarte y cerrar los ojos, es un espacio para aprender, practicar e integrar el bienestar en tu vida cotidiana.</p>
+          <div>${eyebrow('NUESTRA METODOLOGÍA')}<h2 id="meditation-method-title">Así son las clases de<br><em>meditación</em> en Moksha.</h2></div>
+          <p>Más que sentarte y cerrar los ojos, nuestras sesiones integran aprendizaje, práctica guiada y herramientas de bienestar para tu vida cotidiana.</p>
         </div>
         <div class="meditation-method-cards">
           ${steps.map(([title,description],index)=>`<article class="meditation-method-card meditation-method-card--${index+1} bw-reveal"><div class="meditation-method-card__top"><span class="meditation-method-card__number">0${index+1}</span><span class="meditation-method-card__icon" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${methodIcons[index]}</svg></span></div><h3>${title}</h3><p>${description}</p></article>`).join('')}
         </div>
-        <div class="meditation-philosophy bw-reveal"><p>Si crees que la meditación no es para ti,<br>es porque todavía <strong>no has encontrado tu meditación.</strong></p><span>Trabajamos con diferentes técnicas y caminos para ayudarte a encontrar una práctica que puedas integrar a tu vida.</span></div>
+        <div class="meditation-philosophy bw-reveal"><p>Si crees que la meditación no es para ti,<br>es porque todavía <strong>no has encontrado tu meditación.</strong></p><span>Exploramos diferentes técnicas de meditación para ayudarte a encontrar una práctica que se adapte a ti y a tu estilo de vida.</span></div>
         <div class="meditation-section-action">${link('Reserva tu próxima sesión',booking)}</div>
       </div>
     </section>
-    <section class="bw-section meditation-community" id="comunidad-meditacion" aria-labelledby="meditation-community-title"><div class="bw-shell"><div class="bw-section-head bw-reveal"><div>${eyebrow('Espacio y comunidad')}<h2 id="meditation-community-title">Aquí la práctica<br>se vuelve comunidad.</h2></div><p>En Moksha no vienes solo a meditar. Encuentras un espacio donde podemos escucharnos, aprender juntos y acompañarnos en lo que vivimos.</p></div><div class="meditation-community-grid"><figure class="meditation-community-photo bw-reveal"><img src="/assets/experiencias/meditacion-comunidad-sesion.jpg" alt="Grupo reunido en una clase de meditación guiada en el espacio de Moksha" loading="lazy" width="4000" height="4761"><figcaption>Una práctica que se vive en compañía.</figcaption></figure><div class="meditation-community-copy bw-reveal"><span class="meditation-community-overline">Más que una clase</span><h3>Hay un lugar para tu historia.</h3><p>Durante años, miles de historias han pasado por nuestros espacios. Cada persona llega con algo distinto; aquí encuentra orientación, escucha y otras personas con quienes compartir el camino.</p><div class="meditation-community-values"><div><span>01</span><strong>Nos escuchamos</strong><small>El círculo de palabra abre un espacio para expresar y reconocer lo que vivimos.</small></div><div><span>02</span><strong>Practicamos juntos</strong><small>Compartimos herramientas que ayudan a sostener la práctica semana a semana.</small></div><div><span>03</span><strong>Nos acompañamos</strong><small>La experiencia continúa en los vínculos que nacen dentro de la comunidad.</small></div></div><div class="meditation-community-actions">${link('Conoce las próximas clases',booking)}<a href="/comunidad" class="meditation-community-link">Explora nuestra comunidad <span aria-hidden="true">↗</span></a></div></div></div></div></section>
+    <section class="bw-section meditation-community" id="comunidad-meditacion" aria-labelledby="meditation-community-title"><div class="bw-shell"><div class="bw-section-head bw-reveal"><div>${eyebrow('ESPACIO Y COMUNIDAD')}<h2 id="meditation-community-title">Aquí la meditación<br>se vuelve comunidad.</h2></div><p>En Moksha encontrarás una comunidad de meditación y bienestar en Villavicencio. Un espacio para escucharnos, aprender juntos y acompañarnos en lo que vivimos.</p></div><div class="meditation-community-grid"><figure class="meditation-community-photo bw-reveal"><img src="/assets/experiencias/meditacion-comunidad-sesion.jpg" alt="Grupo reunido en una clase de meditación guiada en el espacio de Moksha" loading="lazy" width="4000" height="4761"><figcaption>Una práctica que se vive en compañía.</figcaption></figure><div class="meditation-community-copy bw-reveal"><span class="meditation-community-overline">MÁS QUE UNA CLASE</span><h3>Hay un lugar para tu historia.</h3><p>Moksha Universal es un centro de meditación y bienestar integral en Villavicencio, Meta. Acompañamos a personas que buscan cultivar la calma, fortalecer su bienestar emocional y desarrollar una relación más consciente consigo mismas.</p><div class="meditation-community-values"><div><span>01</span><strong>Nos escuchamos</strong><small>El círculo de palabra abre un espacio de escucha y reconocimiento emocional.</small></div><div><span>02</span><strong>Practicamos juntos</strong><small>Compartimos técnicas de meditación y herramientas para sostener la práctica semana a semana.</small></div><div><span>03</span><strong>Nos acompañamos</strong><small>Cultivamos vínculos y experiencias de crecimiento dentro de nuestra comunidad de bienestar.</small></div></div><div class="meditation-community-actions">${link('Conoce las próximas clases',booking)}<a href="/comunidad" class="meditation-community-link">Explora nuestra comunidad <span aria-hidden="true">↗</span></a></div></div></div></div></section>
 
-    <section class="bw-section meditation-modalities" id="formas-de-meditar" aria-labelledby="meditation-modalities-title"><div class="bw-shell"><div class="bw-section-head bw-reveal"><div>${eyebrow('Medita desde cualquier lugar')}<h2 id="meditation-modalities-title">También puedes meditar<br>desde donde estés.</h2></div><p>El bienestar puede acompañarte donde estés. Conoce las sesiones virtuales guiadas o comienza gratis con Medita con Moksha.</p></div><div class="meditation-modalities-grid"><article class="meditation-modality bw-reveal"><img src="/assets/experiencias/meditacion-virtual-serena-panoramica.lossless.webp" alt="Meditación virtual desde casa" loading="lazy"><div><span class="meditation-modality-kicker">En vivo por Zoom</span><h3>Meditación virtual en vivo</h3><p>Un espacio de práctica guiada en tiempo real desde donde te encuentres.</p>${link('Conocer la modalidad','/experiencias/meditacion-virtual')}</div></article><article class="meditation-modality meditation-modality--youtube bw-reveal"><img src="/assets/experiencias/medita-con-moksha-online.lossless.webp" alt="Medita con Moksha: meditación online gratuita desde casa" loading="lazy"><div><span class="meditation-modality-kicker">Gratis · A tu ritmo</span><h3>Medita con Moksha</h3><p>Meditaciones gratuitas para acompañar tu bienestar y practicar a tu ritmo.</p>${link('Meditar gratis en YouTube',youtube,'primary',true)}<a class="meditation-modality-link" href="/medita-con-moksha">Conoce Medita con Moksha <span aria-hidden="true">↗</span></a></div></article></div><div class="meditation-section-action">${link('Prefiero una clase presencial',booking)}</div></div></section>
+    <section class="bw-section meditation-modalities" id="formas-de-meditar" aria-labelledby="meditation-modalities-title"><div class="bw-shell"><div class="bw-section-head bw-reveal"><div>${eyebrow('MEDITA DESDE CUALQUIER LUGAR')}<h2 id="meditation-modalities-title">También puedes meditar<br>desde donde estés.</h2></div><p>Practica meditación guiada online desde cualquier lugar. Participa en nuestras clases virtuales en vivo o comienza gratis con Medita con Moksha.</p></div><div class="meditation-modalities-grid"><article class="meditation-modality bw-reveal"><img src="/assets/experiencias/meditacion-virtual-serena-panoramica.lossless.webp" alt="Meditación virtual desde casa" loading="lazy"><div><span class="meditation-modality-kicker">EN VIVO POR ZOOM</span><h3>Clases de meditación virtual en vivo</h3><p>Sesiones de meditación guiada online con acompañamiento en tiempo real, desde la comodidad de tu hogar.</p>${link('Conocer la modalidad','/experiencias/meditacion-virtual')}</div></article><article class="meditation-modality meditation-modality--youtube bw-reveal"><img src="/assets/experiencias/medita-con-moksha-online.lossless.webp" alt="Medita con Moksha: meditación online gratuita desde casa" loading="lazy"><div><span class="meditation-modality-kicker">GRATIS · A TU RITMO</span><h3>Medita con Moksha</h3><p>Meditaciones guiadas gratuitas para dormir, relajarte, gestionar el estrés y cultivar tu bienestar emocional.</p>${link('Meditar gratis en YouTube',youtube,'primary',true)}<a class="meditation-modality-link" href="/medita-con-moksha">Conoce Medita con Moksha <span aria-hidden="true">↗</span></a></div></article></div><div class="meditation-section-action">${link('Ver clases presenciales en Villavicencio',booking)}</div></div></section>
 
 
     <section class="bw-section bw-faq" id="preguntas-meditacion" aria-labelledby="meditation-faq-title" tabindex="-1">
       <div class="bw-shell bw-faq__layout">
         <div class="bw-faq__intro bw-reveal">
           <div class="meditation-faq-intro-content">
-            ${eyebrow('Antes de tu primera clase')}
+            ${eyebrow('ANTES DE TU PRIMERA CLASE')}
             <h2 id="meditation-faq-title">Preguntas <em>frecuentes</em></h2>
-            <p>Todo lo que necesitas saber antes de vivir tu experiencia en Moksha.</p>
+            <p>Todo lo que necesitas saber sobre nuestras clases de meditación en Villavicencio antes de comenzar tu práctica.</p>
             <div class="meditation-faq-actions">
               ${link('Ver próximas clases',booking)}
               ${link('Tengo una pregunta',classQuestion,'outline-dark',true)}
@@ -167,7 +167,7 @@ export function meditationPage(){
     </section>
 
 
-    <section class="bw-closing" aria-labelledby="meditation-closing-title"><img src="/assets/experiencias/meditacion-comienza-practica.jpg" alt="Espacio de meditación de Moksha" loading="lazy"><div class="bw-closing__shade"></div><div class="bw-shell bw-closing__content bw-reveal">${eyebrow('Comienza tu práctica')}<h2 id="meditation-closing-title">Tu momento de<br><em>comenzar es ahora.</em></h2><p>Un espacio de tu semana puede convertirse en el inicio de una nueva relación contigo. Te esperamos en nuestras clases presenciales de meditación en Villavicencio.</p><div class="bw-actions">${link('Ver próximas clases y reservar',booking)}</div></div></section>
+    <section class="bw-closing" aria-labelledby="meditation-closing-title"><img src="/assets/experiencias/meditacion-comienza-practica.jpg" alt="Espacio de meditación de Moksha" loading="lazy"><div class="bw-closing__shade"></div><div class="bw-shell bw-closing__content bw-reveal">${eyebrow('COMIENZA TU PRÁCTICA')}<h2 id="meditation-closing-title">Tu momento de<br><em>comenzar es ahora.</em></h2><p>Un espacio de tu semana puede convertirse en el inicio de una nueva relación contigo. Descubre nuestras clases de meditación guiada en Villavicencio y comienza a cultivar tu bienestar emocional con Moksha.</p><div class="bw-actions">${link('Ver próximas clases y reservar',booking)}</div></div></section>
     <a class="bw-mobile-sticky" href="${booking}">Ver horarios y reservar<span aria-hidden="true">↗</span></a>
   </div>`;
 }

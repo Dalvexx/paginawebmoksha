@@ -17,10 +17,10 @@ export function meditationBookingView(){
   return `<section class="bw-section meditation-booking" id="reservar-meditacion" data-meditation-booking data-mb-step="choose" aria-label="Reserva tu clase semanal">
     <div class="bw-shell"><div class="meditation-booking-grid">
       <div class="meditation-booking-main bw-reveal">
-        <div class="meditation-booking-intro"><p class="bw-eyebrow"><span></span>Paso 1 de 2 · Elige tu práctica</p><h2 id="meditation-booking-title" tabindex="-1">Tu próximo espacio de bienestar comienza aquí.</h2><p>Explora cada práctica, conoce su enfoque y reserva tu lugar en pocos pasos.</p></div>
+        <div class="meditation-booking-intro"><p class="bw-eyebrow"><span></span>PASO 1 DE 2 · ELIGE TU PRÁCTICA</p><h2 id="meditation-booking-title" tabindex="-1">Tu próxima clase de meditación comienza aquí.</h2><p>Explora nuestras clases de meditación, sonoterapia y respiración consciente en Villavicencio. Encuentra tu práctica y reserva tu lugar.</p></div>
         <div class="meditation-booking-classes">
           <div class="meditation-booking-heading">
-            <span>Clases semanales</span>
+            <span>Clases semanales de meditación y bienestar</span>
             <div class="meditation-booking-heading__actions">
               <a href="/clases">Ver todas las clases <span aria-hidden="true">↗</span></a>
               <a class="bw-btn bw-btn--outline-dark meditation-booking-faq-link" href="#preguntas-meditacion">Tengo una pregunta <span aria-hidden="true">↓</span></a>
