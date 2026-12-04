@@ -91,7 +91,7 @@ export function mountBreathworkEvents(section){
       if(signature===rendered)return;
       rendered=signature;
       list.replaceChildren(...events.map(event=>eventCard(template,event)));
-      status.textContent=events.length?'':'Por ahora no hay próximas fechas de Breathwork publicadas.';
+      status.textContent=events.length?'':'Pronto anunciaremos nuevas experiencias de Personal Breathwork. Consulta con nuestro equipo las próximas fechas y modalidades disponibles.';
     }catch{
       if(rendered===undefined)status.textContent='No pudimos cargar las fechas en este momento. Puedes consultar la agenda o escribirnos por WhatsApp.';
     }finally{

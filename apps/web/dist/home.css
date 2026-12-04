@@ -1515,7 +1515,7 @@ body:has(#medita-con-moksha-home) :is(section[id],main[id]):not(#medita-con-moks
 .home-orientation.is-near{background-image:url('/assets/fondo-orientacion.lossless.webp')}
 .home-methodology.is-near{background-image:url('/assets/fondo-nuestra-metodologia.lossless.webp')}
 .home-process.is-near{background-image:url('/assets/fondo-proceso-home.lossless.webp')}
-.home-trajectory.is-near{background-image:url('/assets/fondo-trayectoria-home.lossless.webp')}
+.home-trajectory.is-near{background-image:none}
 .home-video-testimonials.is-near{background-image:url('/assets/testimonios-fondo-oscuro.lossless.webp')}
 .home-meditate.is-near::before,.home-meditate-surface.is-near::before{background-image:url('/assets/fondo-medita-home.lossless.webp')}
 .motion-idle .home-meditate-card,.motion-idle .home-trust-track,.motion-idle .home-stories-loop-track,.motion-idle .moksha-hero-actions,.motion-idle .moksha-hero-actions>.btn::after,.motion-hidden .home-meditate-card,.motion-hidden .home-trust-track,.motion-hidden .home-stories-loop-track,.motion-hidden .moksha-hero-actions,.motion-hidden .moksha-hero-actions>.btn::after{animation-play-state:paused!important}
@@ -1525,3 +1525,32 @@ body:has(#medita-con-moksha-home) :is(section[id],main[id]):not(#medita-con-moks
 
 /* Inicio en celular: las tarjetas de prácticas respetan el margen lateral de la página. */
 @media(max-width:760px){.home-experience-scroll{margin-right:0}}
+
+
+/* Forest backdrop for Conoce Moksha, using the hero's scroll offset. */
+.home-trajectory{background:#101510;color:#fff}
+.home-trajectory::before{
+  display:block;
+  inset:-80px 0;
+  background:rgba(0,0,0,.72);
+  transform:translate3d(0,var(--hero-parallax-y,0px),0);
+  will-change:transform;
+}
+.home-trajectory.is-near::before{
+  background:linear-gradient(rgba(0,0,0,.72),rgba(0,0,0,.72)),url('/assets/home-gallery/conoce-moksha-bosque.webp') center/cover no-repeat;
+}
+.home-trajectory h2,.home-trajectory .eyebrow,.home-trajectory .home-partner-title{color:#fff}
+.home-trajectory-lead{color:rgba(255,255,255,.85)!important}
+.home-trajectory-actions .btn.ghost{color:#fff;border-color:rgba(255,255,255,.65)}
+@media(prefers-reduced-motion:reduce){
+  .home-trajectory::before{transform:none;will-change:auto}
+}
+
+
+/* Keep the trajectory figures readable on their white cards. */
+.home-trajectory h2 strong{color:#ffc700}
+.home-trajectory .home-stat-grid article:not(.home-stat-featured) strong{color:#242019}
+.home-trajectory .home-stat-grid strong{max-width:100%;white-space:normal;overflow-wrap:break-word}
+@media(min-width:701px){
+  .home-trajectory .home-stat-grid article:nth-child(n+3) strong{font-size:clamp(20px,2vw,30px);line-height:1.15}
+}

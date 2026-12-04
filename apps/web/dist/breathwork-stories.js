@@ -9,8 +9,8 @@ export function breathworkStoriesView(){
     <div class="bw-story-card-actions"><button type="button" data-bw-story-open="${safe(item.id)}" aria-haspopup="dialog" aria-controls="bw-story-reader">Leer completo</button><a class="bw-story-source" href="${safe(item.sourceUrl)}" target="_blank" rel="noopener noreferrer nofollow">Ver publicación <span aria-hidden="true">↗</span></a></div>
   </article>`).join('');
   return `<aside class="bw-stories" data-bw-stories aria-labelledby="bw-stories-title">
-    <div class="bw-stories__header"><h3 id="bw-stories-title">Voces de un proceso</h3></div>
-    <p class="bw-stories__context">* Estos testimonios representan procesos, no necesariamente experiencias puntuales.</p>
+    <div class="bw-stories__header"><h3 id="bw-stories-title">Historias de transformación</h3></div>
+    <p class="bw-stories__context">Experiencias compartidas por personas que han participado en diferentes procesos de Moksha. Cada historia y experiencia es única.</p>
     <div class="bw-stories__viewport" id="bw-stories-list" tabindex="0" role="region" aria-label="Testimonios de la comunidad Moksha, desplazamiento vertical">
       <div class="bw-stories__group" data-bw-stories-group>${cards}</div>
       <div class="bw-stories__group" aria-hidden="true">${cards.replaceAll('<a ','<a tabindex="-1" ').replaceAll('<button ','<button tabindex="-1" ')}</div>
