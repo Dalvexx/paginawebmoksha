@@ -299,8 +299,7 @@ if(homeHeader){
 }
 
 // Move only the background; keep the text and layout stable during scroll.
-const parallaxHero=document.querySelector('.moksha-hero');
-if(parallaxHero){
+document.querySelectorAll('.moksha-hero,.home-trajectory').forEach(parallaxHero=>{
  const preference=matchMedia('(prefers-reduced-motion: reduce)');
  let frame=0,current=0,target=0,lastTime=0;
  const animate=now=>{
@@ -320,4 +319,4 @@ if(parallaxHero){
  addEventListener('resize',update,{passive:true});
  preference.addEventListener('change',update);
  update();
-}
+});
