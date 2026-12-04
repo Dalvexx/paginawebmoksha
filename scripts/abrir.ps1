@@ -37,7 +37,7 @@ try {
     if (-not $locked) { throw 'Moksha ya se esta iniciando. Espera unos segundos y vuelve a abrirla.' }
     if (-not (Test-PlatformReady)) {
         $nodePath = Get-Node24
-        $busy = @(Get-NetTCPConnection -LocalPort 4173,4174,4310 -State Listen -ErrorAction SilentlyContinue)
+        $busy = @(Get-NetTCPConnection -LocalPort 4174,4310 -State Listen -ErrorAction SilentlyContinue)
         if ($busy.Count) { throw ('No se inicio otra copia: hay un servicio en los puertos ' + (($busy.LocalPort | Sort-Object -Unique) -join ', ') + '. Revisa los registros de Moksha antes de reiniciarlo.') }
         New-Item -ItemType Directory -Path $dataRoot -Force | Out-Null
         $running = Start-Process -FilePath $nodePath -ArgumentList 'scripts/dev.mjs' -WorkingDirectory $platformRoot -WindowStyle Hidden -RedirectStandardOutput (Join-Path $dataRoot 'dev-sync.log') -RedirectStandardError (Join-Path $dataRoot 'dev-sync-error.log') -PassThru
