@@ -16,11 +16,11 @@ Ruta existente: `/medita-con-moksha`. No es una aplicación publicada ni ofrece 
 
 ## Estado real de captación
 
-Funciona con la conexión interna WEB → CMR ya existente. En SQLite añade exclusivamente la tabla `medita_moksha_waitlist` en la base compartida `.local-data/cmr/moksha.sqlite`. No crea una base paralela, no mezcla la lista con clientes ni sustituye datos previos.
+Funciona con la conexión interna WEB → CMR ya existente. En SQLite añade exclusivamente la tabla `medita_moksha_waitlist` en la base compartida `.local-data/cmr/moksha.sqlite`. No crea una base paralela, no mezcla la lista con clientes ni sustituye datos previos. Cada registro lleva la etiqueta persistente `medita-con-moksha`, presentada como «Medita con Moksha · Lista de espera». El CMR ofrece un apartado propio `/#medita`, búsqueda por nombre/correo/celular, filtros de datos completos o pendientes, autorizaciones por canal y paginación. Su API de lectura `/api/medita-waitlist` exige una sesión con acceso al CMR; no incluye tokens ni modifica inscripciones, clientes o contabilidad.
 
 El correo normalizado es único. El primer paso debe confirmar su guardado antes de abrir el modal. Los datos opcionales actualizan ese mismo registro. Nombre y teléfono son independientes; un teléfono requiere autorización diferenciada de WhatsApp. Los consentimientos incluyen versión y fecha. Versión actual: `medita-2026-12-07-v1`.
 
-Solo el primer registro devuelve un token aleatorio, guardado como hash SHA-256, con 30 minutos de vigencia y un único uso. Un correo duplicado no permite editar al contacto. Omitir/cerrar el segundo paso conserva el correo. No existe una API pública de lectura. El endpoint no envía correos ni mensajes de WhatsApp. Esas campañas deberán ejecutarse mediante los canales autorizados de la organización.
+El registro inicial y el reingreso de un correo incompleto devuelven un token aleatorio, guardado como hash SHA-256, con 30 minutos de vigencia y un único uso. El reingreso comunica que el correo ya está inscrito e invita a completar únicamente nombre y/o celular pendientes. Solo se devuelven indicadores de datos faltantes, nunca los datos personales existentes. La actualización solo rellena campos vacíos y conserva los datos y consentimientos anteriores; un contacto completo no recibe un nuevo token. Omitir/cerrar el segundo paso conserva el correo. No existe una API pública de lectura. El endpoint no envía correos ni mensajes de WhatsApp. Esas campañas deberán ejecutarse mediante los canales autorizados de la organización.
 
 Los teléfonos se normalizan a E.164 cuando es posible, respetando el cero significativo de países como Italia. Se valida estructura, país e indicativo; no se comprueba que una línea exista ni que tenga WhatsApp.
 
@@ -69,7 +69,7 @@ Verificado en escritorio, tablet y móvil: sin overflow horizontal ni textos cor
 
 ## Identidad oficial — 7 de diciembre de 2026
 
-El logo oficial es la figura completa meditando con el diamante celeste, suministrada en «Icono Estudio.png». Se utiliza una copia idéntica del PNG original en `assets/medita/logo-medita-con-moksha.png`, sin filtros, recortes, recoloreado ni extracción del diamante. Se muestra completo con `object-fit: contain` en cabecera, menú lateral, animación, favicon y pie. La composición textual del pie sigue la referencia: «MEDITA CON» en Montserrat Light (300) y «MOKSHA» en ExtraBold (800). Las rutas están centralizadas en `medita-config.js`.
+El logo oficial es la figura completa meditando con el diamante celeste, suministrada en «Logo Moksha.png», con transparencia original. Se utiliza una copia idéntica del PNG original en `assets/medita/logo-medita-con-moksha.png`, sin filtros, recortes, recoloreado, fondo añadido ni extracción del diamante. La figura blanca se conserva íntegra; el pie usa el azul oscuro de la marca para que también sea legible allí. Se muestra completo con `object-fit: contain` en cabecera, menú lateral, animación, favicon y pie. La composición textual del pie sigue la referencia: «MEDITA CON» en Montserrat Light (300) y «MOKSHA» en ExtraBold (800). Las rutas están centralizadas en `medita-config.js`.
 
 ## Navegación y entrada compartidas — 7 de diciembre de 2026
 
@@ -78,3 +78,9 @@ La cabecera reutiliza `header(path)` de Moksha Universal: misma distribución, e
 Color oficial de Medita: **#00c7fb**, centralizado como `brandColor` y aplicado a los acentos y botones de esta página. El PNG completo se conserva con todos sus colores originales; se retiraron los derivados anteriores que mostraban únicamente el diamante.
 
 Se reutilizan `home-intro.js` y `home-intro.css`: mismo pulso, aparición del símbolo y desplazamiento hacia su posición en el encabezado. El estado de visita `medita-home-intro-v1` es independiente de `moksha-home-intro-v1`. Se respeta movimiento reducido, visitas repetidas, enlaces con ancla, errores de recursos y tiempo máximo de salida. La variante original conserva su comportamiento. Las 14 pruebas de navegación, rutas, captación e introducción pasan; la comparación del HTML no muestra modificaciones en otras páginas. Menú y cabecera comprobados en escritorio y móvil sin overflow ni errores de consola.
+
+## Corrección de logo y reingreso a la lista
+
+Se reemplaza la copia anterior de Icono Estudio (con fondo) por el PNG transparente completo de Logo Moksha. Los registros anteriores reciben la etiqueta sin duplicados; se corrigen los estados que marcaban como completos contactos sin nombre o celular. MySQL incluye la misma migración repetible en `mysql-init.mjs`; no se ejecuta contra producción durante esta intervención.
+
+Verificación de esta corrección: suite CMR 71/71, seguida por 9/9 comprobaciones de persistencia y API tras el ajuste final de detección de duplicados; WEB 14/14. Navegador: logo completo sin fondo, reingreso con ambos datos pendientes, reingreso con solo celular pendiente y registro completo. Una sola fila etiquetada en la base compartida; contacto de prueba retirado. El acceso anónimo a la lista del CMR devuelve 401. No se publican ni despliegan cambios.

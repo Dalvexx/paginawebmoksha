@@ -16,6 +16,13 @@ if(page){
  dialog.addEventListener('cancel',e=>{e.preventDefault();close();});
  dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)close();}});
  $('[data-mc-skip]').addEventListener('click',()=>{if(pending)return;track('optional_details_skipped');confirm();});
+ const initialDetailsMessage=$('[data-mc-details-message]').textContent;
+ function openDetails(result){
+  const missing=result.missing||{name:true,phone:true},existing=result.status==='existing';registrationToken=result.token;details.reset();message(details,'');fillCountries();country.value='CO';
+  $('[data-mc-name-field]').hidden=!missing.name;$('[data-mc-phone-fields]').hidden=!missing.phone;$('[data-mc-phone-consent]').hidden=!missing.phone;
+  $('[data-mc-details-message]').textContent=existing?'Tu correo ya está registrado en la lista de espera de Medita con Moksha. '+(missing.name&&missing.phone?'Nos faltan tu nombre y tu celular.':missing.name?'Nos falta tu nombre.':'Nos falta tu celular.')+' Si lo deseas, puedes completar '+(missing.name&&missing.phone?'estos datos':'este dato')+' ahora.':initialDetailsMessage;
+  $('[data-mc-skip]').textContent=existing?'Prefiero completar después':'Prefiero continuar solo con mi correo';optional.hidden=false;confirmation.hidden=true;dialog.setAttribute('aria-labelledby','mc-dialog-title');if(!dialog.open)dialog.showModal();track('optional_details_opened');$(missing.name?'input[name=name]':'input[name=phone]',details).focus();
+ }
  const display=new Intl.DisplayNames(['es'],{type:'region'});
  const flag=iso=>[...iso].map(c=>String.fromCodePoint(c.charCodeAt(0)+127397)).join('');
  const countries=meditaCountries.map(c=>({...c,name:display.of(c.iso)})).sort((a,b)=>a.name.localeCompare(b.name,'es'));
@@ -28,7 +35,7 @@ if(page){
    try{const params=new URLSearchParams(location.search),ref=document.referrer;let referrer='';try{referrer=ref?new URL(ref).origin:'';}catch{}const result=await send({email:form.elements.email.value,email_consent:form.elements.email_consent.checked,website:form.elements.website.value,source:form.dataset.source,referrer,...Object.fromEntries(['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].map(k=>[k,(params.get(k)||'').slice(0,150)]))});
     if(!['created','existing'].includes(result.status)||(result.status==='created'&&!result.token))throw Error('No pudimos confirmar el guardado. Inténtalo nuevamente.');
     message(form,result.status==='existing'?'Tu correo ya forma parte de la lista de espera.':'Tu correo quedó guardado. ¡Gracias por ser parte!');track('waitlist_signup_success');
-    if(result.status==='existing'){confirm('',true);}else{registrationToken=result.token;details.reset();fillCountries();country.value='CO';optional.hidden=false;confirmation.hidden=true;dialog.setAttribute('aria-labelledby','mc-dialog-title');dialog.showModal();track('optional_details_opened');$('input[name=name]',details).focus();}
+    if(result.token){openDetails(result);}else{confirm('',true);}
    }catch(error){message(form,error.message,true);track('waitlist_signup_error');}
    finally{pending=false;setBusy(form,false);}
   });

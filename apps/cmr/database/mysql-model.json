@@ -716,7 +716,8 @@
         "utm_term",
         "registration_status",
         "detail_token_hash",
-        "detail_token_expires"
+        "detail_token_expires",
+        "contact_tag"
       ],
       "primary": [
         "id"
@@ -1441,7 +1442,8 @@
         "utm_term",
         "registration_status",
         "detail_token_hash",
-        "detail_token_expires"
+        "detail_token_expires",
+        "contact_tag"
       ],
       "primary": [
         "id"

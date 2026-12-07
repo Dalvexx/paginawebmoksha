@@ -439,6 +439,7 @@ CREATE TABLE IF NOT EXISTS `real_medita_moksha_waitlist` (
   `registration_status` LONGTEXT NOT NULL DEFAULT ('email_registered'),
   `detail_token_hash` LONGTEXT DEFAULT (''),
   `detail_token_expires` LONGTEXT DEFAULT (''),
+  `contact_tag` LONGTEXT NOT NULL DEFAULT ('medita-con-moksha'),
   PRIMARY KEY (`id`),
   UNIQUE KEY `real_medita_moksha_waitlist_idx0` (`email`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_bin;
@@ -885,6 +886,7 @@ CREATE TABLE IF NOT EXISTS `demo_medita_moksha_waitlist` (
   `registration_status` LONGTEXT NOT NULL DEFAULT ('email_registered'),
   `detail_token_hash` LONGTEXT DEFAULT (''),
   `detail_token_expires` LONGTEXT DEFAULT (''),
+  `contact_tag` LONGTEXT NOT NULL DEFAULT ('medita-con-moksha'),
   PRIMARY KEY (`id`),
   UNIQUE KEY `demo_medita_moksha_waitlist_idx0` (`email`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_bin;
