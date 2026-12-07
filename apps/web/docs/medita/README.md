@@ -58,3 +58,11 @@ Referencias científicas: [Goyal et al., 2014](https://pubmed.ncbi.nlm.nih.gov/2
 - Comparación del HTML con HEAD anterior: ninguna otra página cambió.
 - Suite CMR: 68/68. Suite WEB: 50/51; el fallo anterior de meditación espera la frase antigua «Aquí la práctica…» y no pertenece a esta intervención.
 - Compilación completa del editor: dependencia esbuild existente para Windows; no se reinstalaron dependencias. La exportación estática de esta landing y las comprobaciones de sintaxis funcionan.
+
+## Ajuste de escala y jerarquía — 7 de diciembre de 2026
+
+Se compactó el recorrido inicial a aproximadamente la mitad de su altura anterior en escritorio (comparación en 1280 × 720). Se redujeron espaciados, tamaño de titulares, fotografías y dispositivos; los textos del documento se conservan. Se retiró únicamente el mensaje decorativo «Menos ruido. Más espacio para ti.» de la antigua tercera columna.
+
+Las necesidades se ordenan en filas con miniaturas. La presentación de la app reúne título, pestañas y mockup en una composición; su descripción completa se despliega a petición. El catálogo distingue una práctica principal de seis opciones compactas. Los fundamentos, metodología, referencias, biografía y testimonios se pueden ampliar mediante elementos details nativos, accesibles con teclado, sin eliminar su contenido. Apoyo, FAQ y cierre tienen proporciones más contenidas.
+
+Verificado en escritorio, tablet y móvil: sin overflow horizontal ni textos cortados. Pestañas y nuevos desplegables probados en navegador, sin errores de consola. Las tres pruebas específicas de la landing/API pasan. Esta revisión modifica únicamente la vista, sus estilos, la exportación HTML de esta ruta y esta documentación; no cambia captación, datos, enlaces ni otras páginas.
