@@ -144,3 +144,8 @@ body.medita-body{--yellow:#00c7fb;--mc-accent:#00c7fb}
  .mc-youtube-copy>.mc-youtube-button{order:5}
  .mc-youtube-copy>.mc-youtube-note{order:6}
 }
+@media(max-width:700px){
+ .mc-youtube-copy>h2{margin-bottom:12px}
+ .mc-youtube-art{position:relative;aspect-ratio:1254/944;margin:0 auto 14px}
+ .mc-youtube-art img{position:absolute;top:0;left:0;width:100%;height:auto;transform:translateY(-15.47%)}
+}
