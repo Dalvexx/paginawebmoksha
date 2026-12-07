@@ -66,6 +66,7 @@ body:has(.mc-page){background:#fff}body:has(.mc-page) #contenido{padding:0;min-h
 
 /* Shared Moksha navigation and intro, with Medita's official accent. */
 body.medita-body{--yellow:#00c7fb;--mc-accent:#00c7fb}
+.medita-site-header .menu{width:44px;height:44px;justify-content:center}
 .medita-body .mc-hero{padding-top:102px}
 .medita-body .mc-section{scroll-margin-top:98px}
 .medita-body .mc-page,.medita-body .mc-footer,.medita-body .mc-dialog{--mc-accent:#00c7fb;--mc-gold:#00c7fb}

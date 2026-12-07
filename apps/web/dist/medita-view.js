@@ -11,7 +11,11 @@ const eyebrow=s=>`<p class="mc-eyebrow">${s}</p>`;
 const heading=(kicker,title,text='')=>`<div class="mc-section-heading" data-mc-reveal>${eyebrow(kicker)}<h2>${title}</h2>${text?`<p>${text}</p>`:''}</div>`;
 const form=source=>`<form class="mc-signup" data-mc-signup data-source="${source}"><div class="mc-form-line"><label class="mc-sr" for="mc-email-${source}">Tu correo electrónico</label><input id="mc-email-${source}" type="email" name="email" placeholder="Tu correo electrónico" autocomplete="email" maxlength="254" required><button class="mc-btn" type="submit">Quiero acceso anticipado <span aria-hidden="true">↗</span></button></div><label class="mc-consent"><input type="checkbox" name="email_consent" required><span>Autorizo el tratamiento de mis datos para gestionar mi registro y recibir novedades y oportunidades de acceso anticipado de Medita con Moksha por correo. <a href="/privacidad" target="_blank" rel="noopener">Política de privacidad</a>. Puedo retirar mi autorización.</span></label><label class="mc-honeypot" aria-hidden="true">Deja este campo vacío<input name="website" tabindex="-1" autocomplete="off"></label><p class="mc-form-status" role="status" aria-live="polite"></p><noscript><p>Activa JavaScript para guardar tu registro. También puedes <a href="/contacto">contactarnos</a>.</p></noscript></form>`;
 // Reuse the institutional header and its drawer without duplicating navigation or behavior.
+export const meditaFavicon=cfg.images.favicon;
 export function meditaHeader(sharedHeader){return sharedHeader
+ .replace(/<nav class="nav" aria-label="Principal">[\s\S]*?<\/nav>/,'')
+ .replace(/<div class="nav-right">[\s\S]*?<\/div>/,'<div class="nav-right" aria-hidden="true"></div>')
+ .replace('<span class="menu-label">Menú</span>','')
  .replace('<header class="site-header">','<header class="site-header medita-site-header">')
  .replace('class="site-menu"','class="site-menu medita-site-menu"')
  .replaceAll('/assets/isotipo-amarillo.lossless.webp',cfg.images.symbol)
