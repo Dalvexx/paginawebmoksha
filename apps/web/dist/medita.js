@@ -25,7 +25,9 @@ if(page){
  const setBusy=(form,busy)=>{form.setAttribute('aria-busy',String(busy));$$('button,input,select',form).forEach(e=>e.disabled=busy);};
  const message=(form,text,error=false)=>{const el=$('.mc-form-status',form);el.textContent=text;el.toggleAttribute('data-error',error);};
  async function send(body){const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),15000);try{const response=await fetch('/api/medita-waitlist',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:controller.signal});let result;try{result=await response.json();}catch{throw Error('No pudimos confirmar el guardado. Inténtalo nuevamente.');}if(!response.ok)throw Error(result.error||'No pudimos guardar tu registro. Inténtalo nuevamente.');return result;}catch(e){if(e.name==='AbortError'||e instanceof TypeError)throw Error('No pudimos conectar. Revisa tu conexión y vuelve a intentar.');throw e;}finally{clearTimeout(timer);}}
- function confirm(name='',existing=false){optional.hidden=true;confirmation.hidden=false;$('[data-mc-thanks]').textContent=name?'Gracias por estar aquí, '+name+'.':'Gracias por estar aquí.';$('[data-mc-existing]').hidden=!existing;dialog.setAttribute('aria-labelledby','mc-thanks');$('[data-mc-thanks]').id='mc-thanks';if(!dialog.open)dialog.showModal();$('[data-mc-close]',confirmation).focus();registrationToken='';}
+ const emailPanel=$('[data-mc-email]'),download=$('[data-mc-download]');
+ download.addEventListener('click',()=>{if(pending)return;lastTrigger=download;registrationToken='';emailPanel.hidden=false;optional.hidden=true;confirmation.hidden=true;dialog.setAttribute('aria-labelledby','mc-email-dialog-title');dialog.showModal();$('input[name=email]',emailPanel).focus();});
+ function confirm(name='',existing=false){emailPanel.hidden=true;optional.hidden=true;confirmation.hidden=false;$('[data-mc-thanks]').textContent=name?'Gracias por estar aquí, '+name+'.':'Gracias por estar aquí.';$('[data-mc-existing]').hidden=!existing;dialog.setAttribute('aria-labelledby','mc-thanks');$('[data-mc-thanks]').id='mc-thanks';if(!dialog.open)dialog.showModal();$('[data-mc-close]',confirmation).focus();registrationToken='';}
  function close(){if(pending)return;dialog.close();registrationToken='';if(!optional.hidden)track('optional_details_skipped');lastTrigger?.focus();}
  $$('[data-mc-close]').forEach(button=>button.addEventListener('click',close));
  dialog.addEventListener('cancel',e=>{e.preventDefault();close();});
@@ -33,6 +35,7 @@ if(page){
  $('[data-mc-skip]').addEventListener('click',()=>{if(pending)return;track('optional_details_skipped');confirm();});
  const initialDetailsMessage=$('[data-mc-details-message]').textContent;
  function openDetails(result){
+  emailPanel.hidden=true;
   const missing=result.missing||{name:true,phone:true},existing=result.status==='existing';registrationToken=result.token;details.reset();message(details,'');fillCountries();country.value='CO';
   $('[data-mc-name-field]').hidden=!missing.name;$('[data-mc-phone-fields]').hidden=!missing.phone;$('[data-mc-phone-consent]').hidden=!missing.phone;
   $('[data-mc-details-message]').textContent=existing?'Tu correo ya está registrado en la lista de espera de Medita con Moksha. '+(missing.name&&missing.phone?'Nos faltan tu nombre y tu celular.':missing.name?'Nos falta tu nombre.':'Nos falta tu celular.')+' Si lo deseas, puedes completar '+(missing.name&&missing.phone?'estos datos':'este dato')+' ahora.':initialDetailsMessage;
@@ -46,7 +49,7 @@ if(page){
  fillCountries();country.value='CO';search.addEventListener('input',()=>fillCountries(search.value));
  $$('[data-mc-signup]').forEach(form=>{
   let started=false;form.addEventListener('focusin',()=>{if(!started){started=true;track('waitlist_form_started');}});
-  form.addEventListener('submit',async e=>{e.preventDefault();if(pending||!form.reportValidity())return;lastTrigger=$('button[type=submit]',form);pending=true;setBusy(form,true);message(form,'Guardando tu correo…');
+  form.addEventListener('submit',async e=>{e.preventDefault();if(pending||!form.reportValidity())return;lastTrigger=form.dataset.source==='header'?download:$('button[type=submit]',form);pending=true;setBusy(form,true);message(form,'Guardando tu correo…');
    try{const params=new URLSearchParams(location.search),ref=document.referrer;let referrer='';try{referrer=ref?new URL(ref).origin:'';}catch{}const result=await send({email:form.elements.email.value,email_consent:form.elements.email_consent.checked,website:form.elements.website.value,source:form.dataset.source,referrer,...Object.fromEntries(['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].map(k=>[k,(params.get(k)||'').slice(0,150)]))});
     if(!['created','existing'].includes(result.status)||(result.status==='created'&&!result.token))throw Error('No pudimos confirmar el guardado. Inténtalo nuevamente.');
     message(form,result.status==='existing'?'Tu correo ya forma parte de la lista de espera.':'Tu correo quedó guardado. ¡Gracias por ser parte!');track('waitlist_signup_success');
