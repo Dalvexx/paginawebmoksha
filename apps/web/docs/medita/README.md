@@ -69,12 +69,12 @@ Verificado en escritorio, tablet y móvil: sin overflow horizontal ni textos cor
 
 ## Identidad oficial — 7 de diciembre de 2026
 
-El encabezado y el pie usan el símbolo celeste aportado por el usuario en «Logo Moksha.png», convertido a WebP sin pérdida (sin regenerar ni redibujar el símbolo). El lienzo original se conserva; una ventana CSS permite mostrar únicamente el área del símbolo. La composición textual sigue la referencia suministrada: «MEDITA CON» arriba en Montserrat Light (300), con espaciado, y «MOKSHA» debajo en Montserrat ExtraBold (800). La ruta del recurso está centralizada en `medita-config.js`. Revisado en escritorio y móvil sin desbordamientos.
+El logo oficial es la figura completa meditando con el diamante celeste, suministrada en «Icono Estudio.png». Se utiliza una copia idéntica del PNG original en `assets/medita/logo-medita-con-moksha.png`, sin filtros, recortes, recoloreado ni extracción del diamante. Se muestra completo con `object-fit: contain` en cabecera, menú lateral, animación, favicon y pie. La composición textual del pie sigue la referencia: «MEDITA CON» en Montserrat Light (300) y «MOKSHA» en ExtraBold (800). Las rutas están centralizadas en `medita-config.js`.
 
 ## Navegación y entrada compartidas — 7 de diciembre de 2026
 
 La cabecera reutiliza `header(path)` de Moksha Universal: misma distribución, enlaces, menú lateral, acceso a ingresar, botón Hablemos y transición a la cápsula flotante al desplazarse. El adaptador de Medita cambia únicamente el símbolo, el acceso del logo y las clases que encapsulan su color. Ya no se muestra la navegación secundaria anterior. El pie mantiene el nombre «MEDITA CON / MOKSHA» en Montserrat 300 y 800.
 
-Color oficial de Medita: **#00c7fb**, centralizado como `brandColor` y aplicado a los acentos y botones de esta página. `assets/medita/simbolo-moksha.svg` contiene el recurso original, con una ventana y un filtro SVG que eliminan el blanco del lienzo y aplican el color oficial; no se redibujó la silueta ni se generó otro logotipo. Este recurso se usa también en el favicon de la landing.
+Color oficial de Medita: **#00c7fb**, centralizado como `brandColor` y aplicado a los acentos y botones de esta página. El PNG completo se conserva con todos sus colores originales; se retiraron los derivados anteriores que mostraban únicamente el diamante.
 
 Se reutilizan `home-intro.js` y `home-intro.css`: mismo pulso, aparición del símbolo y desplazamiento hacia su posición en el encabezado. El estado de visita `medita-home-intro-v1` es independiente de `moksha-home-intro-v1`. Se respeta movimiento reducido, visitas repetidas, enlaces con ancla, errores de recursos y tiempo máximo de salida. La variante original conserva su comportamiento. Las 14 pruebas de navegación, rutas, captación e introducción pasan; la comparación del HTML no muestra modificaciones en otras páginas. Menú y cabecera comprobados en escritorio y móvil sin overflow ni errores de consola.

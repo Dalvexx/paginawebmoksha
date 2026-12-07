@@ -3,7 +3,7 @@ import {meditaContent as copy} from './medita-content.js';
 import {meditaPhone} from './medita-mockups.js';
 import {mokshaTestimonials} from './data/testimonials.js';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const wordmark=`<span class="mc-wordmark"><span class="mc-wordmark__symbol" aria-hidden="true"><img src="${cfg.images.symbol}" alt="" width="28" height="38" decoding="async"></span><span class="mc-wordmark__type"><span class="mc-wordmark__intro">MEDITA CON</span><strong class="mc-wordmark__name">MOKSHA</strong></span></span>`;
+const wordmark=`<span class="mc-wordmark"><span class="mc-wordmark__symbol" aria-hidden="true"><img src="${cfg.images.symbol}" alt="" width="38" height="38" decoding="async"></span><span class="mc-wordmark__type"><span class="mc-wordmark__intro">MEDITA CON</span><strong class="mc-wordmark__name">MOKSHA</strong></span></span>`;
 const img=(name,alt,cls='')=>`<img class="${cls}" src="/assets/medita/${name}.webp" alt="${alt}" loading="lazy" decoding="async" width="560" height="700">`;
 const link=(text,url,event='',cls='mc-btn')=>`<a class="${cls}" href="${esc(url)}" ${url.startsWith('https://')?'target="_blank" rel="noopener noreferrer"':''} ${event?`data-mc-event="${event}"`:''}>${text}<span aria-hidden="true">↗</span></a>`;
 const support=(cls='mc-link')=>cfg.paypal?link('Apoyar a Medita con Moksha',cfg.paypal,'paypal_support_clicked',cls):`<a class="${cls}" href="#apoyar">Apoyar a Medita con Moksha <span aria-hidden="true">↗</span></a>`;
