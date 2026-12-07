@@ -2,9 +2,10 @@
 export async function startHomeIntro({document:doc=document,window:win=window}={}) {
   const root=doc.documentElement,intro=doc.querySelector('[data-home-intro]');
   const target=doc.querySelector('.site-header .centered-brand img');
-  const hero=doc.querySelector('.moksha-hero'),logo=intro?.querySelector('.home-intro__logo');
+  const medita=intro?.dataset?.brand==='medita';
+  const hero=doc.querySelector(medita?'.mc-hero':'.moksha-hero'),logo=intro?.querySelector('.home-intro__logo');
   const preference=win.matchMedia('(prefers-reduced-motion: reduce)');
-  const key='moksha-home-intro-v1';
+  const key=medita?'medita-home-intro-v1':'moksha-home-intro-v1';
   let seen=false,finished=false,deadline,animations=[];
   const trackAnimation=animation=>{animations.push(animation);animation.finished.catch(()=>{});};
   try{seen=win.sessionStorage.getItem(key)==='seen';}catch{}
@@ -33,13 +34,13 @@ export async function startHomeIntro({document:doc=document,window:win=window}={
       return image.naturalWidth>0;
     }catch{return false;}
   };
-  const background=new win.Image();background.src='/assets/hero/moksha-fondo.jpg';
+  const background=new win.Image();background.src=medita?(hero.querySelector('.mc-hero-landscape')?.currentSrc||hero.querySelector('.mc-hero-landscape')?.getAttribute('src')):'/assets/hero/moksha-fondo.jpg';
   let backgroundReady=false;
   const backgroundLoad=readyImage(background).then(ok=>{backgroundReady=ok;if(ok)hero.classList.remove('hero-fallback');return ok;});
   let loadTimer;
   try{
     await Promise.race([
-      Promise.all([backgroundLoad,readyImage(logo),readyImage(target),readyImage(hero.querySelector('h1 img')),
+      Promise.all([backgroundLoad,readyImage(logo),readyImage(target),readyImage(hero.querySelector(medita?'.mc-hero-landscape':'h1 img')),
         ...(doc.fonts?['400','500','600'].map(weight=>doc.fonts.load(`${weight} 16px Montserrat`).catch(()=>[])):[])]),
       new Promise(resolve=>{loadTimer=win.setTimeout(resolve,4200);})
     ]);
@@ -62,8 +63,8 @@ export async function startHomeIntro({document:doc=document,window:win=window}={
     const veil=intro.querySelector('.home-intro__veil');
     if(veil)trackAnimation(veil.animate([{opacity:1},{opacity:0}],{duration:700,delay:140,easing:'ease',fill:'forwards'}));
     intro.classList.add('is-ready');
-    const elements=[...hero.querySelectorAll('h1,.moksha-hero-tagline,.moksha-hero-description,.moksha-hero-actions')];
-    const ribbon=doc.querySelector('.home-photo-ribbon');if(ribbon)elements.push(ribbon);
+    const elements=[...hero.querySelectorAll(medita?'h1,.mc-lead,.mc-hero-description,.mc-signup,.mc-founder-note,.mc-hero-copy>.mc-link,.mc-hero-product':'h1,.moksha-hero-tagline,.moksha-hero-description,.moksha-hero-actions')];
+    const ribbon=doc.querySelector(medita?'.mc-hero-bottom':'.home-photo-ribbon');if(ribbon)elements.push(ribbon);
     elements.forEach((element,index)=>trackAnimation(element.animate([
       {opacity:0,transform:`translate3d(0,${index===4?20:14}px,0)`},
       {opacity:1,transform:'translate3d(0,0,0)'}

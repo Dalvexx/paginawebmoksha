@@ -41,6 +41,5 @@ if(page){
  function selectTab(tab){tabs.forEach(t=>{const selected=t===tab;t.setAttribute('aria-selected',String(selected));t.tabIndex=selected?0:-1;$('#mc-panel-'+t.dataset.mcScreen).hidden=!selected;});const [title,text]=descriptions[tab.dataset.mcScreen];$('[data-mc-screen-title]').textContent=title;$('[data-mc-screen-description]').textContent=text;}
  tabs.forEach((t,index)=>{t.addEventListener('click',()=>selectTab(t));t.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();const next=e.key==='Home'?0:e.key==='End'?tabs.length-1:(index+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;selectTab(tabs[next]);tabs[next].focus();});});
  $$('[data-mc-event]').forEach(a=>a.addEventListener('click',()=>track(a.dataset.mcEvent)));
- $$('.mc-mobile-menu a').forEach(a=>a.addEventListener('click',()=>$('.mc-mobile-menu').open=false));
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-visible');observer.unobserve(e.target);}}),{threshold:.08});document.documentElement.classList.add('mc-motion');$$('[data-mc-reveal]').forEach(el=>observer.observe(el));}
 }
