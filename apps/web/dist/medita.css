@@ -119,3 +119,17 @@ body.medita-body{--yellow:#00c7fb;--mc-accent:#00c7fb}
 .medita-body .mc-btn:disabled::after{animation:none;display:none}
 @keyframes mc-button-sheen{0%,70%{left:-70%}95%,100%{left:140%}}
 @media(prefers-reduced-motion:reduce){.medita-body :is(.mc-btn,.site-header .btn.yellow,.medita-footer .btn.yellow,.medita-footer .footer-socials a)::after{animation:none;display:none}.medita-body :is(.mc-btn,.site-header .btn.yellow,.medita-footer .btn.yellow,.medita-footer .footer-socials a){transition:none;transform:none!important}}
+
+/* Free YouTube practice while the paid app is in preparation. */
+.mc-youtube-block{position:relative;isolation:isolate;background:#edf6ff;color:#10274e;padding-block:64px}
+.mc-youtube-block::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#f8fcfff0,#f4faffad 42%,#ebf6ff14 75%),url('/assets/fondo-medita-home.lossless.webp') center/cover no-repeat}
+.mc-youtube-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;gap:42px}
+.mc-youtube-copy h2{font-size:clamp(32px,3.4vw,48px);font-weight:400;line-height:1.08;letter-spacing:-.045em;margin:20px 0 24px;color:#10274e}
+.mc-youtube-copy h2 em{font-weight:400;color:#00a9dc}
+.mc-youtube-copy p{font-size:14px;line-height:1.8;color:#526d8a;max-width:570px}
+.mc-youtube-copy .mc-youtube-lead{font-size:16px;color:#29486c}
+.mc-youtube-art{margin:0}.mc-youtube-art img{display:block;width:100%;height:auto;object-fit:contain;filter:drop-shadow(0 18px 22px #355f8a1c)}
+.medita-body .mc-youtube-block .mc-btn.mc-youtube-button{background:linear-gradient(125deg,#ff657e,#ff003d 55%,#e60032);border-color:#ff3158;color:#fff!important;border-radius:40px;min-height:50px;padding:14px 24px;margin-top:14px;box-shadow:inset 0 1px 1px #fff8,0 9px 24px #f0345526}
+.medita-body .mc-youtube-block .mc-btn.mc-youtube-button:hover{background:linear-gradient(125deg,#ff7a8f,#ff174f 55%,#ee0035);box-shadow:inset 0 1px 1px #fff8,0 12px 28px #f0345533}
+.mc-youtube-copy .mc-youtube-note{font-size:11px;border-top:1px solid #b6cfe9;padding-top:18px;margin-top:26px}
+@media(max-width:700px){.mc-youtube-block{padding-block:38px}.mc-youtube-layout{grid-template-columns:1fr;gap:24px}.mc-youtube-copy h2{font-size:34px}.mc-youtube-copy .mc-youtube-lead{font-size:14px}.mc-youtube-copy p{font-size:13px}.mc-youtube-art{max-width:460px;margin:auto}.medita-body .mc-youtube-block .mc-btn.mc-youtube-button{width:100%}}
