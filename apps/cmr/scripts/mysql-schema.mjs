@@ -1,3 +1,4 @@
+import {initMeditaWaitlist} from '../medita-waitlist.mjs';
 import {initPlatform} from '../platform.mjs';
 import {initEditorial} from '../editorial.mjs';
 import {DatabaseSync} from 'node:sqlite';
@@ -6,7 +7,7 @@ import {openDatabase} from '../db.mjs';
 import {openAuth} from '../auth.mjs';
 const destination=new URL('../database/',import.meta.url);mkdirSync(destination,{recursive:true});
 const business=openDatabase(':memory:'),access=openAuth(':memory:'),google=new DatabaseSync(':memory:');
-initPlatform(access,business);initEditorial(business);
+initPlatform(access,business);initEditorial(business);initMeditaWaitlist(business);
 google.exec("CREATE TABLE meta(key TEXT PRIMARY KEY,value TEXT NOT NULL); CREATE TABLE links(calendar_id TEXT NOT NULL,local_id INTEGER NOT NULL,generation INTEGER DEFAULT 0,remote_id TEXT NOT NULL,hash TEXT DEFAULT '',state TEXT DEFAULT 'pending',last_sync TEXT DEFAULT '',PRIMARY KEY(calendar_id,local_id));");
 const models={},statements=[];
 function checks(sql){const result=[];const re=/CHECK\(/g;let match;while((match=re.exec(sql))){let end=re.lastIndex,depth=1;while(depth&&end<sql.length){if(sql[end]==='(')depth++;if(sql[end]===')')depth--;end++;}result.push(sql.slice(match.index,end));re.lastIndex=end;}return result;}

@@ -415,6 +415,34 @@ CREATE TABLE IF NOT EXISTS `real_music_profiles` (
   UNIQUE KEY `real_music_profiles_idx0` (`slug`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_bin;
 
+CREATE TABLE IF NOT EXISTS `real_medita_moksha_waitlist` (
+  `id` BIGINT NOT NULL AUTO_INCREMENT,
+  `email` VARCHAR(255) NOT NULL,
+  `name` LONGTEXT DEFAULT (''),
+  `country` LONGTEXT DEFAULT (''),
+  `phone_country_code` LONGTEXT DEFAULT (''),
+  `phone` LONGTEXT DEFAULT (''),
+  `email_consent` BIGINT NOT NULL,
+  `whatsapp_consent` BIGINT NOT NULL DEFAULT 0,
+  `consent_timestamp` LONGTEXT NOT NULL,
+  `whatsapp_consent_timestamp` LONGTEXT DEFAULT (''),
+  `privacy_policy_version` LONGTEXT NOT NULL,
+  `created_at` LONGTEXT NOT NULL,
+  `updated_at` LONGTEXT NOT NULL,
+  `source` LONGTEXT NOT NULL,
+  `referrer` LONGTEXT DEFAULT (''),
+  `utm_source` LONGTEXT DEFAULT (''),
+  `utm_medium` LONGTEXT DEFAULT (''),
+  `utm_campaign` LONGTEXT DEFAULT (''),
+  `utm_content` LONGTEXT DEFAULT (''),
+  `utm_term` LONGTEXT DEFAULT (''),
+  `registration_status` LONGTEXT NOT NULL DEFAULT ('email_registered'),
+  `detail_token_hash` LONGTEXT DEFAULT (''),
+  `detail_token_expires` LONGTEXT DEFAULT (''),
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `real_medita_moksha_waitlist_idx0` (`email`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_bin;
+
 CREATE TRIGGER IF NOT EXISTS `real_statements_no_update` BEFORE UPDATE ON `real_monthly_statements` FOR EACH ROW SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Los extractos guardados se conservan. Crea una nueva version.';
 
 CREATE TRIGGER IF NOT EXISTS `real_statements_no_delete` BEFORE DELETE ON `real_monthly_statements` FOR EACH ROW SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Los extractos guardados se conservan. Crea una nueva version.';
@@ -831,6 +859,34 @@ CREATE TABLE IF NOT EXISTS `demo_music_profiles` (
   `created_at` LONGTEXT NOT NULL,
   PRIMARY KEY (`id`),
   UNIQUE KEY `demo_music_profiles_idx0` (`slug`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_bin;
+
+CREATE TABLE IF NOT EXISTS `demo_medita_moksha_waitlist` (
+  `id` BIGINT NOT NULL AUTO_INCREMENT,
+  `email` VARCHAR(255) NOT NULL,
+  `name` LONGTEXT DEFAULT (''),
+  `country` LONGTEXT DEFAULT (''),
+  `phone_country_code` LONGTEXT DEFAULT (''),
+  `phone` LONGTEXT DEFAULT (''),
+  `email_consent` BIGINT NOT NULL,
+  `whatsapp_consent` BIGINT NOT NULL DEFAULT 0,
+  `consent_timestamp` LONGTEXT NOT NULL,
+  `whatsapp_consent_timestamp` LONGTEXT DEFAULT (''),
+  `privacy_policy_version` LONGTEXT NOT NULL,
+  `created_at` LONGTEXT NOT NULL,
+  `updated_at` LONGTEXT NOT NULL,
+  `source` LONGTEXT NOT NULL,
+  `referrer` LONGTEXT DEFAULT (''),
+  `utm_source` LONGTEXT DEFAULT (''),
+  `utm_medium` LONGTEXT DEFAULT (''),
+  `utm_campaign` LONGTEXT DEFAULT (''),
+  `utm_content` LONGTEXT DEFAULT (''),
+  `utm_term` LONGTEXT DEFAULT (''),
+  `registration_status` LONGTEXT NOT NULL DEFAULT ('email_registered'),
+  `detail_token_hash` LONGTEXT DEFAULT (''),
+  `detail_token_expires` LONGTEXT DEFAULT (''),
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `demo_medita_moksha_waitlist_idx0` (`email`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_bin;
 
 CREATE TRIGGER IF NOT EXISTS `demo_statements_no_update` BEFORE UPDATE ON `demo_monthly_statements` FOR EACH ROW SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Los extractos guardados se conservan. Crea una nueva version.';

@@ -2,6 +2,7 @@ import {publicMedia,privateMedia,linkedMedia,initEditorial,editorialList,editori
 import {clientHistory} from './client-history.mjs';
 import {removeEvent,setSeriesActive,removedEvent} from './lifecycle.mjs';
 import {saveCatalog,setCatalogActive} from './catalog.mjs';
+import {initMeditaWaitlist,registerMedita,completeMedita} from './medita-waitlist.mjs';
 import http from 'node:http';
 import {readFileSync,mkdirSync} from 'node:fs';
 import {dirname,join,extname} from 'node:path';
@@ -25,6 +26,7 @@ const authDB=openAuth(join(dataDir,'access.sqlite'));
 initPlatform(authDB,real);
 seedPlatformContent(real,JSON.parse(readFileSync(join(root,'migration','site-content.json'),'utf8')));
 initEditorial(real);
+if(process.env.MOKSHA_DB!=='mysql')initMeditaWaitlist(real);
 authDB.prepare('ATTACH DATABASE ? AS real_data').run(realPath);
 const PORT=Number(process.env.PORT||4310);
 const publicOrigin=process.env.MOKSHA_PUBLIC_ORIGIN?.replace(/\/$/,'')||'';
@@ -66,6 +68,12 @@ const server=http.createServer(async(req,res)=>{
       checkPlatformKey(req);
       if(p==='/api/platform/internal/health'&&req.method==='GET'){real.prepare('SELECT 1').get();return json(res,200,{service:'moksha-crm',ready:true});}
       const b=['POST','PUT'].includes(req.method)?await body(req):{};
+      if(p.startsWith('/api/platform/internal/medita-waitlist/')&&req.method==='POST'){
+        try{
+          if(p.endsWith('/register'))return json(res,200,registerMedita(real,b));
+          if(p.endsWith('/details'))return json(res,200,completeMedita(real,b));
+        }catch(error){return json(res,error.status||503,{error:error.status?error.message:'No pudimos guardar el registro. Intenta de nuevo.'});}
+      }
       if(p==='/api/platform/internal/login'&&req.method==='POST')return json(res,200,await loginSite(authDB,b,String(b.address||req.socket.remoteAddress||'local').slice(0,100)));
       if(p==='/api/platform/internal/session'&&req.method==='POST'){const s=siteSession(authDB,b.token);return json(res,s?200:401,s?{user:s.user,csrf:s.csrf}:{error:'Sesión vencida.'});}
       if(p==='/api/platform/internal/logout'&&req.method==='POST'){const s=siteSession(authDB,b.token);if(s)logoutSite(authDB,s);return json(res,200,{ok:true});}
