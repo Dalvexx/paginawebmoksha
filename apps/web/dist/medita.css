@@ -89,3 +89,20 @@ body.medita-body{--yellow:#00c7fb;--mc-accent:#00c7fb}
 .medita-site-menu .eyebrow{color:#00c7fb}
 .medita-site-menu .eyebrow::before{background:#00c7fb}
 .medita-site-menu :focus-visible{outline-color:#00c7fb}
+
+/* Institutional footer composition, scoped to Medita. */
+.medita-footer{font-family:Montserrat,Arial,sans-serif}
+.medita-footer .footer-brand-panel{background:#0d2035}
+.medita-footer .mc-wordmark{color:#fff}
+.medita-footer .mc-wordmark__symbol,.medita-footer .mc-wordmark__symbol img{width:54px;height:64px}
+.medita-footer .mc-wordmark__name{font-size:38px}
+.medita-footer .mc-wordmark__intro{font-size:13px}
+.medita-footer .footer-brand-message em{color:#00c7fb}
+.medita-footer .footer-emblem{box-shadow:0 10px 0 #00c7fb,0 20px 24px #0002;background:#0d2035}
+.medita-footer .footer-link-columns{max-width:510px}
+.medita-footer .footer-link-columns a{display:block}
+.medita-footer .footer-link-columns a:hover{color:#008ab0;text-decoration:underline;text-underline-offset:4px}
+.medita-footer .btn.yellow,.medita-footer .footer-socials a{background:#00c7fb;border-color:#00c7fb;color:#0d2035}
+.medita-footer .btn.yellow:hover,.medita-footer .footer-socials a:hover{background:#4cd8ff;border-color:#4cd8ff}
+.medita-footer .footer-socials a span{color:inherit;margin:0}
+@media(max-width:600px){.medita-footer .footer-emblem{box-shadow:0 6px 0 #00c7fb,0 12px 20px #0002}.medita-footer .footer-socials{flex-wrap:wrap}.medita-footer .footer-link-columns h3{font-size:14px}}

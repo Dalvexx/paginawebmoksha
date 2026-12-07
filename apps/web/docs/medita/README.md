@@ -94,3 +94,9 @@ La revisión de la base local encontró un correo presente en ambas tablas y nin
 Recomendación: mantener la lista de interés con sus datos opcionales y autorizaciones, y vincularla con la ficha general cuando exista verificación de correo. Un contacto puede tener varios intereses sin duplicar su ficha ni mezclar asistencia, reservas o consentimientos. Tras la verificación, una coincidencia única permite confirmar los datos; conflictos de identidad o solicitudes de cambio de correo/teléfono deben pasar por soporte. No revelar datos existentes ni sobrescribir clientes a partir del correo escrito en un formulario público. La integración con la ficha general queda sin implementar hasta acordar el flujo.
 
 Cabecera e icono comprobados en escritorio de 1440 px: solo hamburguesa y logo, apertura/cierre del menú lateral y ausencia de overflow o errores de consola. El icono conserva la figura completa con contorno legible y una URL nueva. Pasan las 14 comprobaciones de rutas, navegación, introducción y captación; las otras 136 páginas generan exactamente el mismo HTML que antes. No se modifica la lógica de registros ni se fusionan contactos en esta revisión.
+
+## Footer institucional y lista de espera confirmada
+
+Se mantiene la lista de interés actual y se pospone la vinculación con las fichas generales al registro verificado de la futura app. No se modifican datos ni lógica del CMR. La cabecera conserva hamburguesa, logo y Hablemos; Ingresar y enlaces institucionales superiores permanecen retirados.
+
+El footer adapta la composición institucional compartida: panel de marca izquierdo, dos columnas de anclas locales, emblema completo arriba a la derecha con base azul, redes y contacto. Acentos y botones usan #00c7fb. Se incorpora un identificador al bloque FAQ para su enlace. Verificados destinos de todas las anclas, desplazamiento desde el footer y ausencia de overflow en 1440 y 390 px. Las 14 pruebas de rutas, captación e introducción pasan.
