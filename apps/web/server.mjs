@@ -29,7 +29,7 @@ if(typeof tls.getCACertificates==='function'&&typeof tls.setDefaultCACertificate
 }
 
 const root=path.resolve(fileURLToPath(new URL('./dist/',import.meta.url)));
-const mime={'.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.jpg':'image/jpeg','.png':'image/png','.webp':'image/webp','.jpeg':'image/jpeg','.svg':'image/svg+xml','.json':'application/json; charset=utf-8','.xml':'application/xml; charset=utf-8','.mp4':'video/mp4','.mp3':'audio/mpeg','.wav':'audio/wav','.ogg':'audio/ogg','.m4a':'audio/mp4','.woff2':'font/woff2'};
+const mime={'.ico':'image/x-icon','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.jpg':'image/jpeg','.png':'image/png','.webp':'image/webp','.jpeg':'image/jpeg','.svg':'image/svg+xml','.json':'application/json; charset=utf-8','.xml':'application/xml; charset=utf-8','.mp4':'video/mp4','.mp3':'audio/mpeg','.wav':'audio/wav','.ogg':'audio/ogg','.m4a':'audio/mp4','.woff2':'font/woff2'};
 const compressible=new Set(['.js','.css','.svg','.json','.xml']);
 const indexed=new Set(['/medita-con-moksha','/moksha','/metodologia','/experiencias/breathwork','/experiencias/meditacion-presencial','/experiencias/meditacion-virtual','/experiencias/procesos-para-empresas','/experiencias/inmersion-en-hielo']);
 function encodingFor(req){
