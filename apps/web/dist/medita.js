@@ -6,6 +6,21 @@ if(page){
  const events=new Set(['medita_page_view','waitlist_form_started','waitlist_signup_success','waitlist_signup_error','optional_details_opened','optional_details_completed','optional_details_skipped','paypal_support_clicked','youtube_clicked','spotify_clicked']);
  const track=name=>{if(events.has(name))document.dispatchEvent(new CustomEvent('medita:analytics',{detail:{event:name}}));};
  track('medita_page_view');
+ let scrollFrame=0;
+ const stopScroll=()=>{cancelAnimationFrame(scrollFrame);scrollFrame=0;};
+ addEventListener('wheel',stopScroll,{passive:true});addEventListener('touchstart',stopScroll,{passive:true});addEventListener('keydown',e=>{if(['ArrowDown','ArrowUp','PageDown','PageUp','Home','End','Escape'].includes(e.key))stopScroll();});
+ document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href]');if(!a||a.closest('#site-menu')||a.hasAttribute('download')||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.target)return;
+  const url=new URL(a.href,location.href);if(url.origin!==location.origin||url.pathname!==location.pathname||url.search!==location.search||!url.hash)return;
+  let target;try{target=document.getElementById(decodeURIComponent(url.hash.slice(1)));}catch{return;}if(!target)return;
+  e.preventDefault();e.stopImmediatePropagation();stopScroll();
+  const start=scrollY,top=Math.max(0,Math.min(target.getBoundingClientRect().top+start-110,document.documentElement.scrollHeight-innerHeight)),distance=top-start;
+  history.pushState(null,'',url.pathname+url.search+url.hash);
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){scrollTo({top,behavior:'instant'});return;}
+  const began=performance.now(),duration=Math.min(1900,Math.max(950,Math.abs(distance)*.22));
+  const tick=now=>{const t=Math.min(1,(now-began)/duration),ease=t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;scrollTo({top:start+distance*ease,behavior:'instant'});if(t<1)scrollFrame=requestAnimationFrame(tick);else scrollFrame=0;};scrollFrame=requestAnimationFrame(tick);
+ },true);
+
  const dialog=$('#mc-registration'),optional=$('[data-mc-optional]'),confirmation=$('[data-mc-confirmation]'),details=$('[data-mc-details]');let registrationToken='',lastTrigger=null,pending=false;
  const setBusy=(form,busy)=>{form.setAttribute('aria-busy',String(busy));$$('button,input,select',form).forEach(e=>e.disabled=busy);};
  const message=(form,text,error=false)=>{const el=$('.mc-form-status',form);el.textContent=text;el.toggleAttribute('data-error',error);};

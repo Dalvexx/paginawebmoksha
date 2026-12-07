@@ -8,7 +8,7 @@ export async function startHomeIntro({document:doc=document,window:win=window}={
   const key=medita?'medita-home-intro-v1':'moksha-home-intro-v1';
   let seen=false,finished=false,deadline,animations=[];
   const trackAnimation=animation=>{animations.push(animation);animation.finished.catch(()=>{});};
-  try{seen=win.sessionStorage.getItem(key)==='seen';}catch{}
+  try{seen=win.sessionStorage.getItem(key)==='seen';if(medita&&new URLSearchParams(win.location.search||'').get('intro')==='1')seen=false;}catch{}
   const finish=()=>{
     if(finished)return;finished=true;
     win.clearTimeout(deadline);
