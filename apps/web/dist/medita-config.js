@@ -3,7 +3,7 @@ import {config} from './config.js';
 export const meditaConfig={
  youtube:config.youtube, spotify:'', paypal:'', instagram:'', launchDate:null,
  privacyVersion:'medita-2026-12-07-v1',
- images:{hero:'/assets/medita/lago-amanecer-1536.webp',support:'/assets/medita/bosque-esperanza.webp',closing:'/assets/medita/oceano-amanecer.webp',founder:'/assets/medita/tomas-guarin.webp',community:'/assets/medita/comunidad-moksha.webp'},
+ images:{logo:'/assets/medita/logo-moksha-oficial.webp',hero:'/assets/medita/lago-amanecer-1536.webp',support:'/assets/medita/bosque-esperanza.webp',closing:'/assets/medita/oceano-amanecer.webp',founder:'/assets/medita/tomas-guarin.webp',community:'/assets/medita/comunidad-moksha.webp'},
  // Only populate session URLs with verified, published recordings; these are proposed themes.
  sessions:[
  {title:'Encuentra calma en momentos de ansiedad.',description:'Una invitación a pausar, respirar y volver a ti.',category:'Calma y bienestar emocional',image:'calma',url:''},

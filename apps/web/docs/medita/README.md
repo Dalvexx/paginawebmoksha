@@ -66,3 +66,7 @@ Se compactó el recorrido inicial a aproximadamente la mitad de su altura anteri
 Las necesidades se ordenan en filas con miniaturas. La presentación de la app reúne título, pestañas y mockup en una composición; su descripción completa se despliega a petición. El catálogo distingue una práctica principal de seis opciones compactas. Los fundamentos, metodología, referencias, biografía y testimonios se pueden ampliar mediante elementos details nativos, accesibles con teclado, sin eliminar su contenido. Apoyo, FAQ y cierre tienen proporciones más contenidas.
 
 Verificado en escritorio, tablet y móvil: sin overflow horizontal ni textos cortados. Pestañas y nuevos desplegables probados en navegador, sin errores de consola. Las tres pruebas específicas de la landing/API pasan. Esta revisión modifica únicamente la vista, sus estilos, la exportación HTML de esta ruta y esta documentación; no cambia captación, datos, enlaces ni otras páginas.
+
+## Identidad oficial — 7 de diciembre de 2026
+
+El encabezado y el pie usan el símbolo celeste aportado por el usuario en «Logo Moksha.png», convertido a WebP sin pérdida (sin regenerar ni redibujar el símbolo). El lienzo original se conserva; una ventana CSS permite mostrar únicamente el área del símbolo. La composición textual sigue la referencia suministrada: «MEDITA CON» arriba en Montserrat Light (300), con espaciado, y «MOKSHA» debajo en Montserrat ExtraBold (800). La ruta del recurso está centralizada en `medita-config.js`. Revisado en escritorio y móvil sin desbordamientos.
