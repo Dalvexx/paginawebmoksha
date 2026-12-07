@@ -106,3 +106,16 @@ body.medita-body{--yellow:#00c7fb;--mc-accent:#00c7fb}
 .medita-footer .btn.yellow:hover,.medita-footer .footer-socials a:hover{background:#4cd8ff;border-color:#4cd8ff}
 .medita-footer .footer-socials a span{color:inherit;margin:0}
 @media(max-width:600px){.medita-footer .footer-emblem{box-shadow:0 6px 0 #00c7fb,0 12px 20px #0002}.medita-footer .footer-socials{flex-wrap:wrap}.medita-footer .footer-link-columns h3{font-size:14px}}
+
+/* Keep the email step readable independently of the inline landing forms. */
+.mc-dialog [data-mc-email] .mc-form-line{display:flex;flex-direction:column;padding:0;border:0;background:transparent;gap:12px}
+.mc-dialog [data-mc-email] .mc-form-line input{flex:none;width:100%;min-width:0;min-height:48px;font-size:16px}
+.mc-dialog [data-mc-email] .mc-form-line .mc-btn{flex:none;width:100%;margin:0;min-height:48px}
+.medita-body :is(.mc-btn,.site-header .btn.yellow,.medita-footer .btn.yellow,.medita-footer .footer-socials a){position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(125deg,#a3edff 0%,#48d8ff 27%,#00c7fb 60%,#00aedd 100%);border-color:#48d8ff;box-shadow:inset 0 1px 1px #fff9,inset 0 -1px 1px #00769b29,0 5px 14px #008bb31a;transition:transform .25s ease,box-shadow .25s ease,filter .25s ease}
+.medita-body :is(.mc-btn,.site-header .btn.yellow,.medita-footer .btn.yellow,.medita-footer .footer-socials a)::after{content:"";position:absolute;inset:-60% auto -60% -70%;width:35%;background:linear-gradient(90deg,transparent,#ffffff75,transparent);transform:skewX(-20deg);pointer-events:none;animation:mc-button-sheen 6s ease-in-out infinite}
+.medita-body :is(.mc-btn,.site-header .btn.yellow,.medita-footer .btn.yellow,.medita-footer .footer-socials a):hover{transform:translateY(-2px);filter:brightness(1.06);box-shadow:inset 0 1px 1px #fffc,0 8px 20px #008bb32b}
+.medita-body :is(.mc-btn,.site-header .btn.yellow,.medita-footer .btn.yellow,.medita-footer .footer-socials a):active{transform:translateY(0)}
+.medita-body .mc-btn:disabled{transform:none;filter:none}
+.medita-body .mc-btn:disabled::after{animation:none;display:none}
+@keyframes mc-button-sheen{0%,70%{left:-70%}95%,100%{left:140%}}
+@media(prefers-reduced-motion:reduce){.medita-body :is(.mc-btn,.site-header .btn.yellow,.medita-footer .btn.yellow,.medita-footer .footer-socials a)::after{animation:none;display:none}.medita-body :is(.mc-btn,.site-header .btn.yellow,.medita-footer .btn.yellow,.medita-footer .footer-socials a){transition:none;transform:none!important}}
