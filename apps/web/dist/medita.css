@@ -166,3 +166,5 @@ body.medita-body{--yellow:#00c7fb;--mc-accent:#00c7fb}
 .mc-hero-product .mc-hero-mockup{display:block;height:480px;width:auto;max-width:100%;object-fit:contain;margin:0 auto;filter:drop-shadow(0 18px 25px #06152b35)}
 @media(max-width:1000px){.mc-hero-product .mc-hero-mockup{height:390px}}
 @media(max-width:700px){.mc-hero-product .mc-hero-mockup{height:340px}}
+
+@media(max-width:700px){.mc-hero-layout>.mc-hero-product{order:-1;padding-top:0;margin:0 auto 10px}.mc-hero-layout>.mc-hero-copy{order:0}}
