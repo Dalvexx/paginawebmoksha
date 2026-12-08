@@ -168,3 +168,7 @@ body.medita-body{--yellow:#00c7fb;--mc-accent:#00c7fb}
 @media(max-width:700px){.mc-hero-product .mc-hero-mockup{height:340px}}
 
 @media(max-width:700px){.mc-hero-layout>.mc-hero-product{order:-1;padding-top:0;margin:0 auto 10px}.mc-hero-layout>.mc-hero-copy{order:0}}
+@media(prefers-reduced-motion:no-preference){
+ .mc-hero-product .mc-hero-mockup{animation:mc-mockup-levitate 7s ease-in-out infinite;will-change:transform}
+ @keyframes mc-mockup-levitate{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+}
