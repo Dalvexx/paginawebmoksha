@@ -232,3 +232,10 @@ body.medita-body{--yellow:#00c7fb;--mc-accent:#00c7fb}
 
 /* Original-style luminous glass artwork, without an additional icon frame. */
 .mc-philosophy .mc-philosophy-icon{background:transparent;border:0;box-shadow:none;border-radius:0}.mc-philosophy .mc-philosophy-icon img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 4px 7px #174d7420)}
+
+/* More pronounced white liquid glass for the integral section. */
+.mc-page .mc-philosophy{background:radial-gradient(ellipse at 12% 72%,#e2f5ff80,transparent 44%),radial-gradient(ellipse at 90% 80%,#fff1dc66,transparent 38%),#fff}
+.mc-philosophy .mc-method-panel,.mc-philosophy .mc-foundations article{position:relative;isolation:isolate;border:1px solid #ffffffed;background:linear-gradient(125deg,#ffffffb8 0%,#ffffff59 42%,#eaf7ff80 75%,#ffffffb3 100%);backdrop-filter:blur(26px) saturate(155%);-webkit-backdrop-filter:blur(26px) saturate(155%);box-shadow:inset 0 2px 2px #fff,inset 2px 0 2px #ffffffb3,inset 0 -1px 1px #8fb9d64d,0 14px 34px #254f7117,0 3px 8px #254f710a}
+.mc-philosophy .mc-method-panel:before,.mc-philosophy .mc-foundations article:before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;background:linear-gradient(135deg,#fff9 0%,#fff0 30%,#fff0 66%,#ffffff70 100%);box-shadow:inset 0 0 0 1px #fff7}
+.mc-philosophy .mc-method-panel:after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;background:radial-gradient(ellipse at 7% 0%,#ffffffa6,transparent 48%),radial-gradient(ellipse at 100% 100%,#c3eaff40,transparent 50%)}
+@supports not (backdrop-filter:blur(1px)){.mc-philosophy .mc-method-panel,.mc-philosophy .mc-foundations article{background:linear-gradient(125deg,#fff,#f0f8fd 75%,#fff)}}
