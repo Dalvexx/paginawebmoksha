@@ -12,7 +12,7 @@ export function initMeditaStory(){
   const progress=Math.max(0,Math.min(1,(scrollY-trackTop)/distance));
   const next=Math.min(5,Math.floor(progress*7)-1);
   story.style.setProperty('--story-progress',String(progress));
-  if(next===active)return;active=next;story.style.setProperty('--story-tone',String(Math.max(0,next)/5));
+  if(next===active)return;story.classList.toggle('is-story-reversing',active>=-1&&next<active);active=next;story.style.setProperty('--story-tone',String(Math.max(0,next)/5));
   intro.classList.toggle('is-active',next<0);
   steps.forEach((step,i)=>step.classList.toggle('is-active',i===next));
   frames.forEach((frame,i)=>{const selected=i===Math.max(0,next);frame.classList.toggle('is-active',selected);frame.setAttribute('aria-hidden',String(!selected));});
