@@ -21,7 +21,7 @@ export function initMeditaStory(){
   dots.forEach((dot,i)=>{if(i===next)dot.setAttribute('aria-current','step');else dot.removeAttribute('aria-current');});position.textContent=next<0?'':String(next+1).padStart(2,'0');
  }
  function queue(){if(!raf)raf=requestAnimationFrame(update);}
- function measure(){const mobile=innerWidth<=700;const height=Math.max(150,(mobile?Math.min(visual.clientHeight-40,340):innerHeight-220));const scale=Math.min(mobile?.65:1.25,height/520,(visual.clientWidth-32)/252);story.style.setProperty('--story-phone-scale',String(scale));trackTop=track.getBoundingClientRect().top+scrollY-(parseFloat(getComputedStyle(stage).top)||0);distance=Math.max(1,track.offsetHeight-stage.offsetHeight);active=-2;queue();}
+ function measure(){const mobile=innerWidth<=700;const height=Math.max(150,(mobile?Math.min(visual.clientHeight-40,340):innerHeight-220));const scale=Math.min(mobile?.65:1.25,height/520,(visual.clientWidth-32)/252);story.style.setProperty('--story-phone-scale',String(scale));const stepDistance=Math.max(340,Math.min(560,innerHeight*.6));track.style.height=running?(stage.offsetHeight+stepDistance*7)+'px':'';trackTop=track.getBoundingClientRect().top+scrollY-(parseFloat(getComputedStyle(stage).top)||0);distance=running?stepDistance*7:1;active=-2;queue();}
  function configure(){running=!reduced.matches&&!compact.matches;story.classList.toggle('is-story-enhanced',running);measure();}
  addEventListener('scroll',queue,{passive:true});addEventListener('resize',measure,{passive:true});reduced.addEventListener('change',configure);compact.addEventListener('change',configure);
  document.fonts?.ready.then(measure);story.querySelectorAll('img').forEach(img=>img.addEventListener('load',measure,{once:true}));configure();
