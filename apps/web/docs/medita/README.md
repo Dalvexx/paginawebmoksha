@@ -102,3 +102,7 @@ Se mantiene la lista de interés actual y se pospone la vinculación con las fic
 El footer adapta la composición institucional compartida: panel de marca izquierdo, dos columnas de anclas locales, emblema completo arriba a la derecha con base azul, redes y contacto. Acentos y botones usan #00c7fb. Se incorpora un identificador al bloque FAQ para su enlace. Verificados destinos de todas las anclas, desplazamiento desde el footer y ausencia de overflow en 1440 y 390 px. Las 14 pruebas de rutas, captación e introducción pasan.
 
 Corrección de compatibilidad del icono: la pestaña y apple-touch-icon usan ahora `medita-app-icon-v3.png`, copia del icono completo Icono Estudio proporcionado por el usuario. Es una variante con fondo para asegurar contraste en la interfaz del navegador; el logo de la página permanece transparente. La ruta nueva evita reutilizar la URL del icono previo. Se sustituye el SVG como favicon activo.
+
+## Tarjetas de bienestar sobre blanco
+
+El bloque «Un espacio para cada momento» usa los seis PNG originales suministrados, con su transparencia, en tarjetas de bordes discretos y sombras suaves sobre fondo blanco. Distribución de tres columnas en escritorio, dos en tablet y una en móvil. Se conservan los seis textos y se resalta «espacio para ti» con el degradado de la marca. Los iconos son decorativos (alt vacío) porque el título de cada tarjeta ya comunica su significado. Revisado en 1440 y 390 px, seis imágenes cargadas y sin desbordamiento; las tres pruebas específicas de la landing y captación pasan.
