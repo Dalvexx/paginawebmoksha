@@ -197,3 +197,6 @@ body.medita-body{--yellow:#00c7fb;--mc-accent:#00c7fb}
 .mc-moments .mc-need-image img{filter:drop-shadow(0 6px 10px #397eb51c)}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){.mc-moments .mc-needs article{transition:box-shadow .4s ease,border-color .4s ease,transform .4s ease,background .4s ease}.mc-moments .mc-needs article:hover{transform:translateY(-3px);border-color:#fff;background:linear-gradient(135deg,#ffffffdf,#ffffff8c 50%,#e7f7ffb3);box-shadow:inset 0 1px 0 #fff,inset 1px 0 0 #fff,0 14px 36px #20567f19,0 2px 6px #20567f0a}}
 @supports not (backdrop-filter:blur(1px)){.mc-moments .mc-needs article{background:linear-gradient(135deg,#fff,#f1f8fc)}}
+/* Slightly more depth and blue tint on the glass cards. */
+.mc-moments .mc-needs article{background:linear-gradient(135deg,#ffffffc7 0%,#edf8ff94 48%,#d7efffc2 100%);box-shadow:inset 0 1px 0 #fff,inset 1px 0 0 #ffffffbf,inset 0 -1px 0 #9dcce64d,0 10px 26px #193c651c,0 3px 7px #193c650d}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.mc-moments .mc-needs article:hover{background:linear-gradient(135deg,#ffffffe0,#eaf7ffb3 50%,#d2edffe0);box-shadow:inset 0 1px 0 #fff,inset 1px 0 0 #fff,0 16px 34px #20567f26,0 3px 8px #20567f12}}
