@@ -313,3 +313,8 @@ body.medita-body{--yellow:#00c7fb;--mc-accent:#00c7fb}
 /* A little more breathing room around the whole pinned composition. */
 .is-story-enhanced .mc-story-stage{transform:scale(.88);transform-origin:center center}
 @media(max-width:700px){.is-story-enhanced .mc-story-stage{transform:scale(.94)}}
+
+/* Supplied first-screen mockup, mirrored without altering the original asset. */
+.mc-story-frame[data-story-frame="0"]{clip-path:none!important}
+.mc-story-frame>.mc-story-start-image{position:absolute;top:0;left:-20%;width:140%;max-width:none;height:100%;object-fit:contain;transform:scaleX(-1)}
+.mc-story-inline>.mc-story-start-image{display:block;width:252px;max-width:100%;height:auto;transform:scaleX(-1);margin:auto}
