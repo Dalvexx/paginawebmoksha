@@ -4,6 +4,7 @@ export function initMeditaStory(){
  const steps=[...story.querySelectorAll('[data-story-step]')],frames=[...story.querySelectorAll('[data-story-frame]')],dots=[...story.querySelectorAll('.mc-story-progress li')],position=story.querySelector('[data-story-position]'),visual=story.querySelector('.mc-story-visual');
  const reduced=matchMedia('(prefers-reduced-motion: reduce)'),compact=matchMedia('(max-width: 359px), (max-width: 700px) and (max-height: 680px)');
  const track=story.querySelector('.mc-story-track'),stage=story.querySelector('.mc-story-stage'),intro=story.querySelector('.mc-story-intro');
+ const meter=story.querySelector('.mc-story-scroll-meter progress'),percent=story.querySelector('[data-story-percent]');
  let active=-2,raf=0,trackTop=0,distance=1,running=false;
  // The existing screens use local images. Warm every unique image before its transition.
  const resources=new Set([...story.querySelectorAll('img')].map(img=>img.src));
@@ -12,6 +13,7 @@ export function initMeditaStory(){
   const progress=Math.max(0,Math.min(1,(scrollY-trackTop)/distance));
   const next=Math.min(5,Math.floor(progress*7)-1);
   story.style.setProperty('--story-progress',String(progress));
+  meter.value=progress*100;percent.textContent=Math.round(progress*100)+' %';
   if(next===active)return;story.classList.toggle('is-story-reversing',active>=-1&&next<active);active=next;story.style.setProperty('--story-tone',String(Math.max(0,next)/5));
   intro.classList.toggle('is-active',next<0);
   steps.forEach((step,i)=>step.classList.toggle('is-active',i===next));
