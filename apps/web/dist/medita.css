@@ -309,3 +309,7 @@ body.medita-body{--yellow:#00c7fb;--mc-accent:#00c7fb}
 .is-story-enhanced .mc-story-step.is-active>p:last-child{transform:none;filter:none;transition-delay:.28s}
 .is-story-enhanced .mc-story-step>.mc-eyebrow{transform:translateX(-12px);opacity:0;transition:transform .7s cubic-bezier(.16,1,.3,1),opacity .55s ease}.is-story-enhanced .mc-story-step.is-active>.mc-eyebrow{transform:none;opacity:1}
 @media(max-width:700px){.is-story-enhanced .mc-story-track{height:1050svh}.is-story-enhanced .mc-story-stage{padding-bottom:50px}.is-story-enhanced .mc-story-scroll-meter{bottom:2px;padding:9px 12px;border-radius:12px}.mc-story-meter-label{font-size:10px;margin-bottom:7px}.mc-story-scroll-meter progress{height:6px}.is-story-enhanced .mc-story-step,.is-story-enhanced .mc-story-intro{padding:12px 8px}.is-story-enhanced .mc-story-step h3{font-size:28px}}
+
+/* A little more breathing room around the whole pinned composition. */
+.is-story-enhanced .mc-story-stage{transform:scale(.88);transform-origin:center center}
+@media(max-width:700px){.is-story-enhanced .mc-story-stage{transform:scale(.94)}}
