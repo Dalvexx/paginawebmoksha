@@ -3,16 +3,23 @@ export function initMeditaStory(){
  const story=document.querySelector('.mc-app-story');if(!story)return;
  const steps=[...story.querySelectorAll('[data-story-step]')],frames=[...story.querySelectorAll('[data-story-frame]')],dots=[...story.querySelectorAll('.mc-story-progress li')],position=story.querySelector('[data-story-position]'),visual=story.querySelector('.mc-story-visual');
  const reduced=matchMedia('(prefers-reduced-motion: reduce)'),compact=matchMedia('(max-width: 359px), (max-width: 700px) and (max-height: 680px)');
- let active=-1,raf=0,tops=[],running=false;
+ const track=story.querySelector('.mc-story-track'),stage=story.querySelector('.mc-story-stage'),intro=story.querySelector('.mc-story-intro');
+ let active=-2,raf=0,trackTop=0,distance=1,running=false;
  // The existing screens use local images. Warm every unique image before its transition.
  const resources=new Set([...story.querySelectorAll('img')].map(img=>img.src));
  for(const src of resources){const image=new Image();image.src=src;image.decode?.().catch(()=>{});}
- function update(){raf=0;if(!running)return;const mobile=innerWidth<=700,focus=scrollY+innerHeight*(mobile?.78:.52);let next=0;for(let i=1;i<tops.length;i++)if(focus>=tops[i])next=i;
-  if(next===active)return;active=next;story.style.setProperty('--story-tone',String(next/5));
-  steps.forEach((step,i)=>step.classList.toggle('is-active',i===next));frames.forEach((frame,i)=>{frame.classList.toggle('is-active',i===next);frame.setAttribute('aria-hidden',String(i!==next));});dots.forEach((dot,i)=>{if(i===next)dot.setAttribute('aria-current','step');else dot.removeAttribute('aria-current');});position.textContent=String(next+1).padStart(2,'0');
+ function update(){raf=0;if(!running)return;
+  const progress=Math.max(0,Math.min(1,(scrollY-trackTop)/distance));
+  const next=Math.min(5,Math.floor(progress*7)-1);
+  story.style.setProperty('--story-progress',String(progress));
+  if(next===active)return;active=next;story.style.setProperty('--story-tone',String(Math.max(0,next)/5));
+  intro.classList.toggle('is-active',next<0);
+  steps.forEach((step,i)=>step.classList.toggle('is-active',i===next));
+  frames.forEach((frame,i)=>{const selected=i===Math.max(0,next);frame.classList.toggle('is-active',selected);frame.setAttribute('aria-hidden',String(!selected));});
+  dots.forEach((dot,i)=>{if(i===next)dot.setAttribute('aria-current','step');else dot.removeAttribute('aria-current');});position.textContent=next<0?'':String(next+1).padStart(2,'0');
  }
  function queue(){if(!raf)raf=requestAnimationFrame(update);}
- function measure(){const mobile=innerWidth<=700;const height=Math.max(150,(mobile?Math.min(innerHeight*.43,340):innerHeight-220));const scale=Math.min(mobile?.65:1.25,height/520,(visual.clientWidth-32)/252);story.style.setProperty('--story-phone-scale',String(scale));tops=steps.map(step=>step.getBoundingClientRect().top+scrollY);active=-1;queue();}
+ function measure(){const mobile=innerWidth<=700;const height=Math.max(150,(mobile?Math.min(visual.clientHeight-40,340):innerHeight-220));const scale=Math.min(mobile?.65:1.25,height/520,(visual.clientWidth-32)/252);story.style.setProperty('--story-phone-scale',String(scale));trackTop=track.getBoundingClientRect().top+scrollY-(parseFloat(getComputedStyle(stage).top)||0);distance=Math.max(1,track.offsetHeight-stage.offsetHeight);active=-2;queue();}
  function configure(){running=!reduced.matches&&!compact.matches;story.classList.toggle('is-story-enhanced',running);measure();}
  addEventListener('scroll',queue,{passive:true});addEventListener('resize',measure,{passive:true});reduced.addEventListener('change',configure);compact.addEventListener('change',configure);
  document.fonts?.ready.then(measure);story.querySelectorAll('img').forEach(img=>img.addEventListener('load',measure,{once:true}));configure();
