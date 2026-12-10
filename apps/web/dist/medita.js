@@ -1,3 +1,4 @@
+import {initMeditaStory} from './medita-story.js';
 import {meditaCountries} from './medita-countries.js';
 const page=document.querySelector('.mc-page');
 if(page){
@@ -6,6 +7,7 @@ if(page){
  const events=new Set(['medita_page_view','waitlist_form_started','waitlist_signup_success','waitlist_signup_error','optional_details_opened','optional_details_completed','optional_details_skipped','paypal_support_clicked','youtube_clicked','spotify_clicked']);
  const track=name=>{if(events.has(name))document.dispatchEvent(new CustomEvent('medita:analytics',{detail:{event:name}}));};
  track('medita_page_view');
+ initMeditaStory();
  let scrollFrame=0;
  const stopScroll=()=>{cancelAnimationFrame(scrollFrame);scrollFrame=0;};
  addEventListener('wheel',stopScroll,{passive:true});addEventListener('touchstart',stopScroll,{passive:true});addEventListener('keydown',e=>{if(['ArrowDown','ArrowUp','PageDown','PageUp','Home','End','Escape'].includes(e.key))stopScroll();});
@@ -61,10 +63,6 @@ if(page){
  details.addEventListener('submit',async e=>{e.preventDefault();if(pending||!details.reportValidity())return;const phone=details.elements.phone.value.trim(),selected=countries.find(c=>c.iso===country.value);if(phone&&!details.elements.whatsapp_consent.checked){message(details,'Autoriza las comunicaciones por WhatsApp o deja el teléfono vacío.',true);details.elements.whatsapp_consent.focus();return;}if(phone&&!selected){message(details,'Selecciona tu país e indicativo.',true);return;}pending=true;setBusy(details,true);message(details,'Guardando tus datos opcionales…');
   try{const result=await send({action:'details',token:registrationToken,name:details.elements.name.value,country:selected?.iso||'',phone_country_code:selected?.dial||'',phone,whatsapp_consent:details.elements.whatsapp_consent.checked});if(result.status!=='completed')throw Error('No pudimos confirmar los datos opcionales. Tu correo ya está registrado.');track('optional_details_completed');confirm(result.name||'');}catch(error){message(details,error.message+' Tu correo permanece guardado.',true);}finally{pending=false;setBusy(details,false);}
  });
- const descriptions={inicio:['Inicio de la aplicación','Un encuentro contigo y una práctica para cada momento del día.'],biblioteca:['Tu biblioteca de bienestar','Meditaciones, respiración y experiencias organizadas para encontrar tu espacio.'],reproductor:['Un momento para ti','Una interfaz serena, pensada para escuchar sin distracciones.'],progreso:['Tu progreso personal','Pequeños momentos que te ayudan a reconocer tu propio camino.'],diario:['Tu diario personal','Un lugar íntimo para escucharte y registrar lo que estás viviendo.'],programas:['Programas que te acompañan','Experiencias guiadas para profundizar en tu bienestar, a tu propio ritmo.']};
- const tabs=$$('[data-mc-screen]');
- function selectTab(tab){tabs.forEach(t=>{const selected=t===tab;t.setAttribute('aria-selected',String(selected));t.tabIndex=selected?0:-1;$('#mc-panel-'+t.dataset.mcScreen).hidden=!selected;});const [title,text]=descriptions[tab.dataset.mcScreen];$('[data-mc-screen-title]').textContent=title;$('[data-mc-screen-description]').textContent=text;}
- tabs.forEach((t,index)=>{t.addEventListener('click',()=>selectTab(t));t.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();const next=e.key==='Home'?0:e.key==='End'?tabs.length-1:(index+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;selectTab(tabs[next]);tabs[next].focus();});});
  $$('[data-mc-event]').forEach(a=>a.addEventListener('click',()=>track(a.dataset.mcEvent)));
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-visible');observer.unobserve(e.target);}}),{threshold:.08});document.documentElement.classList.add('mc-motion');$$('[data-mc-reveal]').forEach(el=>observer.observe(el));}
 }
