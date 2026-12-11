@@ -35,7 +35,7 @@ if platform_ready; then
   exit $?
 fi
 
-for port in 4173 4174 4310; do
+for port in 4174 4310; do
   if /usr/sbin/lsof -nP -tiTCP:"$port" -sTCP:LISTEN >/dev/null 2>&1; then
     print -u2 "El puerto $port ya está en uso y Moksha no está lista. Revisa el servicio que ocupa ese puerto."
     exit 1
