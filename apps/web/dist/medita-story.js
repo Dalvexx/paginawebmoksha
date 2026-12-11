@@ -43,13 +43,15 @@ export function initMeditaStory(){
    const keepStart=i===0&&scene<2&&(scene===0||displayProgress*7<=1.78);
    poseElement(el,i===Math.max(0,next),keepStart?{opacity:1,y:0,scale:1}:pose);
   });
-  dots.forEach((dot,i)=>{if(i===next)dot.setAttribute('aria-current','step');else dot.removeAttribute('aria-current');});position.textContent=next<0?'':String(next+1).padStart(2,'0');
+  dots.forEach((dot,i)=>{if(i===next)dot.setAttribute('aria-current','step');else dot.removeAttribute('aria-current');});position.textContent=next<0?'':String(next+1).padStart(2,'0');position.parentElement.style.visibility=next<0?'hidden':'';
   if(displayProgress!==target)queue();else lastTime=0;
  }
  function queue(){if(!raf)raf=requestAnimationFrame(update);}
  function measure(){
-  const mobile=innerWidth<=700,height=Math.max(150,mobile?Math.min(visual.clientHeight-40,340):innerHeight-220);
-  story.style.setProperty('--story-phone-scale',String(Math.min(mobile?.65:1.25,height/520,(visual.clientWidth-32)/252)));
+  // Measure the actual grid cell, including room for artwork, reflection and indicators.
+  const mobile=innerWidth<=700;
+  const height=Math.max(100,Math.min(mobile?300:560,(visual.clientHeight-72)/1.16,(visual.clientWidth-32)/.93));
+  story.style.setProperty('--story-phone-scale',String(height/520));
   if(!stepDistance||layoutWidth!==innerWidth){layoutWidth=innerWidth;stepDistance=Math.max(400,Math.min(560,innerHeight*.65));}
   track.style.height=running?(stage.offsetHeight+stepDistance*7)+'px':'';queue();
  }
@@ -59,5 +61,6 @@ export function initMeditaStory(){
   measure();
  }
  addEventListener('scroll',queue,{passive:true});addEventListener('resize',()=>{if(layoutWidth!==innerWidth)measure();},{passive:true});
+ new ResizeObserver(measure).observe(visual);
  reduced.addEventListener('change',configure);compact.addEventListener('change',configure);document.fonts?.ready.then(measure);configure();
 }

@@ -269,14 +269,14 @@ body.medita-body{--yellow:#00c7fb;--mc-accent:#00c7fb}
 .mc-page .mc-story-note{font-size:11px;color:#6c8194;margin-top:15px}
 
 /* The browser scrolls naturally through the track; only its composition stays pinned. */
-.is-story-enhanced .mc-story-stage{position:sticky;top:90px;height:calc(100svh - 105px);display:grid;grid-template-columns:1fr 1fr;gap:65px;align-items:center;padding-bottom:64px;transform:scale(.88);transform-origin:center center}
+.is-story-enhanced .mc-story-stage{position:sticky;top:90px;height:calc(100svh - 105px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:65px;align-items:center;padding-bottom:84px;box-sizing:border-box;transform:scale(.88);transform-origin:center center}
 .is-story-enhanced .mc-story-narrative{position:relative;height:100%;min-width:0}
 .is-story-enhanced .mc-story-intro,.is-story-enhanced .mc-story-step{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;min-height:0;padding:20px 0;overflow:visible;visibility:hidden;pointer-events:none}
 .is-story-enhanced .mc-story-intro,.is-story-enhanced .mc-story-step{opacity:var(--scene-opacity,0);transform:translate3d(0,var(--scene-y,0px),0)}
 .is-story-enhanced .mc-story-intro.is-active,.is-story-enhanced .mc-story-step.is-active{pointer-events:auto}
 .is-story-enhanced .mc-story-intro h2{font-size:clamp(38px,4.2vw,60px)}
 .is-story-enhanced .mc-story-inline{display:none}
-.is-story-enhanced .mc-story-visual{position:relative;display:flex;align-items:center;justify-content:center;flex-direction:column;isolation:isolate;height:100%;min-width:0}
+.is-story-enhanced .mc-story-visual{position:relative;display:grid;grid-template-rows:minmax(0,1fr) 10px 16px;gap:10px;align-items:center;justify-items:center;isolation:isolate;height:100%;min-height:0;min-width:0}
 .mc-story-halo{position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 45%,#9cddff73,transparent 64%),radial-gradient(ellipse at 68% 80%,#ffdfb92b,transparent 50%);filter:blur(15px) hue-rotate(calc(var(--story-tone,0)*16deg));transform:translateY(calc(var(--story-tone,0)*-18px))}
 .mc-story-phone{position:relative;width:calc(252px * var(--story-phone-scale,1));height:calc(520px * var(--story-phone-scale,1));flex:none;filter:drop-shadow(8px 18px 22px #0d345024)}
 .mc-story-frame{position:absolute;inset:0;visibility:hidden;pointer-events:none}
@@ -297,7 +297,7 @@ body.medita-body{--yellow:#00c7fb;--mc-accent:#00c7fb}
 /* Fade only the journal reflection below the complete device, keeping the indicators clear. */
 .mc-story-journal-image{mask-image:linear-gradient(#000 89%,transparent 94%);-webkit-mask-image:linear-gradient(#000 89%,transparent 94%)}
 .mc-story-frame>.mc-story-start-image{left:-20%;width:140%;transform:scale(1.12)}
-.mc-story-progress{list-style:none;display:flex;gap:9px;padding:0;margin:28px 0 10px}
+.mc-story-progress{list-style:none;display:flex;gap:9px;padding:0;margin:0}
 .mc-story-progress li{width:6px;height:6px;border-radius:50%;background:#bdcfdb;transition:width .35s ease,background .35s ease}
 .mc-story-progress li[aria-current]{width:27px;border-radius:9px;background:#00bce9;box-shadow:0 0 12px #00c7fb40}
 .mc-page .mc-story-position{font-size:10px;letter-spacing:.15em;color:#5a7892;margin:0}
@@ -327,7 +327,7 @@ body.medita-body{--yellow:#00c7fb;--mc-accent:#00c7fb}
  .mc-story-step{padding-block:30px}
  .mc-story-inline .mm-phone{transform:scale(.88);transform-origin:top center;margin-bottom:-62px}
  .mc-story-closing{padding:45px 0 55px}
- .is-story-enhanced .mc-story-stage{top:82px;height:calc(100svh - 94px);grid-template-columns:1fr;grid-template-rows:48% 52%;gap:0;padding-bottom:50px;transform:scale(.94)}
+ .is-story-enhanced .mc-story-stage{top:82px;height:calc(100svh - 94px);grid-template-columns:1fr;grid-template-rows:minmax(0,48fr) minmax(0,52fr);gap:0;padding-bottom:64px;transform:scale(.94)}
  .is-story-enhanced .mc-story-visual{grid-row:1;padding:0}
  .is-story-enhanced .mc-story-narrative{grid-row:2;width:100%}
  .is-story-enhanced .mc-story-intro,.is-story-enhanced .mc-story-step{padding:12px 8px}
@@ -336,7 +336,7 @@ body.medita-body{--yellow:#00c7fb;--mc-accent:#00c7fb}
  .is-story-enhanced .mc-story-step h3{font-size:28px;margin:14px 0}
  .is-story-enhanced .mc-story-intro .mc-eyebrow{font-size:9px}
  .mc-story-phone{filter:drop-shadow(4px 9px 13px #0d345024)}
- .mc-story-progress{margin:8px 0}
+ .mc-story-progress{margin:0}
  .mc-story-position{display:none}
  .is-story-enhanced .mc-story-scroll-meter{bottom:2px;padding:9px 12px;border-radius:12px}
  .mc-story-meter-label{font-size:10px;margin-bottom:7px}
