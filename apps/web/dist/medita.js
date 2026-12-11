@@ -13,40 +13,50 @@ if(page){
   const carousel=testimonials.closest('.mc-testimonial-carousel'),cards=[...testimonials.children],count=cards.length;
   const previous=$('[data-testimonial-prev]'),next=$('[data-testimonial-next]'),toggle=$('[data-testimonial-toggle]'),position=$('.mc-testimonial-position');
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-  let timer=0,settle=0,visible=false,hover=false,focused=false,paused=false;
-  // Two trailing copies let the last real card glide into the first without a reverse jump.
+  let frame=0,lastTime=0,offset=0,visible=false,hover=false,focused=false,touching=false,paused=false,manualUntil=0;
+  // Copies are visually identical at the wrap point and excluded from accessibility navigation.
   for(const card of cards.slice(0,2)){const copy=card.cloneNode(true);copy.setAttribute('aria-hidden','true');copy.inert=true;copy.dataset.carouselCopy='';testimonials.append(copy);}
   const cycle=()=>testimonials.children[count].offsetLeft-cards[0].offsetLeft;
   const current=()=>Math.round(testimonials.scrollLeft/(cards[1]?.offsetLeft-cards[0].offsetLeft||1));
+  const feedback=()=>{position.textContent=(current()%count+1)+' / '+count;};
+  const canRun=()=>visible&&!document.hidden&&!hover&&!focused&&!touching&&!paused&&!reduced.matches&&count>1;
+  function tick(time){
+   frame=0;if(!canRun()){lastTime=0;return;}
+   const elapsed=lastTime?Math.min(48,time-lastTime):0;lastTime=time;
+   const width=cycle();
+   if(time<manualUntil)offset=testimonials.scrollLeft;
+   else{
+    offset+=elapsed*.028;
+    if(width>0)offset=((offset%width)+width)%width;
+    testimonials.scrollTo({left:offset,behavior:'instant'});
+   }
+   feedback();frame=requestAnimationFrame(tick);
+  }
   const schedule=()=>{
-   clearTimeout(timer);
+   cancelAnimationFrame(frame);frame=0;lastTime=0;offset=testimonials.scrollLeft;
    position.setAttribute('aria-live',paused||focused?'polite':'off');
-   if(visible&&!hover&&!focused&&!paused&&!reduced.matches&&count>1)timer=setTimeout(()=>move(1),6000);
+   if(canRun())frame=requestAnimationFrame(tick);
   };
   const move=direction=>{
-   clearTimeout(timer);
-   const index=current();
-   const target=direction<0&&index===0?count-1:Math.max(0,Math.min(count,index+direction));
-   const card=testimonials.children[target];
-   testimonials.scrollTo({left:card.offsetLeft-cards[0].offsetLeft,behavior:reduced.matches?'instant':'smooth'});
+   const index=current()%count,target=(index+direction+count)%count;
+   manualUntil=performance.now()+700;
+   testimonials.scrollTo({left:cards[target].offsetLeft-cards[0].offsetLeft,behavior:reduced.matches?'instant':'smooth'});
    schedule();
   };
   previous.addEventListener('click',()=>move(-1));next.addEventListener('click',()=>move(1));
   toggle.addEventListener('click',()=>{paused=!paused;toggle.setAttribute('aria-pressed',String(paused));toggle.setAttribute('aria-label',paused?'Reanudar testimonios':'Pausar testimonios');toggle.textContent=paused?'▶':'Ⅱ';schedule();});
-  const feedback=()=>{position.textContent=(current()%count+1)+' / '+count;};
-  testimonials.addEventListener('scroll',()=>{
-   feedback();clearTimeout(settle);
-   settle=setTimeout(()=>{const width=cycle();if(testimonials.scrollLeft>=width-1)testimonials.scrollTo({left:Math.max(0,testimonials.scrollLeft-width),behavior:'instant'});feedback();},180);
-  },{passive:true});
-  carousel.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){hover=true;schedule();}});
-  carousel.addEventListener('pointerleave',()=>{hover=false;schedule();});
-  carousel.addEventListener('focusin',()=>{focused=true;schedule();});
-  carousel.addEventListener('focusout',e=>{if(!carousel.contains(e.relatedTarget)){focused=false;schedule();}});
-  testimonials.addEventListener('touchstart',()=>{clearTimeout(timer);},{passive:true});
-  testimonials.addEventListener('touchend',schedule,{passive:true});
-  new IntersectionObserver(entries=>{visible=entries[0].isIntersecting&&!document.hidden;schedule();},{threshold:.15}).observe(testimonials);
-  document.addEventListener('visibilitychange',()=>{visible=!document.hidden&&testimonials.getBoundingClientRect().bottom>0&&testimonials.getBoundingClientRect().top<innerHeight;schedule();});
-  reduced.addEventListener('change',schedule);addEventListener('resize',feedback,{passive:true});feedback();
+  testimonials.addEventListener('scroll',()=>{if(!frame)offset=testimonials.scrollLeft;feedback();},{passive:true});
+  testimonials.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){hover=true;schedule();}});
+  testimonials.addEventListener('pointerleave',()=>{hover=false;schedule();});
+  testimonials.addEventListener('focusin',()=>{focused=true;schedule();});
+  testimonials.addEventListener('focusout',e=>{if(!testimonials.contains(e.relatedTarget)){focused=false;schedule();}});
+  testimonials.addEventListener('touchstart',()=>{touching=true;schedule();},{passive:true});
+  testimonials.addEventListener('touchend',()=>{touching=false;manualUntil=performance.now()+900;schedule();},{passive:true});
+  testimonials.addEventListener('touchcancel',()=>{touching=false;schedule();},{passive:true});
+  testimonials.addEventListener('wheel',()=>{manualUntil=performance.now()+900;},{passive:true});
+  new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;schedule();},{threshold:.15}).observe(testimonials);
+  document.addEventListener('visibilitychange',schedule);
+  reduced.addEventListener('change',schedule);addEventListener('resize',()=>{feedback();schedule();},{passive:true});feedback();
  }
 
  let scrollFrame=0;

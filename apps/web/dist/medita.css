@@ -391,3 +391,7 @@ body.medita-body{--yellow:#00c7fb;--mc-accent:#00c7fb}
  .is-story-enhanced .mc-story-intro,.is-story-enhanced .mc-story-step{padding:8px}
  .is-story-enhanced .mc-story-intro>p:last-child,.is-story-enhanced .mc-story-step>p:last-child{font-size:15px;line-height:1.6}
 }
+
+/* Linear motion needs free subpixel scrolling, without card-by-card snapping. */
+.mc-testimonial-carousel>.mc-testimonial-track{scroll-snap-type:none;scrollbar-width:none}
+.mc-testimonial-track::-webkit-scrollbar{display:none}
