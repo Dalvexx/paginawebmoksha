@@ -68,8 +68,18 @@ test('los tres formularios envían el correo y avanzan a datos sin referencias r
  const end=js.indexOf('\n  });',start);
  for(const source of ['header','hero','closing']){
   const trigger={},sent=[],opened=[];
-  const context={pending:false,lastTrigger:trigger,form:{dataset:{source},reportValidity:()=>true,elements:{email:{value:'test@example.invalid'},email_consent:{checked:true},website:{value:''}}},$:()=>trigger,setBusy(){},message(){},track(){},location:{search:''},document:{referrer:''},URLSearchParams,URL,send:async body=>{sent.push(body);return {status:'created',token:'test-token'};},openDetails:result=>opened.push(result),confirm(){throw Error('Debe abrir primero los datos');}};
+  const context={pending:false,registeredEmail:'',lastTrigger:trigger,form:{dataset:{source},reportValidity:()=>true,elements:{email:{value:'test@example.invalid'},email_consent:{checked:true},website:{value:''}}},$:()=>trigger,setBusy(){},message(){},track(){},location:{search:''},document:{referrer:''},URLSearchParams,URL,send:async body=>{sent.push(body);return {status:'created',token:'test-token'};},openDetails:result=>opened.push(result),confirm(){throw Error('Debe abrir primero los datos');}};
   await runInNewContext('('+js.slice(start,end)+ '})',context)({preventDefault(){}});
   assert.equal(sent.length,1,source);assert.equal(sent[0].source,source);assert.equal(opened[0].token,'test-token');assert.equal(context.pending,false);assert.equal(context.lastTrigger,trigger);
  }
+});
+
+test('enviar los datos solo abre la revisión y confirmar es una acción independiente',async()=>{
+ const {runInNewContext}=await import('node:vm');const js=await readFile(new URL('../dist/medita.js',import.meta.url),'utf8');
+ const start=js.indexOf("details.addEventListener('submit',")+"details.addEventListener('submit',".length,end=js.indexOf('\n });',start);let reviewed=false;
+ const context={pending:false,details:{reportValidity:()=>true,elements:{phone:{value:''},whatsapp_consent:{checked:false}}},countries:[{iso:'CO',dial:'+57'}],country:{value:'CO'},message(){},showReview:()=>{reviewed=true;},send(){throw Error('No debe guardar antes de confirmar');}};
+ await runInNewContext('('+js.slice(start,end)+ '})',context)({preventDefault(){}});
+ assert.equal(reviewed,true);assert.equal(context.pending,false);
+ const html=render('/medita-con-moksha').html;
+ assert.match(html,/type="button" data-mc-confirm-details/);assert.match(html,/data-mc-edit-details/);assert.match(html,/data-mc-review-phone/);
 });

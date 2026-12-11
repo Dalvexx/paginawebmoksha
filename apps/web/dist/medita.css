@@ -454,3 +454,5 @@ body.medita-body{--yellow:#00c7fb;--mc-accent:#00c7fb}
 @keyframes mc-donation-title-glow{from{background-position:0% 50%;transform:translateY(0)}to{background-position:100% 50%;transform:translateY(-1.5px)}}
 @keyframes mc-donation-gold{from{background-position:0% 50%}to{background-position:100% 50%}}
 @media(prefers-reduced-motion:reduce){.medita-body .mc-page .mc-donation h2>.mc-donation-highlight,.medita-body .mc-page .mc-support.mc-donation .mc-donation-button{animation:none;transform:none}}
+
+.mc-review-summary{margin:24px 0;text-align:left}.mc-review-summary>div{padding:14px 0;border-bottom:1px solid #dce7ef}.mc-review-summary dt{font-size:11px;color:#617386;margin-bottom:6px}.mc-review-summary dd{margin:0;font-size:15px;line-height:1.5;color:#0d2035;overflow-wrap:anywhere}

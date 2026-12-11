@@ -92,21 +92,22 @@ if(page){
   const tick=now=>{const t=Math.min(1,(now-began)/duration),ease=t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;scrollTo({top:start+distance*ease,behavior:'instant'});if(t<1)scrollFrame=requestAnimationFrame(tick);else scrollFrame=0;};scrollFrame=requestAnimationFrame(tick);
  },true);
 
- const dialog=$('#mc-registration'),optional=$('[data-mc-optional]'),confirmation=$('[data-mc-confirmation]'),details=$('[data-mc-details]');let registrationToken='',lastTrigger=null,pending=false;
+ const dialog=$('#mc-registration'),optional=$('[data-mc-optional]'),confirmation=$('[data-mc-confirmation]'),details=$('[data-mc-details]');let registrationToken='',lastTrigger=null,pending=false,registeredEmail='',reviewPayload=null;
  const setBusy=(form,busy)=>{form.setAttribute('aria-busy',String(busy));$$('button,input,select',form).forEach(e=>e.disabled=busy);};
  const message=(form,text,error=false)=>{const el=$('.mc-form-status',form);el.textContent=text;el.toggleAttribute('data-error',error);};
  async function send(body){const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),15000);try{const response=await fetch('/api/medita-waitlist',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:controller.signal});let result;try{result=await response.json();}catch{throw Error('No pudimos confirmar el guardado. Inténtalo nuevamente.');}if(!response.ok)throw Error(result.error||'No pudimos guardar tu registro. Inténtalo nuevamente.');return result;}catch(e){if(e.name==='AbortError'||e instanceof TypeError)throw Error('No pudimos conectar. Revisa tu conexión y vuelve a intentar.');throw e;}finally{clearTimeout(timer);}}
+ const review=$('[data-mc-review]');
  const emailPanel=$('[data-mc-email]'),downloads=$$('[data-mc-download]');
- downloads.forEach(download=>download.addEventListener('click',()=>{if(pending)return;lastTrigger=download;registrationToken='';emailPanel.hidden=false;optional.hidden=true;confirmation.hidden=true;dialog.setAttribute('aria-labelledby','mc-email-dialog-title');dialog.showModal();$('input[name=email]',emailPanel).focus();}));
- function confirm(name='',existing=false){emailPanel.hidden=true;optional.hidden=true;confirmation.hidden=false;$('[data-mc-thanks]').textContent=name?'Gracias por estar aquí, '+name+'.':'Gracias por estar aquí.';$('[data-mc-existing]').hidden=!existing;dialog.setAttribute('aria-labelledby','mc-thanks');$('[data-mc-thanks]').id='mc-thanks';if(!dialog.open)dialog.showModal();$('[data-mc-close]',confirmation).focus();registrationToken='';}
+ downloads.forEach(download=>download.addEventListener('click',()=>{if(pending)return;lastTrigger=download;registrationToken='';review.hidden=true;emailPanel.hidden=false;optional.hidden=true;confirmation.hidden=true;dialog.setAttribute('aria-labelledby','mc-email-dialog-title');dialog.showModal();$('input[name=email]',emailPanel).focus();}));
+ function confirm(name='',existing=false){review.hidden=true;emailPanel.hidden=true;optional.hidden=true;confirmation.hidden=false;$('[data-mc-thanks]').textContent=name?'Gracias por estar aquí, '+name+'.':'Gracias por estar aquí.';$('[data-mc-existing]').hidden=!existing;dialog.setAttribute('aria-labelledby','mc-thanks');$('[data-mc-thanks]').id='mc-thanks';if(!dialog.open)dialog.showModal();$('[data-mc-close]',confirmation).focus();registrationToken='';}
  function close(){if(pending)return;dialog.close();registrationToken='';if(!optional.hidden)track('optional_details_skipped');lastTrigger?.focus();}
  $$('[data-mc-close]').forEach(button=>button.addEventListener('click',close));
  dialog.addEventListener('cancel',e=>{e.preventDefault();close();});
  dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)close();}});
- $('[data-mc-skip]').addEventListener('click',()=>{if(pending)return;track('optional_details_skipped');confirm();});
+ $('[data-mc-skip]').addEventListener('click',()=>{if(pending)return;track('optional_details_skipped');showReview(true);});
  const initialDetailsMessage=$('[data-mc-details-message]').textContent;
  function openDetails(result){
-  emailPanel.hidden=true;
+  review.hidden=true;emailPanel.hidden=true;
   const missing=result.missing||{name:true,phone:true},existing=result.status==='existing';registrationToken=result.token;details.reset();message(details,'');fillCountries();country.value='CO';
   $('[data-mc-name-field]').hidden=!missing.name;$('[data-mc-phone-fields]').hidden=!missing.phone;$('[data-mc-phone-consent]').hidden=!missing.phone;
   $('[data-mc-details-message]').textContent=existing?'Tu correo ya está registrado en la lista de espera de Medita con Moksha. '+(missing.name&&missing.phone?'Nos faltan tu nombre y tu celular.':missing.name?'Nos falta tu nombre.':'Nos falta tu celular.')+' Si lo deseas, puedes completar '+(missing.name&&missing.phone?'estos datos':'este dato')+' ahora.':initialDetailsMessage;
@@ -124,14 +125,30 @@ if(page){
    try{const params=new URLSearchParams(location.search),ref=document.referrer;let referrer='';try{referrer=ref?new URL(ref).origin:'';}catch{}const result=await send({email:form.elements.email.value,email_consent:form.elements.email_consent.checked,website:form.elements.website.value,source:form.dataset.source,referrer,...Object.fromEntries(['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].map(k=>[k,(params.get(k)||'').slice(0,150)]))});
     if(!['created','existing'].includes(result.status)||(result.status==='created'&&!result.token))throw Error('No pudimos confirmar el guardado. Inténtalo nuevamente.');
     message(form,result.status==='existing'?'Tu correo ya forma parte de la lista de espera.':'Tu correo quedó guardado. ¡Gracias por ser parte!');track('waitlist_signup_success');
+    registeredEmail=form.elements.email.value.trim();
     if(result.token){openDetails(result);}else{confirm('',true);}
    }catch(error){message(form,error.message,true);track('waitlist_signup_error');}
    finally{pending=false;setBusy(form,false);}
   });
  });
- details.addEventListener('submit',async e=>{e.preventDefault();if(pending||!details.reportValidity())return;const phone=details.elements.phone.value.trim(),selected=countries.find(c=>c.iso===country.value);if(phone&&!details.elements.whatsapp_consent.checked){message(details,'Autoriza las comunicaciones por WhatsApp o deja el teléfono vacío.',true);details.elements.whatsapp_consent.focus();return;}if(phone&&!selected){message(details,'Selecciona tu país e indicativo.',true);return;}pending=true;setBusy(details,true);message(details,'Guardando tus datos opcionales…');
-  try{const result=await send({action:'details',token:registrationToken,name:details.elements.name.value,country:selected?.iso||'',phone_country_code:selected?.dial||'',phone,whatsapp_consent:details.elements.whatsapp_consent.checked});if(result.status!=='completed')throw Error('No pudimos confirmar los datos opcionales. Tu correo ya está registrado.');track('optional_details_completed');confirm(result.name||'');}catch(error){message(details,error.message+' Tu correo permanece guardado.',true);}finally{pending=false;setBusy(details,false);}
+ details.addEventListener('submit',async e=>{e.preventDefault();if(pending||!details.reportValidity())return;const phone=details.elements.phone.value.trim(),selected=countries.find(c=>c.iso===country.value);if(phone&&!details.elements.whatsapp_consent.checked){message(details,'Autoriza las comunicaciones por WhatsApp o deja el teléfono vacío.',true);details.elements.whatsapp_consent.focus();return;}if(phone&&!selected){message(details,'Selecciona tu país e indicativo.',true);return;}showReview(false);
  });
+ function showReview(skip){
+  const selected=countries.find(c=>c.iso===country.value);
+  reviewPayload={action:'details',token:registrationToken,name:skip?'':details.elements.name.value.trim(),country:selected?.iso||'',phone_country_code:selected?.dial||'',phone:skip?'':details.elements.phone.value.trim(),whatsapp_consent:!skip&&details.elements.whatsapp_consent.checked};
+  $('[data-mc-review-email]').textContent=registeredEmail;
+  $('[data-mc-review-name]').textContent=$('[data-mc-name-field]').hidden?'Ya guardado':reviewPayload.name||'No indicado (opcional)';
+  $('[data-mc-review-phone]').textContent=$('[data-mc-phone-fields]').hidden?'Ya guardado':reviewPayload.phone?(selected?.dial||'')+' '+reviewPayload.phone:'No indicado (opcional)';
+  optional.hidden=true;review.hidden=false;message(review,'');dialog.setAttribute('aria-labelledby','mc-review-title');$('#mc-review-title').focus();dialog.scrollTop=0;
+ }
+ $('[data-mc-edit-details]').addEventListener('click',()=>{if(pending)return;review.hidden=true;optional.hidden=false;dialog.setAttribute('aria-labelledby','mc-dialog-title');$(!$('[data-mc-name-field]').hidden?'input[name=name]':'input[name=phone]',details).focus();});
+ $('[data-mc-confirm-details]').addEventListener('click',async()=>{
+  if(pending||!reviewPayload)return;pending=true;setBusy(review,true);message(review,'Guardando tus datos…');
+  try{const result=await send(reviewPayload);if(result.status!=='completed')throw Error('No pudimos confirmar tus datos.');track('optional_details_completed');confirm(result.name||'');}
+  catch(error){message(review,error.message+' Tu correo permanece guardado. Puedes editar tus datos y volver a intentarlo.',true);}
+  finally{pending=false;setBusy(review,false);}
+ });
+
  $$('[data-mc-event]').forEach(a=>a.addEventListener('click',()=>track(a.dataset.mcEvent)));
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-visible');observer.unobserve(e.target);}}),{threshold:.08});document.documentElement.classList.add('mc-motion');$$('[data-mc-reveal]').forEach(el=>observer.observe(el));}
 }
