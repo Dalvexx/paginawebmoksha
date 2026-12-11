@@ -343,3 +343,22 @@ body.medita-body{--yellow:#00c7fb;--mc-accent:#00c7fb}
  .mc-story-scroll-meter progress{height:6px}
 }
 @media(prefers-reduced-motion:reduce){.mc-app-story *{transition:none!important;animation:none!important}}
+
+/* Visible founder profile and a native, swipeable community carousel. */
+.mc-origin .mc-founder-more{margin-top:64px!important;padding:36px;border-radius:28px;background:linear-gradient(130deg,#f3faff,#fff);border:1px solid #e2edf4}
+.mc-origin .mc-founder{grid-template-columns:minmax(200px,.7fr) 1.3fr;max-width:none;gap:48px}
+.mc-origin .mc-founder>img{width:100%;height:380px;border-radius:20px;object-position:center top}
+.mc-origin .mc-founder h3{font-size:clamp(30px,3vw,42px);font-weight:500;letter-spacing:-.035em}
+.mc-origin .mc-founder p{font-size:15px;line-height:1.75;color:#536d84}
+.mc-origin .mc-testimonial-carousel{margin-top:64px;min-width:0}
+.mc-testimonial-carousel>.mc-testimonial-heading{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:24px}
+.mc-testimonial-heading h3{font-size:clamp(28px,3vw,40px);font-weight:500;letter-spacing:-.035em;margin:12px 0 0}
+.mc-testimonial-controls{display:flex;gap:10px;flex:none}
+.medita-body .mc-testimonial-controls .mc-btn{width:46px;min-height:46px;padding:8px;border-radius:50%;font-size:21px}
+.mc-testimonial-controls button:disabled{opacity:.4;cursor:default}
+.mc-testimonial-carousel>.mc-testimonial-track{position:relative;display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#9bcde2 transparent;padding:4px 3px 20px}
+.mc-testimonial-track>figure{flex:0 0 calc((100% - 22px)/2);min-width:0;margin:0;padding:30px;border:1px solid #deebf3;border-radius:24px;background:linear-gradient(135deg,#fff,#f0f8fd);scroll-snap-align:start;box-shadow:0 6px 18px #1c4b6d09;display:flex;flex-direction:column;justify-content:space-between}
+.mc-testimonial-track blockquote{font-size:15px;line-height:1.8;color:#29465e}
+.mc-testimonial-track figcaption{font-size:12px}.mc-testimonial-track img{object-fit:cover;width:42px;height:42px}
+.mc-testimonial-carousel>.mc-testimonial-position{text-align:right;font-size:11px;color:#536d84;margin:8px 0 0;font-variant-numeric:tabular-nums}
+@media(max-width:700px){.mc-origin .mc-founder-more{margin-top:40px!important;padding:22px}.mc-origin .mc-founder{grid-template-columns:1fr;gap:25px}.mc-origin .mc-founder>img{width:100%;height:330px}.mc-origin .mc-founder p{font-size:14px}.mc-origin .mc-testimonial-carousel{margin-top:40px}.mc-testimonial-carousel>.mc-testimonial-heading{align-items:center;gap:14px}.mc-testimonial-heading h3{font-size:28px}.mc-testimonial-track>figure{flex-basis:100%;padding:24px}.mc-testimonial-track blockquote{font-size:14px}.medita-body .mc-testimonial-controls .mc-btn{width:40px;min-height:40px}}

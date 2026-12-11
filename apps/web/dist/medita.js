@@ -8,6 +8,16 @@ if(page){
  const track=name=>{if(events.has(name))document.dispatchEvent(new CustomEvent('medita:analytics',{detail:{event:name}}));};
  track('medita_page_view');
  initMeditaStory();
+ const testimonials=$('.mc-testimonial-track');
+ if(testimonials){
+  const cards=[...testimonials.children],previous=$('[data-testimonial-prev]'),next=$('[data-testimonial-next]'),position=$('.mc-testimonial-position');
+  const current=()=>cards.reduce((best,card,i)=>Math.abs(card.offsetLeft-cards[0].offsetLeft-testimonials.scrollLeft)<Math.abs(cards[best].offsetLeft-cards[0].offsetLeft-testimonials.scrollLeft)?i:best,0);
+  const move=direction=>{const index=Math.max(0,Math.min(cards.length-1,current()+direction));testimonials.scrollTo({left:cards[index].offsetLeft-cards[0].offsetLeft,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});};
+  previous.addEventListener('click',()=>move(-1));next.addEventListener('click',()=>move(1));
+  const feedback=()=>{const index=current();previous.disabled=testimonials.scrollLeft<=1;next.disabled=testimonials.scrollLeft+testimonials.clientWidth>=testimonials.scrollWidth-2;position.textContent=(index+1)+' / '+cards.length;};
+  testimonials.addEventListener('scroll',feedback,{passive:true});addEventListener('resize',feedback,{passive:true});feedback();
+ }
+
  let scrollFrame=0;
  const stopScroll=()=>{cancelAnimationFrame(scrollFrame);scrollFrame=0;};
  addEventListener('wheel',stopScroll,{passive:true});addEventListener('touchstart',stopScroll,{passive:true});addEventListener('keydown',e=>{if(['ArrowDown','ArrowUp','PageDown','PageUp','Home','End','Escape'].includes(e.key))stopScroll();});
