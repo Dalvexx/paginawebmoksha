@@ -691,6 +691,38 @@
         "id"
       ],
       "foreign": []
+    },
+    "medita_moksha_waitlist": {
+      "columns": [
+        "id",
+        "email",
+        "name",
+        "country",
+        "phone_country_code",
+        "phone",
+        "email_consent",
+        "whatsapp_consent",
+        "consent_timestamp",
+        "whatsapp_consent_timestamp",
+        "privacy_policy_version",
+        "created_at",
+        "updated_at",
+        "source",
+        "referrer",
+        "utm_source",
+        "utm_medium",
+        "utm_campaign",
+        "utm_content",
+        "utm_term",
+        "registration_status",
+        "detail_token_hash",
+        "detail_token_expires",
+        "contact_tag"
+      ],
+      "primary": [
+        "id"
+      ],
+      "foreign": []
     }
   },
   "demo": {
@@ -1380,6 +1412,38 @@
         "youtube",
         "spotify",
         "created_at"
+      ],
+      "primary": [
+        "id"
+      ],
+      "foreign": []
+    },
+    "medita_moksha_waitlist": {
+      "columns": [
+        "id",
+        "email",
+        "name",
+        "country",
+        "phone_country_code",
+        "phone",
+        "email_consent",
+        "whatsapp_consent",
+        "consent_timestamp",
+        "whatsapp_consent_timestamp",
+        "privacy_policy_version",
+        "created_at",
+        "updated_at",
+        "source",
+        "referrer",
+        "utm_source",
+        "utm_medium",
+        "utm_campaign",
+        "utm_content",
+        "utm_term",
+        "registration_status",
+        "detail_token_hash",
+        "detail_token_expires",
+        "contact_tag"
       ],
       "primary": [
         "id"

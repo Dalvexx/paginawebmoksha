@@ -1,3 +1,4 @@
+import {handleMeditaWaitlist} from './medita-waitlist-api.mjs';
 import {editorialShell,editorialPage} from './editorial-pages.mjs';
 import {setMusicPublished} from './dist/music-data.js';
 import {readHero,handleHero} from './hero-api.mjs';
@@ -28,9 +29,9 @@ if(typeof tls.getCACertificates==='function'&&typeof tls.setDefaultCACertificate
 }
 
 const root=path.resolve(fileURLToPath(new URL('./dist/',import.meta.url)));
-const mime={'.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.jpg':'image/jpeg','.png':'image/png','.webp':'image/webp','.jpeg':'image/jpeg','.svg':'image/svg+xml','.json':'application/json; charset=utf-8','.xml':'application/xml; charset=utf-8','.mp4':'video/mp4','.mp3':'audio/mpeg','.wav':'audio/wav','.ogg':'audio/ogg','.m4a':'audio/mp4','.woff2':'font/woff2'};
+const mime={'.ico':'image/x-icon','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.jpg':'image/jpeg','.png':'image/png','.webp':'image/webp','.jpeg':'image/jpeg','.svg':'image/svg+xml','.json':'application/json; charset=utf-8','.xml':'application/xml; charset=utf-8','.mp4':'video/mp4','.mp3':'audio/mpeg','.wav':'audio/wav','.ogg':'audio/ogg','.m4a':'audio/mp4','.woff2':'font/woff2'};
 const compressible=new Set(['.js','.css','.svg','.json','.xml']);
-const indexed=new Set(['/metodologia','/experiencias/breathwork','/experiencias/meditacion-presencial','/experiencias/meditacion-virtual','/experiencias/procesos-para-empresas','/experiencias/inmersion-en-hielo']);
+const indexed=new Set(['/medita-con-moksha','/moksha','/metodologia','/experiencias/breathwork','/experiencias/meditacion-presencial','/experiencias/meditacion-virtual','/experiencias/procesos-para-empresas','/experiencias/inmersion-en-hielo']);
 function encodingFor(req){
   const accept=req.headers['accept-encoding']||'';
   return /\bbr\b/.test(accept)?'br':/\bgzip\b/.test(accept)?'gzip':null;
@@ -102,6 +103,7 @@ const server=http.createServer(async(req,res)=>{
     if(p==='/api/local/music-version'){await handleMusicVersion(req,res,url);return;}
     if(p==='/api/local/music-versions'){await handleMusicVersions(req,res);return;}
     if(p==='/api/local/music-pdf'){await handleMusicPdf(req,res,url);return;}
+    if(p==='/api/medita-waitlist'){await handleMeditaWaitlist(req,res);return;}
     if(p==='/api/newsletter'){await handleNewsletter(req,res);return;}
     if(req.method!=='GET'&&req.method!=='HEAD'){
       res.writeHead(405,{'Allow':'GET, HEAD'});

@@ -1,0 +1,144 @@
+.about-moksha{--am-yellow:#ffc700;--am-ink:#202020;--am-paper:#f1efe9;background:#fff;color:var(--am-ink);overflow:clip}
+body:has(.about-moksha) #contenido{padding-top:0}
+.about-moksha *{box-sizing:border-box}
+.am-shell{width:min(1240px,calc(100% - 80px));margin-inline:auto}
+.about-moksha :is(h1,h2,h3,h4,p,figure){margin-top:0}
+.about-moksha p{font-size:16px;line-height:1.85;color:#64635e;max-width:none;margin-bottom:22px}
+.about-moksha h2{font-size:clamp(34px,3.6vw,54px);line-height:1.13;letter-spacing:-.045em;font-weight:600;margin-bottom:30px;color:inherit}
+.about-moksha h3{font-size:26px;line-height:1.25;letter-spacing:-.025em;color:inherit;font-weight:600}
+.about-moksha h4{font-size:19px;margin-bottom:14px}
+.about-moksha strong{color:inherit}
+.about-moksha em{font-family:Georgia,serif;font-weight:400}
+.about-moksha .am-kicker{font-size:10px;line-height:1.6;font-weight:700;letter-spacing:.16em;color:#8a6c00;margin-bottom:24px;text-transform:uppercase}
+.am-kicker:before{content:"";display:inline-block;width:28px;height:2px;background:var(--am-yellow);vertical-align:middle;margin-right:12px}
+.am-section{padding:108px 0}
+.am-paper{background:var(--am-paper)}
+.am-dark{background:#151714;color:#fff}
+.am-dark p{color:#c1c3ba}
+.am-dark .am-kicker{color:var(--am-yellow)}
+.am-photo{margin:0;position:relative;overflow:hidden;background:#23251f}
+.am-photo img{display:block;width:100%;height:100%;object-fit:cover}
+.am-hero{position:relative;isolation:isolate;padding:90px 0 100px;min-height:650px;display:flex;align-items:center;background:#151714;color:#fff}
+.am-hero-photo{position:absolute;inset:0;z-index:-2}
+.am-hero-photo img{object-position:center 38%}
+.am-hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#080d08e6 0%,#080d08a6 65%,#080d0870)}
+.am-crumb{display:flex;gap:12px;font-size:10px;text-transform:uppercase;letter-spacing:.12em;margin-bottom:55px;color:#ddd}
+.am-crumb a{color:inherit}
+.am-hero .am-kicker{color:var(--am-yellow)}
+.am-hero h1{max-width:1050px;font-size:clamp(43px,4.8vw,72px);line-height:1.07;font-weight:600;letter-spacing:-.05em;margin:0 0 32px;color:#fff}
+.am-hero h1 em{color:var(--am-yellow)}
+.am-hero .am-hero-subtitle{max-width:780px;font-size:clamp(18px,1.6vw,23px);line-height:1.55;color:#eee}
+.am-intro{display:grid;grid-template-columns:1fr 1fr;gap:90px;padding-block:90px}
+.about-moksha .am-intro-lead{font-size:clamp(23px,2.3vw,32px);line-height:1.55;letter-spacing:-.025em;color:#242724}
+.am-intro-body p:last-child{border-left:2px solid var(--am-yellow);padding-left:24px;color:#292d27}
+.am-editorial{display:grid;grid-template-columns:.85fr 1fr;gap:85px;align-items:start}
+.am-editorial>.am-photo{height:640px;position:sticky;top:125px;border-radius:2px 70px 2px 2px}
+.am-reverse .am-editorial{grid-template-columns:1fr .85fr}
+.am-reverse .am-editorial>.am-photo{order:2;border-radius:70px 2px 2px 2px}
+.am-prose>p:last-child:has(>strong){padding-top:22px;border-top:1px solid #a4a48f4a;color:#34392f}
+.am-pillars>.am-shell>p:not(.am-kicker){max-width:850px}
+.am-triptych,.am-method-pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:38px;margin-top:55px}
+.am-triptych article+article,.am-method-pillars article+article{border-left:1px solid #9f9c8a4a;padding-left:30px}
+.am-triptych .am-photo{height:300px;margin-bottom:32px}
+.am-triptych .am-photo img{filter:saturate(.65)}
+.am-triptych h3{font-family:Georgia,serif;font-size:45px;font-weight:400;margin-bottom:24px}
+.am-triptych p,.am-method-pillars p{font-size:14px;line-height:1.85}
+.am-triptych .am-kicker,.am-method-pillars .am-kicker{font-size:9px;margin-bottom:12px}
+.am-bridge-grid{display:grid;grid-template-columns:1.1fr .8fr;gap:90px}
+.am-bridge-images{position:sticky;top:125px;align-self:start;display:grid;grid-template-columns:1fr 1fr;gap:14px;padding-top:90px}
+.am-bridge-images .am-photo{height:590px;border-radius:160px 160px 0 0}
+.am-bridge-images .am-photo:nth-child(2){margin-top:100px;border-radius:0 0 160px 160px}
+.am-method-intro{display:grid;grid-template-columns:1fr 1fr;gap:65px;align-items:center}
+.am-method-map{height:500px;position:relative;isolation:isolate}
+.am-orbit{position:absolute;width:76%;aspect-ratio:1;left:12%;top:8%;border:1px solid #bdab7366;border-radius:50%;background:radial-gradient(circle,#f7f0d777,transparent 70%)}
+.am-method-center{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);text-align:center;line-height:1.5;font-size:23px;font-weight:600}
+.am-method-center em{font-size:32px;color:#8a6c00}
+.am-node{position:absolute;padding:18px 14px;text-align:center;background:white;border:1px solid #d7cdad;border-radius:50%;width:154px;height:125px;display:flex;flex-direction:column;justify-content:center}
+.am-node b{font-size:17px}
+.am-node span{font-size:11px;margin-top:8px;color:#777566}
+.am-node-symbol{top:0;left:50%;transform:translateX(-50%)}
+.am-node-emotion{left:0;bottom:15%}
+.am-node-repeat{right:0;bottom:15%}
+.about-moksha .am-subheading{margin-top:55px;font-size:32px}
+.am-method-pillars .am-photo{height:220px;margin-bottom:28px}
+.am-method-pillars h3{font-size:32px}
+.am-method-pillars article{min-width:0}
+.am-integration{max-width:820px;margin:80px auto 0;padding-top:45px;border-top:1px solid #c7be9d}
+.am-integration>p:last-child{font-size:32px;letter-spacing:-.035em;margin-top:35px}
+.am-everyday{margin-top:75px;background:var(--am-paper);padding:50px}
+.am-moments{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:25px;padding:30px 0;margin:0 0 30px;border-bottom:1px solid #d6d1c4}
+.am-moments li{border-top:2px solid var(--am-yellow);padding-top:20px}
+.am-moments p{font-size:13px}
+.am-history-grid{display:grid;grid-template-columns:1fr .8fr;gap:95px;margin-top:50px}
+.am-timeline{list-style:none;margin:0;padding:0 0 0 30px;border-left:1px solid #bcae83}
+.am-timeline li{position:relative;padding:0 0 50px 15px}
+.am-timeline li:before{content:"";position:absolute;left:-36px;top:6px;width:10px;height:10px;background:var(--am-yellow);border-radius:50%;box-shadow:0 0 0 6px var(--am-paper)}
+.am-timeline .am-date{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:#806c2b;margin-bottom:12px}
+.am-timeline h3{font-size:24px;margin-bottom:13px}
+.am-purpose-grid{display:grid;grid-template-columns:1fr 1fr;gap:85px;align-items:center}
+.am-purpose-grid>.am-photo{height:650px;border-radius:50% 50% 2px 2px}
+.am-vision .am-photo{border-radius:2px 2px 50% 50%}
+.am-legacy{position:relative;isolation:isolate;background:#121710}
+.am-legacy:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#081009e8,#081009e8),url('/assets/home-gallery/conoce-moksha-bosque.webp') center/cover}
+.am-legacy .am-shell{max-width:920px}
+.am-legacy h2{color:var(--am-yellow);max-width:760px}
+.am-legacy h3{margin-top:70px;font-size:11px;letter-spacing:.15em;text-transform:uppercase;font-weight:500;color:#d0cfbb}
+.am-legacy h3+p{font-family:Georgia,serif;font-size:clamp(30px,3.5vw,49px);line-height:1.35;color:white}
+.am-legacy h3+p+p{font-size:13px;color:#c7b874}
+.am-manifesto{text-align:center;background:#f6f4ed}
+.am-manifesto .am-shell{max-width:980px}
+.am-manifesto h2{font-size:clamp(40px,5.3vw,76px);line-height:1.1;margin-bottom:50px}
+.am-manifesto h2 em{color:#8e7104}
+.am-manifesto p{max-width:700px;margin-inline:auto}
+.am-manifesto p:has(>strong){margin-bottom:8px;color:#242724}
+.am-manifesto .am-cta{margin-top:30px;border-radius:999px}
+.am-related{display:flex;gap:25px;flex-wrap:wrap;justify-content:center;padding-block:35px}
+.am-related a{font-size:12px;color:#45463e}
+.about-moksha :is(a):focus-visible{outline:3px solid #ffc700;outline-offset:5px}
+@media(min-width:1400px){.am-hero{min-height:740px}}
+@media(max-width:1000px){
+ .am-shell{width:calc(100% - 48px)}
+ .am-section{padding:75px 0}
+ .am-editorial,.am-bridge-grid,.am-purpose-grid{gap:40px}
+ .am-intro,.am-history-grid{gap:45px}
+ .am-triptych,.am-method-pillars{gap:22px}
+ .am-triptych article+article,.am-method-pillars article+article{padding-left:18px}
+ .am-method-intro{gap:30px}
+ .am-node{width:125px;height:110px}
+ .am-node b{font-size:15px}
+ .am-method-center{font-size:19px}.am-method-center em{font-size:25px}
+ .am-moments{grid-template-columns:1fr 1fr}
+ .am-bridge-images{gap:8px}.am-bridge-images .am-photo{height:480px}
+}
+@media(max-width:700px){
+ .am-shell{width:calc(100% - 40px)}
+ .am-section{padding:62px 0}
+ .about-moksha p{font-size:15px;line-height:1.8}
+ .about-moksha h2{font-size:35px}
+ .am-hero{padding:55px 0 60px;min-height:660px}
+ .am-crumb{margin-bottom:38px}
+ .am-hero h1{font-size:43px;line-height:1.1}
+ .am-hero .am-hero-subtitle{font-size:18px}
+ .am-intro{display:block;padding-block:55px}
+ .about-moksha .am-intro-lead{font-size:24px;margin-bottom:35px}
+ .am-editorial,.am-reverse .am-editorial,.am-bridge-grid,.am-purpose-grid,.am-history-grid,.am-method-intro{grid-template-columns:1fr;gap:35px}
+ .am-editorial>.am-photo,.am-purpose-grid>.am-photo{position:relative;top:auto;order:0;height:350px;border-radius:2px 45px 2px 2px}
+ .am-triptych,.am-method-pillars{grid-template-columns:1fr;gap:45px;margin-top:35px}
+ .am-triptych article+article,.am-method-pillars article+article{padding:35px 0 0;border-left:0;border-top:1px solid #d6d1c4}
+ .am-triptych .am-photo,.am-method-pillars .am-photo{height:280px}
+ .am-triptych h3{font-size:40px}
+ .am-bridge-images{position:relative;top:auto;padding-top:0;grid-row:1}
+ .am-bridge-images .am-photo{height:290px}.am-bridge-images .am-photo:nth-child(2){margin-top:40px}
+ .am-method-map{height:360px}
+ .am-node{width:125px;height:105px}.am-node-emotion,.am-node-repeat{bottom:10%}
+ .am-method-center{top:47%}
+ .am-integration{margin-top:50px}.am-everyday{padding:28px 20px;margin-top:45px}
+ .am-moments{gap:20px}
+ .am-moments h4{font-size:17px}.am-moments p{font-size:13px}
+ .am-history-grid{margin-top:30px}.am-timeline{margin-left:6px}
+ .am-vision .am-purpose-grid>.am-photo{grid-row:1}
+ .am-legacy h3{margin-top:45px}
+ .am-manifesto h2{font-size:40px}
+ .am-related{justify-content:flex-start;gap:20px}
+}
+@media(prefers-reduced-motion:reduce){.about-moksha *{scroll-behavior:auto;animation:none!important;transition:none!important}}

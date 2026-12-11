@@ -8,11 +8,26 @@ import {resolve,join,sep} from 'node:path';
 import {randomBytes} from 'node:crypto';
 import {connectDatabase} from '../storage/database.mjs';
 test('programaciones, plantillas, cierre protegido, devoluciones, CSV y vista web en API autenticada',async t=>{
-const data=await mkdtemp(join(tmpdir(),'moksha-program-api-')),proc=spawn(process.execPath,[fileURLToPath(new URL('../server.mjs',import.meta.url))],{env:{...process.env,PORT:'4313',MOKSHA_DATA_DIR:data},stdio:'ignore'});
+const serviceKey=randomBytes(32).toString('hex');
+const data=await mkdtemp(join(tmpdir(),'moksha-program-api-')),proc=spawn(process.execPath,[fileURLToPath(new URL('../server.mjs',import.meta.url))],{env:{...process.env,PORT:'4313',MOKSHA_DATA_DIR:data,MOKSHA_PLATFORM_SERVICE_KEY:serviceKey},stdio:'ignore'});
 t.after(async()=>{if(proc.exitCode===null){const end=new Promise(r=>proc.once('exit',r));proc.kill('SIGTERM');await end;}if(!resolve(data).startsWith(resolve(tmpdir())+sep))throw Error('Ruta temporal inesperada');await rm(data,{recursive:true,force:true});});
 const base='http://127.0.0.1:4313';for(let n=0;n<60;n++){try{if((await fetch(base+'/api/health')).ok)break;}catch{}await new Promise(r=>setTimeout(r,100));}
 let cookie='',csrf='';async function req(path,method='GET',body){const res=await fetch(base+'/api/'+path,{method,headers:{'Content-Type':'application/json','x-moksha-request':'local','x-moksha-mode':'real',cookie,'x-moksha-csrf':csrf},...(body?{body:JSON.stringify(body)}:{})});return{status:res.status,body:res.headers.get('content-type')?.includes('json')?await res.json():await res.text(),cookie:res.headers.get('set-cookie')?.split(';')[0]};}
 const password=randomBytes(18).toString('base64url');await req('auth/setup','POST',{name:'Tomas Guarin Calvo',username:'program-api',password});const auth=await req('auth/login','POST',{username:'program-api',password});cookie=auth.cookie;csrf=auth.body.csrf;
+// The waitlist is private, distinctly tagged, and never creates event customers or enrollments.
+assert.equal((await fetch(base+'/api/medita-waitlist')).status,401);
+const beforeWaitlist=(await req('state')).body;
+async function meditaWrite(action,data,key=serviceKey){const response=await fetch(base+'/api/platform/internal/medita-waitlist/'+action,{method:'POST',headers:{'Content-Type':'application/json','x-moksha-platform-key':key},body:JSON.stringify(data)});return {status:response.status,body:await response.json()};}
+const contact={email:'waitlist-api@example.invalid',email_consent:true,source:'hero'};
+assert.equal((await meditaWrite('register',contact,'wrong')).status,403);
+const added=await meditaWrite('register',contact);assert.equal(added.status,200);assert.equal(added.body.status,'created');
+await meditaWrite('details',{token:added.body.token,name:'Persona de prueba'});
+const returning=await meditaWrite('register',contact);assert.deepEqual(returning.body.missing,{name:false,phone:true});assert.equal(returning.body.name,undefined);
+await meditaWrite('details',{token:returning.body.token,name:'No sobrescribir',country:'CO',phone_country_code:'+57',phone:'3000000000',whatsapp_consent:true});
+const waitlist=await req('medita-waitlist');assert.equal(waitlist.status,200);assert.equal(waitlist.body.total,1);assert.equal(waitlist.body.items[0].name,'Persona de prueba');assert.equal(waitlist.body.items[0].contact_tag,'medita-con-moksha');assert.equal(waitlist.body.items[0].registration_status,'completed');assert.equal(waitlist.body.items[0].detail_token_hash,undefined);
+assert.deepEqual((await meditaWrite('register',contact)).body,{status:'existing'});
+assert.equal((await req('medita-waitlist?status=incomplete')).body.total,0);
+const afterWaitlist=(await req('state')).body;assert.equal(afterWaitlist.clients.length,beforeWaitlist.clients.length);assert.equal(afterWaitlist.enrollments.length,beforeWaitlist.enrollments.length);
 assert.equal((await fetch(base+'/api/google/status')).status,401);
 assert.equal((await req('google/status')).body.connected,false);
 const googleConfig={clientId:'synthetic.apps.googleusercontent.com',clientSecret:'SYNTHETIC-OAUTH-SECRET',redirectUri:base+'/api/google/callback'};

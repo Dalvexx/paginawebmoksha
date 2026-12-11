@@ -2,6 +2,7 @@ import {publicMedia,privateMedia,linkedMedia,initEditorial,editorialList,editori
 import {clientHistory} from './client-history.mjs';
 import {removeEvent,setSeriesActive,removedEvent} from './lifecycle.mjs';
 import {saveCatalog,setCatalogActive} from './catalog.mjs';
+import {initMeditaWaitlist,registerMedita,completeMedita,listMeditaWaitlist} from './medita-waitlist.mjs';
 import http from 'node:http';
 import {readFileSync,mkdirSync} from 'node:fs';
 import {dirname,join,extname} from 'node:path';
@@ -25,6 +26,7 @@ const authDB=openAuth(join(dataDir,'access.sqlite'));
 initPlatform(authDB,real);
 seedPlatformContent(real,JSON.parse(readFileSync(join(root,'migration','site-content.json'),'utf8')));
 initEditorial(real);
+if(process.env.MOKSHA_DB!=='mysql')initMeditaWaitlist(real);
 authDB.prepare('ATTACH DATABASE ? AS real_data').run(realPath);
 const PORT=Number(process.env.PORT||4310);
 const publicOrigin=process.env.MOKSHA_PUBLIC_ORIGIN?.replace(/\/$/,'')||'';
@@ -37,7 +39,7 @@ maintenance();const maintenanceTimer=setInterval(()=>{try{maintenance();google.k
 function json(res,code,value){res.writeHead(code,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'});res.end(JSON.stringify(value));}
 async function body(req){let data='';for await(const chunk of req){data+=chunk;if(Buffer.byteLength(data)>5_000_000)fail('El archivo supera 5 MB.',413);}try{return JSON.parse(data||'{}');}catch{fail('Formato JSON no válido.');}}
 function csvCell(v){if(typeof v==='number')return String(v);let s=String(v??'');if(/^[=+@\-\t\r]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"';}
-const pageLabels={dashboard:'Resumen',calendar:'Calendario',events:'Programaciones',closing:'Pendientes de cierre',event:'Detalle de evento',clients:'Clientes',client:'Perfil de cliente',facilitator:'Perfil de facilitador',tickets:'Tiqueteras',services:'Servicios',accounting:'Contabilidad',analytics:'Analítica',reminders:'Recordatorios',settings:'Ajustes',users:'Usuarios',activity:'Historial de actividad'};
+const pageLabels={dashboard:'Resumen',calendar:'Calendario',events:'Programaciones',closing:'Pendientes de cierre',event:'Detalle de evento',clients:'Clientes',medita:'Lista de espera · Medita con Moksha',client:'Perfil de cliente',facilitator:'Perfil de facilitador',tickets:'Tiqueteras',services:'Servicios',accounting:'Contabilidad',analytics:'Analítica',reminders:'Recordatorios',settings:'Ajustes',users:'Usuarios',activity:'Historial de actividad'};
 function history(user,url){
   const offset=Math.max(0,Math.floor(Number(url.searchParams.get('offset'))||0)),limit=50;
   const union="SELECT *, 'acceso' AS source FROM main.activity_log UNION ALL SELECT *, 'real' AS source FROM real_data.activity_log";
@@ -66,6 +68,12 @@ const server=http.createServer(async(req,res)=>{
       checkPlatformKey(req);
       if(p==='/api/platform/internal/health'&&req.method==='GET'){real.prepare('SELECT 1').get();return json(res,200,{service:'moksha-crm',ready:true});}
       const b=['POST','PUT'].includes(req.method)?await body(req):{};
+      if(p.startsWith('/api/platform/internal/medita-waitlist/')&&req.method==='POST'){
+        try{
+          if(p.endsWith('/register'))return json(res,200,registerMedita(real,b));
+          if(p.endsWith('/details'))return json(res,200,completeMedita(real,b));
+        }catch(error){return json(res,error.status||503,{error:error.status?error.message:'No pudimos guardar el registro. Intenta de nuevo.'});}
+      }
       if(p==='/api/platform/internal/login'&&req.method==='POST')return json(res,200,await loginSite(authDB,b,String(b.address||req.socket.remoteAddress||'local').slice(0,100)));
       if(p==='/api/platform/internal/session'&&req.method==='POST'){const s=siteSession(authDB,b.token);return json(res,s?200:401,s?{user:s.user,csrf:s.csrf}:{error:'Sesión vencida.'});}
       if(p==='/api/platform/internal/logout'&&req.method==='POST'){const s=siteSession(authDB,b.token);if(s)logoutSite(authDB,s);return json(res,200,{ok:true});}
@@ -144,6 +152,7 @@ const server=http.createServer(async(req,res)=>{
       audit(db,auth.user,'view',b.page,entityId,summary,{mode});return json(res,200,{ok:true});
     }
     if(/^\/api\/clients\/\d+\/history$/.test(p)&&req.method==='GET')return json(res,200,clientHistory(db,Number(p.split('/')[3])));
+    if(p==='/api/medita-waitlist'&&req.method==='GET')return json(res,200,listMeditaWaitlist(real,Object.fromEntries(url.searchParams)));
     if(p==='/api/state'&&req.method==='GET'){generateSessions(db,new Date(),url.searchParams.get('through')||'');reconcileTickets(db);maintainClosures(db,new Date(),mode);maintainStatements(db);if(db===real)google.kick();const current=getState(db);current.events=current.events.filter(e=>!current.settings['removedEvent:'+e.id]);return json(res,200,{...current,monthly_statements:statementList(db),mode});}
     if(p==='/api/accounting/report'&&req.method==='GET'){maintainStatements(db);return json(res,200,{...accountingReport(db,Object.fromEntries(url.searchParams)),statements:statementList(db)});}
     if(p==='/api/accounting/movements.csv'&&req.method==='GET'){const report=accountingReport(db,Object.fromEntries(url.searchParams));audit(db,auth.user,'export_accounting','accounting','',`Exportó movimientos de ${report.start||'todos los periodos'}`,{mode,filters:report.filters});res.writeHead(200,{'Content-Type':'text/csv; charset=utf-8','Content-Disposition':'attachment; filename="Moksha-movimientos.csv"'});return res.end('\uFEFF'+[['Fecha','Descripción','Encuentro','Medio','Responsable','Digitado por','Entrada COP','Salida COP','Saldo COP','Categoría','Referencia'],...report.rows.map(e=>[e.date,e.description,e.event,e.method,e.responsible,e.actor,Math.max(0,e.amount),Math.max(0,-e.amount),e.balance,e.category,e.reference])].map(r=>r.map(csvCell).join(';')).join('\r\n'));}
