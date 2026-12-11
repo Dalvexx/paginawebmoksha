@@ -15,7 +15,7 @@ if(page){
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   let frame=0,lastTime=0,offset=0,visible=false,touching=false,manualUntil=0;
   // Copies are visually identical at the wrap point and excluded from accessibility navigation.
-  for(const card of cards.slice(0,2)){const copy=card.cloneNode(true);copy.setAttribute('aria-hidden','true');copy.inert=true;copy.dataset.carouselCopy='';testimonials.append(copy);}
+  for(const card of cards.slice(0,3)){const copy=card.cloneNode(true);copy.setAttribute('aria-hidden','true');copy.inert=true;copy.dataset.carouselCopy='';testimonials.append(copy);}
   const cycle=()=>testimonials.children[count].offsetLeft-cards[0].offsetLeft;
   const current=()=>Math.round(testimonials.scrollLeft/(cards[1]?.offsetLeft-cards[0].offsetLeft||1));
   const feedback=()=>{position.textContent=(current()%count+1)+' / '+count;};

@@ -394,3 +394,15 @@ body.medita-body{--yellow:#00c7fb;--mc-accent:#00c7fb}
 /* Linear motion needs free subpixel scrolling, without card-by-card snapping. */
 .mc-testimonial-carousel>.mc-testimonial-track{scroll-snap-type:none;scrollbar-width:none}
 .mc-testimonial-track::-webkit-scrollbar{display:none}
+
+/* Compact testimonials; long quotations scroll independently inside each card. */
+.mc-testimonial-carousel>.mc-testimonial-track{gap:20px;padding-bottom:12px}
+.mc-testimonial-track>figure{flex-basis:calc((100% - 40px)/3);height:260px;box-sizing:border-box;padding:22px;border-radius:20px;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:16px}
+.mc-testimonial-track blockquote{height:100%;max-height:none;min-height:0;margin:0;font-size:14px;line-height:1.65;overflow-y:auto;overscroll-behavior-y:contain;padding-right:8px}
+.mc-testimonial-track figcaption{min-height:36px;font-size:11px;gap:10px;min-width:0}
+.mc-testimonial-track figcaption a{overflow-wrap:anywhere}
+.mc-testimonial-track img{width:36px;height:36px;flex:none}
+.mc-testimonial-track blockquote::-webkit-scrollbar{width:4px}
+.mc-testimonial-track blockquote::-webkit-scrollbar-thumb{background:#9bcde2;border-radius:4px}
+@media(min-width:701px) and (max-width:1050px){.mc-testimonial-track>figure{flex-basis:calc((100% - 20px)/2)}}
+@media(max-width:700px){.mc-testimonial-track>figure{flex-basis:min(300px,88%);height:260px;padding:20px;gap:14px}.mc-testimonial-track blockquote{font-size:14px;max-height:none}}
