@@ -27,14 +27,15 @@ test('presentación de app conserva seis interfaces y narrativa accesible sin se
  assert.doesNotMatch(js,/preventDefault\(|scrollTo\(|scrollBy\(/);
  assert.match(js,/prefers-reduced-motion/);assert.match(js,/image.decode/);
 });
-test('el recorrido depende solo del scroll y no continúa después de detenerse',async()=>{
- const {storySceneWeights}=await import('../dist/medita-story.js');
+test('las siete etapas tienen igual distancia y se recorren en ambos sentidos sin mezclarse',async()=>{
+ const {storySceneAt}=await import('../dist/medita-story.js');
  for(let i=0;i<7;i++){
-  const progress=(i+.3)/7,weights=storySceneWeights(progress);
-  assert.equal(weights[i],1);assert.equal(weights.reduce((a,b)=>a+b,0),1);
-  assert.deepEqual(storySceneWeights(progress),weights);
+  for(const part of [.001,.25,.5,.75,.999])assert.equal(storySceneAt((i+part)/7),i);
  }
- const middle=storySceneWeights(3.84/7);assert.ok(Math.abs(middle[3]-.5)<.00001);assert.ok(Math.abs(middle[4]-.5)<.00001);
- assert.equal(storySceneWeights(-1)[0],1);assert.equal(storySceneWeights(2)[6],1);
- const js=await readFile(new URL('../dist/medita-story.js',import.meta.url),'utf8');assert.doesNotMatch(js,/setTimeout|setInterval|preventDefault\(|scrollTo\(/);
+ const forward=Array.from({length:701},(_,i)=>storySceneAt(i/700));
+ assert.deepEqual([...forward].reverse(),Array.from({length:701},(_,i)=>storySceneAt((700-i)/700)));
+ for(let i=1;i<forward.length;i++)assert.ok(forward[i]-forward[i-1]>=0&&forward[i]-forward[i-1]<=1);
+ assert.equal(storySceneAt(-1),0);assert.equal(storySceneAt(2),6);
+ const js=await readFile(new URL('../dist/medita-story.js',import.meta.url),'utf8');
+ assert.doesNotMatch(js,/setTimeout|setInterval|preventDefault\(|scrollTo\(/);
 });
