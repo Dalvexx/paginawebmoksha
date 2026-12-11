@@ -9,7 +9,28 @@ if(page){
  track('medita_page_view');
  initMeditaStory();
  const faqItems=$$('.mc-faq .mc-accordion details');
- faqItems.forEach(item=>item.addEventListener('toggle',()=>{if(item.open)faqItems.forEach(other=>{if(other!==item)other.open=false;});}));
+ const faqMotion=matchMedia('(prefers-reduced-motion: reduce)'),faqStates=new WeakMap();
+ function animateFaq(item,expand){
+  const state=faqStates.get(item);if(state.wanted===expand&&!state.animation)return;
+  const start=item.getBoundingClientRect().height;
+  state.animation?.cancel();state.animation=null;state.wanted=expand;
+  if(faqMotion.matches||!item.animate){item.open=expand;return;}
+  item.open=true;
+  const summary=item.querySelector('summary');
+  const end=expand?item.getBoundingClientRect().height:summary.getBoundingClientRect().height+2;
+  // Reversals begin at the current painted height, including rapid clicks mid-animation.
+  const animation=item.animate([{height:start+'px'},{height:end+'px'}],{duration:380,easing:'cubic-bezier(.22,1,.36,1)',fill:'both'});
+  state.animation=animation;
+  animation.onfinish=()=>{if(state.animation!==animation)return;item.open=state.wanted;animation.cancel();state.animation=null;};
+ }
+ faqItems.forEach(item=>{
+  faqStates.set(item,{wanted:item.open,animation:null});
+  item.querySelector('summary').addEventListener('click',event=>{
+   event.preventDefault();const expand=!faqStates.get(item).wanted;
+   if(expand)faqItems.forEach(other=>{if(other!==item&&faqStates.get(other).wanted)animateFaq(other,false);});
+   animateFaq(item,expand);
+  });
+ });
  const testimonials=$('.mc-testimonial-track');
  if(testimonials){
   const carousel=testimonials.closest('.mc-testimonial-carousel'),cards=[...testimonials.children],count=cards.length;
