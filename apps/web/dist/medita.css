@@ -447,7 +447,7 @@ body.medita-body{--yellow:#00c7fb;--mc-accent:#00c7fb}
 .mc-donation:before{content:"";position:absolute;inset:-20%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 22% 35%,#00b7ef38,transparent 48%),radial-gradient(ellipse at 80% 65%,#326de93b,transparent 46%),radial-gradient(ellipse at 62% 18%,#73ddff1c,transparent 40%);transform:translate3d(-3%,0,0) scale(1);animation:mc-donation-atmosphere 22s ease-in-out infinite alternate}
 .mc-donation:after{z-index:-2}
 .mc-donation .mc-support-landscape{z-index:-3}
-.medita-body .mc-page .mc-donation h2>.mc-donation-highlight{display:inline-block;color:#a4edff;background:linear-gradient(110deg,#e5fbff,#9eeaff 30%,#68dbff 55%,#c9f6ff 80%,#e5fbff);background-size:220% 100%;animation:mc-donation-title-glow 9s ease-in-out infinite alternate;background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 12px #71dcff55)}
+.medita-body .mc-page .mc-donation h2>.mc-donation-highlight{display:inline-block;padding:.16em .08em;margin:-.16em -.08em;overflow:visible;color:#a4edff;background:linear-gradient(110deg,#e5fbff,#9eeaff 30%,#68dbff 55%,#c9f6ff 80%,#e5fbff);background-size:220% 100%;animation:mc-donation-title-glow 9s ease-in-out infinite alternate;background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 12px #71dcff55)}
 @keyframes mc-donation-atmosphere{to{transform:translate3d(5%,4%,0) scale(1.08);opacity:.7}}
 @media(prefers-reduced-motion:reduce){.mc-donation:before{animation:none;transform:none}}
 
