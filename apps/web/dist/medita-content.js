@@ -33,7 +33,7 @@ export const meditaContent={
   ]],
   ['¿Qué es la meditación y cuáles son sus beneficios?', [
    'La meditación es una práctica milenaria que nos permite entrenar la atención, desarrollar la consciencia y transformar nuestra relación con los pensamientos, las emociones y las experiencias de la vida.',
-   'Diversas investigaciones científicas sugieren que su práctica regular puede contribuir a reducir el estrés, gestionar la ansiedad, mejorar la concentración, favorecer el descanso, fortalecer la regulación emocional y cultivar una mayor sensación de bienestar.',
+   'Diversas investigaciones científicas confirman que su práctica regular contribuye a reducir el estrés, gestionar la ansiedad, mejorar la concentración, favorecer el descanso, fortalecer la regulación emocional y cultivar una mayor sensación de bienestar.',
    'Meditar no significa dejar de pensar, sino aprender a relacionarnos de una manera más consciente con nuestra experiencia interna.'
   ]],
   ['¿Cómo empezar a meditar desde cero?', [
@@ -42,12 +42,12 @@ export const meditaContent={
    'En Medita con Moksha buscamos acompañarte progresivamente, con prácticas accesibles para principiantes y herramientas que te permitan profundizar a medida que avanzas en tu camino.'
   ]],
   ['¿La meditación ayuda a reducir el estrés y la ansiedad?', [
-   'La meditación, el mindfulness y las técnicas de respiración consciente pueden ayudarte a desarrollar habilidades para gestionar el estrés, regular tus emociones y disminuir los síntomas de ansiedad.',
-   'A través de la práctica constante, puedes aprender a reconocer tus patrones de pensamiento, desarrollar una relación más saludable con tus emociones y responder con mayor consciencia a las situaciones de la vida cotidiana.',
-   'La meditación puede ser una herramienta complementaria para el cuidado de tu salud mental.'
+   'La meditación, el mindfulness y las técnicas de respiración consciente ayudan a desarrollar habilidades para gestionar el estrés, regular tus emociones y disminuir los síntomas de ansiedad.',
+   'A través de la práctica constante, aprendes a reconocer tus patrones de pensamiento, desarrollar una relación más saludable con tus emociones y responder con mayor consciencia a las situaciones de la vida cotidiana.',
+   'La meditación es una herramienta para el cuidado de tu salud mental.'
   ]],
   ['¿La meditación puede ayudarme a dormir mejor?', [
-   'Las meditaciones guiadas para dormir, los ejercicios de respiración consciente y las prácticas de relajación corporal pueden ayudarte a disminuir la actividad mental y la tensión física antes de descansar.',
+   'Las meditaciones guiadas para dormir, los ejercicios de respiración consciente y las prácticas de relajación corporal te ayudan a disminuir la actividad mental y la tensión física antes de descansar.',
    'Estas herramientas favorecen un estado de mayor tranquilidad, facilitando la transición hacia el sueño y contribuyendo a desarrollar hábitos de descanso más saludables.'
   ]],
   ['¿Qué tipos de meditaciones encontraré en Medita con Moksha?', [
@@ -70,6 +70,7 @@ export const meditaContent={
   ]],
   ['¿Cuánto tiempo debo meditar al día?', [
    'No existe una duración universal para meditar. Puedes comenzar con cinco o diez minutos diarios y aumentar progresivamente el tiempo según tus necesidades, experiencia y disponibilidad.',
+   'Los estudios nos dicen que meditando 10 minutos al día empiezas a tener cambios significativos en gestionar el estrés y la ansiedad.',
    'La constancia es más importante que la duración de una práctica aislada. Integrar la meditación en tu rutina cotidiana puede ayudarte a desarrollar progresivamente una mayor capacidad de atención, consciencia y regulación emocional.'
   ]],
   ['¿Qué diferencia a Medita con Moksha de otras aplicaciones de meditación?', [

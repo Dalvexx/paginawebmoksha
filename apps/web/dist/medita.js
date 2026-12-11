@@ -8,6 +8,8 @@ if(page){
  const track=name=>{if(events.has(name))document.dispatchEvent(new CustomEvent('medita:analytics',{detail:{event:name}}));};
  track('medita_page_view');
  initMeditaStory();
+ const faqItems=$$('.mc-faq .mc-accordion details');
+ faqItems.forEach(item=>item.addEventListener('toggle',()=>{if(item.open)faqItems.forEach(other=>{if(other!==item)other.open=false;});}));
  const testimonials=$('.mc-testimonial-track');
  if(testimonials){
   const carousel=testimonials.closest('.mc-testimonial-carousel'),cards=[...testimonials.children],count=cards.length;
