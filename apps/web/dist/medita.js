@@ -10,12 +10,43 @@ if(page){
  initMeditaStory();
  const testimonials=$('.mc-testimonial-track');
  if(testimonials){
-  const cards=[...testimonials.children],previous=$('[data-testimonial-prev]'),next=$('[data-testimonial-next]'),position=$('.mc-testimonial-position');
-  const current=()=>cards.reduce((best,card,i)=>Math.abs(card.offsetLeft-cards[0].offsetLeft-testimonials.scrollLeft)<Math.abs(cards[best].offsetLeft-cards[0].offsetLeft-testimonials.scrollLeft)?i:best,0);
-  const move=direction=>{const index=Math.max(0,Math.min(cards.length-1,current()+direction));testimonials.scrollTo({left:cards[index].offsetLeft-cards[0].offsetLeft,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});};
+  const carousel=testimonials.closest('.mc-testimonial-carousel'),cards=[...testimonials.children],count=cards.length;
+  const previous=$('[data-testimonial-prev]'),next=$('[data-testimonial-next]'),toggle=$('[data-testimonial-toggle]'),position=$('.mc-testimonial-position');
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  let timer=0,settle=0,visible=false,hover=false,focused=false,paused=false;
+  // Two trailing copies let the last real card glide into the first without a reverse jump.
+  for(const card of cards.slice(0,2)){const copy=card.cloneNode(true);copy.setAttribute('aria-hidden','true');copy.inert=true;copy.dataset.carouselCopy='';testimonials.append(copy);}
+  const cycle=()=>testimonials.children[count].offsetLeft-cards[0].offsetLeft;
+  const current=()=>Math.round(testimonials.scrollLeft/(cards[1]?.offsetLeft-cards[0].offsetLeft||1));
+  const schedule=()=>{
+   clearTimeout(timer);
+   position.setAttribute('aria-live',paused||focused?'polite':'off');
+   if(visible&&!hover&&!focused&&!paused&&!reduced.matches&&count>1)timer=setTimeout(()=>move(1),6000);
+  };
+  const move=direction=>{
+   clearTimeout(timer);
+   const index=current();
+   const target=direction<0&&index===0?count-1:Math.max(0,Math.min(count,index+direction));
+   const card=testimonials.children[target];
+   testimonials.scrollTo({left:card.offsetLeft-cards[0].offsetLeft,behavior:reduced.matches?'instant':'smooth'});
+   schedule();
+  };
   previous.addEventListener('click',()=>move(-1));next.addEventListener('click',()=>move(1));
-  const feedback=()=>{const index=current();previous.disabled=testimonials.scrollLeft<=1;next.disabled=testimonials.scrollLeft+testimonials.clientWidth>=testimonials.scrollWidth-2;position.textContent=(index+1)+' / '+cards.length;};
-  testimonials.addEventListener('scroll',feedback,{passive:true});addEventListener('resize',feedback,{passive:true});feedback();
+  toggle.addEventListener('click',()=>{paused=!paused;toggle.setAttribute('aria-pressed',String(paused));toggle.setAttribute('aria-label',paused?'Reanudar testimonios':'Pausar testimonios');toggle.textContent=paused?'▶':'Ⅱ';schedule();});
+  const feedback=()=>{position.textContent=(current()%count+1)+' / '+count;};
+  testimonials.addEventListener('scroll',()=>{
+   feedback();clearTimeout(settle);
+   settle=setTimeout(()=>{const width=cycle();if(testimonials.scrollLeft>=width-1)testimonials.scrollTo({left:Math.max(0,testimonials.scrollLeft-width),behavior:'instant'});feedback();},180);
+  },{passive:true});
+  carousel.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){hover=true;schedule();}});
+  carousel.addEventListener('pointerleave',()=>{hover=false;schedule();});
+  carousel.addEventListener('focusin',()=>{focused=true;schedule();});
+  carousel.addEventListener('focusout',e=>{if(!carousel.contains(e.relatedTarget)){focused=false;schedule();}});
+  testimonials.addEventListener('touchstart',()=>{clearTimeout(timer);},{passive:true});
+  testimonials.addEventListener('touchend',schedule,{passive:true});
+  new IntersectionObserver(entries=>{visible=entries[0].isIntersecting&&!document.hidden;schedule();},{threshold:.15}).observe(testimonials);
+  document.addEventListener('visibilitychange',()=>{visible=!document.hidden&&testimonials.getBoundingClientRect().bottom>0&&testimonials.getBoundingClientRect().top<innerHeight;schedule();});
+  reduced.addEventListener('change',schedule);addEventListener('resize',feedback,{passive:true});feedback();
  }
 
  let scrollFrame=0;
