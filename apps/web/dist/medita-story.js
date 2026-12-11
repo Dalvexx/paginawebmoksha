@@ -1,37 +1,39 @@
-// Keep adjacent scenes visible long enough to finish their reveal, even on a fast trackpad gesture.
-export function nextStoryScene(active,target,elapsed){
- if(active<-1)return target;
- if(active===target||elapsed<800)return active;
- return active+Math.sign(target-active);
+// A deterministic scroll timeline: no timers, scene queue or scroll position writes.
+export function storySceneWeights(progress){
+ const phase=Math.max(0,Math.min(1,progress))*7;
+ const current=Math.min(6,Math.floor(phase));
+ const blend=current===6?0:Math.max(0,Math.min(1,(phase-current-.68)/.32));
+ const eased=blend*blend*(3-2*blend);
+ return Array.from({length:7},(_,i)=>i===current?1-eased:i===current+1?eased:0);
 }
-// Natural document scroll only: no wheel/touch interception or scroll position writes.
 export function initMeditaStory(){
  const story=document.querySelector('.mc-app-story');if(!story)return;
- const steps=[...story.querySelectorAll('[data-story-step]')],frames=[...story.querySelectorAll('[data-story-frame]')],dots=[...story.querySelectorAll('.mc-story-progress li')],position=story.querySelector('[data-story-position]'),visual=story.querySelector('.mc-story-visual');
+ const steps=[...story.querySelectorAll('[data-story-step]')],frames=[...story.querySelectorAll('[data-story-frame]')],dots=[...story.querySelectorAll('.mc-story-progress li')];
+ const visual=story.querySelector('.mc-story-visual'),track=story.querySelector('.mc-story-track'),stage=story.querySelector('.mc-story-stage'),intro=story.querySelector('.mc-story-intro');
+ const meter=story.querySelector('progress'),percent=story.querySelector('[data-story-percent]'),position=story.querySelector('[data-story-position]');
  const reduced=matchMedia('(prefers-reduced-motion: reduce)'),compact=matchMedia('(max-width: 359px), (max-width: 700px) and (max-height: 680px)');
- const track=story.querySelector('.mc-story-track'),stage=story.querySelector('.mc-story-stage'),intro=story.querySelector('.mc-story-intro');
- const meter=story.querySelector('.mc-story-scroll-meter progress'),percent=story.querySelector('[data-story-percent]');
- let active=-2,raf=0,trackTop=0,distance=1,running=false,lastChange=-Infinity,wake=0,layoutWidth=0,stepDistance=0;
- // The existing screens use local images. Warm every unique image before its transition.
- const resources=new Set([...story.querySelectorAll('img')].map(img=>img.src));
- for(const src of resources){const image=new Image();image.src=src;image.decode?.().catch(()=>{});}
- function update(){raf=0;if(!running)return;
-  const progress=Math.max(0,Math.min(1,(scrollY-trackTop)/distance));
-  const target=Math.min(5,Math.floor(progress*7)-1);
-  const now=performance.now(),next=nextStoryScene(active,target,now-lastChange);
-  clearTimeout(wake);wake=0;
-  if(next!==target)wake=setTimeout(queue,Math.max(16,800-(now-lastChange)));
-  story.style.setProperty('--story-progress',String(progress));
+ let raf=0,running=false,layoutWidth=0,stepDistance=0;
+ for(const src of new Set([...story.querySelectorAll('img')].map(img=>img.src))){const image=new Image();image.src=src;image.decode?.().catch(()=>{});}
+ function update(){
+  raf=0;if(!running)return;
+  // Read the current track position, so images/fonts above it cannot stale a cached offset.
+  const offset=parseFloat(getComputedStyle(stage).top)||0;
+  const progress=Math.max(0,Math.min(1,(offset-track.getBoundingClientRect().top)/(stepDistance*7)));
+  const weights=storySceneWeights(progress),scene=weights.indexOf(Math.max(...weights)),next=scene-1;
+  story.style.setProperty('--story-progress',String(progress));story.style.setProperty('--story-tone',String(progress));
   meter.value=progress*100;percent.textContent=Math.round(progress*100)+' %';
-  if(next===active)return;story.classList.toggle('is-story-reversing',active>=-1&&next<active);active=next;lastChange=now;story.style.setProperty('--story-tone',String(Math.max(0,next)/5));
-  intro.classList.toggle('is-active',next<0);
-  steps.forEach((step,i)=>step.classList.toggle('is-active',i===next));
-  frames.forEach((frame,i)=>{const selected=i===Math.max(0,next);frame.classList.toggle('is-active',selected);frame.setAttribute('aria-hidden',String(!selected));});
+  [intro,...steps].forEach((el,i)=>{el.style.setProperty('--scene-opacity',String(weights[i]));el.classList.toggle('is-active',i===scene);});
+  frames.forEach((el,i)=>{const weight=i===0?weights[0]+weights[1]:weights[i+1];el.style.setProperty('--scene-opacity',String(weight));el.classList.toggle('is-active',i===Math.max(0,next));el.setAttribute('aria-hidden',String(i!==Math.max(0,next)));});
   dots.forEach((dot,i)=>{if(i===next)dot.setAttribute('aria-current','step');else dot.removeAttribute('aria-current');});position.textContent=next<0?'':String(next+1).padStart(2,'0');
  }
  function queue(){if(!raf)raf=requestAnimationFrame(update);}
- function measure(){const mobile=innerWidth<=700;const height=Math.max(150,(mobile?Math.min(visual.clientHeight-40,340):innerHeight-220));const scale=Math.min(mobile?.65:1.25,height/520,(visual.clientWidth-32)/252);story.style.setProperty('--story-phone-scale',String(scale));if(!stepDistance||layoutWidth!==innerWidth){layoutWidth=innerWidth;stepDistance=Math.max(380,Math.min(580,innerHeight*.62));}track.style.height=running?(stage.offsetHeight+stepDistance*7)+'px':'';trackTop=track.getBoundingClientRect().top+scrollY-(parseFloat(getComputedStyle(stage).top)||0);distance=running?stepDistance*7:1;queue();}
+ function measure(){
+  const mobile=innerWidth<=700,height=Math.max(150,mobile?Math.min(visual.clientHeight-40,340):innerHeight-220);
+  story.style.setProperty('--story-phone-scale',String(Math.min(mobile?.65:1.25,height/520,(visual.clientWidth-32)/252)));
+  if(!stepDistance||layoutWidth!==innerWidth){layoutWidth=innerWidth;stepDistance=Math.max(400,Math.min(560,innerHeight*.65));}
+  track.style.height=running?(stage.offsetHeight+stepDistance*7)+'px':'';queue();
+ }
  function configure(){running=!reduced.matches&&!compact.matches;story.classList.toggle('is-story-enhanced',running);measure();}
- addEventListener('scroll',queue,{passive:true});addEventListener('resize',()=>{if(layoutWidth!==innerWidth)measure();},{passive:true});reduced.addEventListener('change',configure);compact.addEventListener('change',configure);
- document.fonts?.ready.then(measure);configure();
+ addEventListener('scroll',queue,{passive:true});addEventListener('resize',()=>{if(layoutWidth!==innerWidth)measure();},{passive:true});
+ reduced.addEventListener('change',configure);compact.addEventListener('change',configure);document.fonts?.ready.then(measure);configure();
 }
