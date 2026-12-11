@@ -327,3 +327,9 @@ body.medita-body{--yellow:#00c7fb;--mc-accent:#00c7fb}
 .mc-story-frame[data-story-frame="4"]{clip-path:none!important}
 .mc-story-frame>.mc-story-journal-image{position:absolute;top:0;left:-30%;width:160%;max-width:none;height:100%;object-fit:contain;transform:scale(1.08);transform-origin:center center}
 .mc-story-inline>.mc-story-journal-image{display:block;width:280px;max-width:100%;height:auto;margin:auto}
+
+/* Supplied library mockup, unmirrored and fitted without cropping. */
+.mc-story-frame>.mc-story-library-image{position:absolute;top:0;left:-20%;width:140%;max-width:none;height:100%;object-fit:contain}
+.mc-story-inline>.mc-story-library-image{display:block;width:280px;max-width:100%;height:auto;margin:auto}
+.mc-story-frame[data-story-frame="1"]{left:-20%;right:-20%}
+.mc-story-frame>.mc-story-library-image{left:0;width:100%}
