@@ -416,3 +416,25 @@ body.medita-body{--yellow:#00c7fb;--mc-accent:#00c7fb}
 .medita-body .mc-page .mc-link:focus-visible{outline:2px solid #31b5db;outline-offset:4px}
 @media(max-width:700px){.medita-body .mc-page .mc-link{min-height:44px;padding:10px 16px}}
 @media(prefers-reduced-motion:reduce){.medita-body .mc-page .mc-link,.medita-body .mc-page .mc-link>span{transition:none;transform:none!important}}
+
+/* Focused voluntary donation section, scoped to its existing anchor. */
+.mc-page .mc-support.mc-donation{padding-block:clamp(64px,7vw,104px);background:#0b2338;text-align:center}
+.mc-donation .mc-support-landscape{opacity:.32;object-position:center 43%}
+.mc-donation:after{background:radial-gradient(ellipse at 50% 0%,#2b71933b,transparent 65%),linear-gradient(180deg,#0b2338c9,#0b2338e8 70%,#0b2338f5)}
+.mc-donation-content{display:flex;flex-direction:column;align-items:center}
+.mc-donation .mc-eyebrow{font-size:11px;letter-spacing:.16em;margin:0 0 22px}
+.mc-donation h2{font-size:clamp(34px,4.1vw,54px);line-height:1.12;letter-spacing:-.04em;font-weight:500;max-width:760px;margin:0;color:#fff;text-wrap:balance}
+.mc-donation .mc-donation-description{font-size:16px;line-height:1.8;max-width:700px;margin:25px 0 0;color:#d6e5ef}
+.mc-donation .mc-donation-impact{list-style:none;padding:0;margin:40px 0 34px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;max-width:850px;width:100%}
+.mc-donation .mc-donation-impact li{padding:0;margin:0;display:flex;align-items:center;flex-direction:column;gap:14px;font-size:14px;line-height:1.5;color:#f0f7fc}
+.mc-donation-impact svg{width:34px;height:34px;color:#65daf4;flex:none}
+.mc-donation .mc-donation-closing{font-size:14px;line-height:1.7;max-width:600px;color:#c4d9e8;margin:0 0 26px;text-wrap:balance}
+.medita-body .mc-donation .mc-donation-button{width:min(480px,100%);min-height:70px;gap:14px;padding:18px 24px;border-radius:20px;border:1px solid #90eaff;background:linear-gradient(120deg,#a1edffe6,#3ed5f8ed 38%,#00bce9f2 75%,#00a8d9);color:#08283f!important;font-size:20px;font-weight:600;line-height:1.3;box-shadow:inset 0 2px 2px #ffffffb3,inset 0 -1px 2px #00779c55,0 12px 34px #00c7fb30;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);transition:transform .35s ease,box-shadow .35s ease}
+.mc-donation-button svg{width:25px;height:25px;flex:none}
+.mc-donation .mc-donation-note{margin:16px 0 0;font-size:13px;line-height:1.6;color:#d5e6f1}
+.mc-donation .mc-donation-security{display:flex;align-items:center;justify-content:center;gap:7px;font-size:12px;color:#a9c6da;margin:12px 0 0}
+.mc-donation-security svg{width:15px;height:15px;flex:none}
+.medita-body .mc-donation .mc-donation-button:focus-visible{outline:3px solid #fff;outline-offset:5px}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.medita-body .mc-donation .mc-donation-button:hover{transform:translateY(-2px);box-shadow:inset 0 2px 2px #ffffffce,inset 0 -1px 2px #00779c55,0 16px 40px #00c7fb47}}
+@media(max-width:700px){.mc-donation h2{font-size:34px;max-width:400px}.mc-donation .mc-donation-description{font-size:15px;line-height:1.75;margin-top:22px}.mc-donation .mc-donation-impact{grid-template-columns:1fr;gap:23px;margin:32px 0;max-width:300px}.mc-donation .mc-donation-impact li{flex-direction:row;text-align:left;gap:16px;font-size:14px}.mc-donation-impact svg{width:30px;height:30px}.mc-donation .mc-donation-closing{font-size:14px;margin-bottom:24px}.medita-body .mc-donation .mc-donation-button{min-height:70px;font-size:19px;padding:18px 20px}.mc-donation .mc-donation-note{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.medita-body .mc-donation .mc-donation-button{transition:none;transform:none!important}}
