@@ -322,3 +322,8 @@ body.medita-body{--yellow:#00c7fb;--mc-accent:#00c7fb}
 /* Original orientation, with a slightly larger first mockup. */
 .mc-story-frame>.mc-story-start-image{transform:scale(1.12);transform-origin:center center}
 .mc-story-inline>.mc-story-start-image{transform:scale(1.08);transform-origin:center center}
+
+/* Supplied journal artwork retains its original orientation and reflection. */
+.mc-story-frame[data-story-frame="4"]{clip-path:none!important}
+.mc-story-frame>.mc-story-journal-image{position:absolute;top:0;left:-30%;width:160%;max-width:none;height:100%;object-fit:contain;transform:scale(1.08);transform-origin:center center}
+.mc-story-inline>.mc-story-journal-image{display:block;width:280px;max-width:100%;height:auto;margin:auto}
