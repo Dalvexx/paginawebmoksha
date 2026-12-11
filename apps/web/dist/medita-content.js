@@ -1,11 +1,11 @@
 export const meditaContent={
  needs:[
- ['Calmar mi mente','Experiencias para acompañarte en momentos de estrés, ansiedad y pensamientos recurrentes.','calma'],
- ['Dormir mejor','Prácticas para desconectar del día, relajarte y prepararte para un descanso reparador.','descanso'],
+ ['Meditación para calmar la mente','Experiencias para acompañarte en momentos de estrés, ansiedad y pensamientos recurrentes.','calma'],
+ ['Relajación para dormir mejor','Prácticas para desconectar del día, relajarte y prepararte para un descanso reparador.','descanso'],
  ['Cultivar bienestar emocional','Herramientas para comprender tus emociones, desarrollar autocompasión y cultivar equilibrio interior.','emociones'],
- ['Mejorar mi concentración','Experiencias para entrenar tu atención, cultivar claridad y conectar con el presente.','enfoque'],
- ['Conectar conmigo','Un espacio para la introspección, el autoconocimiento y la consciencia.','presencia'],
- ['Crecer como persona','Prácticas que acompañan el desarrollo de hábitos, la confianza y la transformación personal.','crecimiento']
+ ['Mindfulness y concentración','Experiencias para entrenar tu atención, cultivar claridad y conectar con el presente.','enfoque'],
+ ['Autoconocimiento y conexión interior','Un espacio para la introspección, el autoconocimiento y la consciencia.','presencia'],
+ ['Hábitos y crecimiento personal','Prácticas que acompañan el desarrollo de hábitos, la confianza y la transformación personal.','crecimiento']
  ],
  features:[
  ['Tu biblioteca de bienestar','Encuentra meditaciones, prácticas de respiración y experiencias organizadas según tus necesidades, objetivos y momentos del día.','biblioteca'],
@@ -19,9 +19,9 @@ export const meditaContent={
  ['Afirmaciones y visualizaciones','Prácticas para explorar nuevas formas de pensar, sentir y relacionarte contigo.','crecimiento'],
  ['Técnicas de respiración','Herramientas para conectar con tu cuerpo, tu respiración y tu estado interior.','calma'],
  ['Música, frecuencias y paisajes sonoros','Experiencias auditivas para acompañar tus momentos de meditación, concentración, relajación y descanso.','enfoque'],
- ['Sueño y relajación','Prácticas que te ayudan a desacelerar, liberar las tensiones del día y prepararte para descansar.','descanso'],
+ ['Relajación para el descanso','Prácticas que te ayudan a desacelerar, liberar las tensiones del día y prepararte para descansar.','descanso'],
  ['Reflexiones filosóficas y contemplaciones','Espacios para reflexionar, ampliar tu perspectiva y profundizar en tu manera de experimentar la vida.','emociones'],
- ['Comprende tu mente','Contenido educativo sobre emociones, atención, hábitos, consciencia y bienestar psicológico.','crecimiento']
+ ['Aprende sobre tu mente y tus emociones','Contenido educativo sobre emociones, atención, hábitos, consciencia y bienestar psicológico.','crecimiento']
  ],
  foundations:[['Ciencia','Comprender la mente, las emociones y el comportamiento humano a través del conocimiento contemporáneo.'],['Filosofía','Explorar preguntas fundamentales sobre nuestra existencia, nuestros pensamientos y nuestra manera de vivir.'],['Sabiduría ancestral','Integrar conocimientos y prácticas contemplativas que han trascendido generaciones y culturas.']],
  methodology:[['Simbología','Utilizamos imágenes, metáforas y experiencias significativas para facilitar la comprensión de nuestro mundo interior.'],['Repetición','Promovemos la práctica constante como parte del aprendizaje, la integración y la construcción de nuevos hábitos.'],['Emoción','Creamos experiencias que buscan conectar el aprendizaje con aquello que sentimos y vivimos.']],
