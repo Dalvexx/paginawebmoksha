@@ -429,15 +429,15 @@ body.medita-body{--yellow:#00c7fb;--mc-accent:#00c7fb}
 .mc-donation .mc-donation-impact li{padding:0;margin:0;display:flex;align-items:center;flex-direction:column;gap:14px;font-size:14px;line-height:1.5;color:#f0f7fc}
 .mc-donation-impact svg{width:34px;height:34px;color:#65daf4;flex:none}
 .mc-donation .mc-donation-closing{font-size:14px;line-height:1.7;max-width:600px;color:#c4d9e8;margin:0 0 26px;text-wrap:balance}
-.medita-body .mc-donation .mc-donation-button{width:min(480px,100%);min-height:70px;gap:14px;padding:18px 24px;border-radius:20px;border:1px solid #90eaff;background:linear-gradient(120deg,#a1edffe6,#3ed5f8ed 38%,#00bce9f2 75%,#00a8d9);color:#08283f!important;font-size:20px;font-weight:600;line-height:1.3;box-shadow:inset 0 2px 2px #ffffffb3,inset 0 -1px 2px #00779c55,0 12px 34px #00c7fb30;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);transition:transform .35s ease,box-shadow .35s ease}
+.medita-body .mc-page .mc-support.mc-donation .mc-donation-button{width:min(480px,100%);min-height:70px;gap:14px;padding:18px 24px;border-radius:20px;border:1px solid #ffe58c;background:linear-gradient(115deg,#fff2ad,#ffdd50 30%,#ffc919 55%,#ffe888 80%,#fff2ad);background-size:220% 100%;animation:mc-donation-gold 8s ease-in-out infinite alternate;color:#27220d!important;font-size:20px;font-weight:600;line-height:1.3;box-shadow:inset 0 2px 2px #ffffffb3,inset 0 -1px 2px #b7820040,0 12px 34px #ffcf382b;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);transition:transform .35s ease,box-shadow .35s ease}
 .mc-donation-button svg{width:25px;height:25px;flex:none}
 .mc-donation .mc-donation-note{margin:16px 0 0;font-size:13px;line-height:1.6;color:#d5e6f1}
 .mc-donation .mc-donation-security{display:flex;align-items:center;justify-content:center;gap:7px;font-size:12px;color:#a9c6da;margin:12px 0 0}
 .mc-donation-security svg{width:15px;height:15px;flex:none}
-.medita-body .mc-donation .mc-donation-button:focus-visible{outline:3px solid #fff;outline-offset:5px}
-@media(hover:hover) and (prefers-reduced-motion:no-preference){.medita-body .mc-donation .mc-donation-button:hover{transform:translateY(-2px);box-shadow:inset 0 2px 2px #ffffffce,inset 0 -1px 2px #00779c55,0 16px 40px #00c7fb47}}
-@media(max-width:700px){.mc-donation h2{font-size:34px;max-width:400px}.mc-donation .mc-donation-description{font-size:15px;line-height:1.75;margin-top:22px}.mc-donation .mc-donation-impact{grid-template-columns:1fr;gap:23px;margin:32px 0;max-width:300px}.mc-donation .mc-donation-impact li{flex-direction:row;text-align:left;gap:16px;font-size:14px}.mc-donation-impact svg{width:30px;height:30px}.mc-donation .mc-donation-closing{font-size:14px;margin-bottom:24px}.medita-body .mc-donation .mc-donation-button{min-height:70px;font-size:19px;padding:18px 20px}.mc-donation .mc-donation-note{font-size:12px}}
-@media(prefers-reduced-motion:reduce){.medita-body .mc-donation .mc-donation-button{transition:none;transform:none!important}}
+.medita-body .mc-page .mc-support.mc-donation .mc-donation-button:focus-visible{outline:3px solid #fff;outline-offset:5px}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.medita-body .mc-page .mc-support.mc-donation .mc-donation-button:hover{transform:translateY(-2px);box-shadow:inset 0 2px 2px #ffffffce,inset 0 -1px 2px #b7820040,0 16px 40px #ffcf3845}}
+@media(max-width:700px){.mc-donation h2{font-size:34px;max-width:400px}.mc-donation .mc-donation-description{font-size:15px;line-height:1.75;margin-top:22px}.mc-donation .mc-donation-impact{grid-template-columns:1fr;gap:23px;margin:32px 0;max-width:300px}.mc-donation .mc-donation-impact li{flex-direction:row;text-align:left;gap:16px;font-size:14px}.mc-donation-impact svg{width:30px;height:30px}.mc-donation .mc-donation-closing{font-size:14px;margin-bottom:24px}.medita-body .mc-page .mc-support.mc-donation .mc-donation-button{min-height:70px;font-size:19px;padding:18px 20px}.mc-donation .mc-donation-note{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.medita-body .mc-page .mc-support.mc-donation .mc-donation-button{transition:none;transform:none!important}}
 
 /* App presentation registration actions. */
 .medita-body .mc-story-cta{align-self:flex-start;width:auto;min-height:44px;padding:12px 21px;margin-top:20px;font-size:14px;line-height:1.3;border-radius:100px}
@@ -447,6 +447,10 @@ body.medita-body{--yellow:#00c7fb;--mc-accent:#00c7fb}
 .mc-donation:before{content:"";position:absolute;inset:-20%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 22% 35%,#00b7ef38,transparent 48%),radial-gradient(ellipse at 80% 65%,#326de93b,transparent 46%),radial-gradient(ellipse at 62% 18%,#73ddff1c,transparent 40%);transform:translate3d(-3%,0,0) scale(1);animation:mc-donation-atmosphere 22s ease-in-out infinite alternate}
 .mc-donation:after{z-index:-2}
 .mc-donation .mc-support-landscape{z-index:-3}
-.mc-donation .mc-donation-highlight{color:#55d9ff;background:linear-gradient(110deg,#b2f2ff,#46d4ff 40%,#20bafa 75%,#9aeaff);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 15px #20bafa55)}
+.medita-body .mc-page .mc-donation h2>.mc-donation-highlight{display:inline-block;color:#a4edff;background:linear-gradient(110deg,#e5fbff,#9eeaff 30%,#68dbff 55%,#c9f6ff 80%,#e5fbff);background-size:220% 100%;animation:mc-donation-title-glow 9s ease-in-out infinite alternate;background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 12px #71dcff55)}
 @keyframes mc-donation-atmosphere{to{transform:translate3d(5%,4%,0) scale(1.08);opacity:.7}}
 @media(prefers-reduced-motion:reduce){.mc-donation:before{animation:none;transform:none}}
+
+@keyframes mc-donation-title-glow{from{background-position:0% 50%;transform:translateY(0)}to{background-position:100% 50%;transform:translateY(-1.5px)}}
+@keyframes mc-donation-gold{from{background-position:0% 50%}to{background-position:100% 50%}}
+@media(prefers-reduced-motion:reduce){.medita-body .mc-page .mc-donation h2>.mc-donation-highlight,.medita-body .mc-page .mc-support.mc-donation .mc-donation-button{animation:none;transform:none}}
