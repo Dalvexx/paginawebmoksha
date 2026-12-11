@@ -406,3 +406,13 @@ body.medita-body{--yellow:#00c7fb;--mc-accent:#00c7fb}
 .mc-testimonial-track blockquote::-webkit-scrollbar-thumb{background:#9bcde2;border-radius:4px}
 @media(min-width:701px) and (max-width:1050px){.mc-testimonial-track>figure{flex-basis:calc((100% - 20px)/2)}}
 @media(max-width:700px){.mc-testimonial-track>figure{flex-basis:min(300px,88%);height:260px;padding:20px;gap:14px}.mc-testimonial-track blockquote{font-size:14px;max-height:none}}
+
+/* Quiet secondary actions, visually below the bright primary CTAs. */
+.medita-body .mc-page .mc-link{display:inline-flex;align-items:center;justify-content:center;gap:14px;min-height:42px;max-width:100%;box-sizing:border-box;padding:9px 16px;border:1px solid #c6dde9;border-radius:999px;background:linear-gradient(135deg,#f7fcff,#eaf5fb);color:#244a65;font-size:12px;font-weight:500;line-height:1.5;text-decoration:none;box-shadow:inset 0 1px 0 #fff,0 3px 9px #143c5908;transition:background .3s ease,border-color .3s ease,box-shadow .3s ease,transform .3s ease}
+.medita-body .mc-page .mc-link>span{display:grid;place-items:center;flex:none;width:23px;height:23px;border-radius:50%;background:#008fbd0d;color:#167aa0;font-size:12px;transition:transform .3s ease}
+.medita-body .mc-page .mc-hero-copy>.mc-link{background:linear-gradient(130deg,#ffffff19,#ffffff0c);border-color:#d4edff55;color:#f4faff;box-shadow:inset 0 1px 0 #ffffff14;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.medita-body .mc-page .mc-hero-copy>.mc-link>span{background:#ffffff14;color:#e0f7ff}
+@media(hover:hover){.medita-body .mc-page .mc-link:hover{border-color:#8cbdd4;box-shadow:inset 0 1px 0 #fff,0 5px 14px #143c5910;transform:translateY(-1px)}.medita-body .mc-page .mc-link:hover>span{transform:translate(1px,-1px)}.medita-body .mc-page .mc-hero-copy>.mc-link:hover{border-color:#d4edff8c;box-shadow:inset 0 1px 0 #ffffff24,0 5px 14px #00172516}}
+.medita-body .mc-page .mc-link:focus-visible{outline:2px solid #31b5db;outline-offset:4px}
+@media(max-width:700px){.medita-body .mc-page .mc-link{min-height:44px;padding:10px 16px}}
+@media(prefers-reduced-motion:reduce){.medita-body .mc-page .mc-link,.medita-body .mc-page .mc-link>span{transition:none;transform:none!important}}
