@@ -19,7 +19,7 @@ if(page){
   const summary=item.querySelector('summary');
   const end=expand?item.getBoundingClientRect().height:summary.getBoundingClientRect().height+2;
   // Reversals begin at the current painted height, including rapid clicks mid-animation.
-  const animation=item.animate([{height:start+'px'},{height:end+'px'}],{duration:380,easing:'cubic-bezier(.22,1,.36,1)',fill:'both'});
+  const animation=item.animate([{height:start+'px'},{height:end+'px'}],{duration:600,easing:'cubic-bezier(.4,0,.2,1)',fill:'both'});
   state.animation=animation;
   animation.onfinish=()=>{if(state.animation!==animation)return;item.open=state.wanted;animation.cancel();state.animation=null;};
  }
