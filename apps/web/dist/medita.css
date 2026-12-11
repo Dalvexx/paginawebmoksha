@@ -351,3 +351,8 @@ body.medita-body{--yellow:#00c7fb;--mc-accent:#00c7fb}
 .is-story-enhanced .mc-story-step>p:last-child{transform:translateY(calc((1 - var(--scene-opacity,0))*18px))!important}
 /* Text leaves before the next title arrives, including when paused mid-transition. */
 .is-story-enhanced .mc-story-step,.is-story-enhanced .mc-story-intro{opacity:clamp(0,calc(2 * var(--scene-opacity,0) - 1),1)!important}
+
+/* Supplied progress concept, with its complete original composition. */
+.mc-story-frame[data-story-frame="3"]{left:-20%;right:-20%}
+.mc-story-frame>.mc-story-progress-image{position:absolute;inset:0;width:100%;max-width:none;height:100%;object-fit:contain}
+.mc-story-inline>.mc-story-progress-image{display:block;width:280px;max-width:100%;height:auto;margin:auto}
