@@ -27,3 +27,13 @@ test('presentación de app conserva seis interfaces y narrativa accesible sin se
  assert.doesNotMatch(js,/preventDefault\(|scrollTo\(|scrollBy\(/);
  assert.match(js,/prefers-reduced-motion/);assert.match(js,/image.decode/);
 });
+test('recorrido no omite etapas con gestos rápidos y permite retroceder sin parpadeos',async()=>{
+ const {nextStoryScene}=await import('../dist/medita-story.js');
+ assert.equal(nextStoryScene(2,4,1000),3);
+ assert.equal(nextStoryScene(3,4,100),3);
+ assert.equal(nextStoryScene(3,4,800),4);
+ assert.equal(nextStoryScene(4,1,1000),3);
+ assert.equal(nextStoryScene(3,1,800),2);
+ assert.equal(nextStoryScene(2,1,800),1);
+ assert.equal(nextStoryScene(2,2,1000),2);
+});
