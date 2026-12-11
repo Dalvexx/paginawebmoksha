@@ -60,3 +60,16 @@ test('las transiciones son continuas, completas y amortiguan los impulsos del sc
  const css=(await readFile(new URL('../dist/medita.css',import.meta.url),'utf8')).split('/* App presentation:')[1];
  assert.doesNotMatch(css.split('/* A slow atmospheric light field')[0],/clip-path|@keyframes/);
 });
+
+test('los tres formularios envían el correo y avanzan a datos sin referencias rotas',async()=>{
+ const {runInNewContext}=await import('node:vm');
+ const js=await readFile(new URL('../dist/medita.js',import.meta.url),'utf8');
+ const start=js.indexOf("form.addEventListener('submit',async e=>{")+"form.addEventListener('submit',".length;
+ const end=js.indexOf('\n  });',start);
+ for(const source of ['header','hero','closing']){
+  const trigger={},sent=[],opened=[];
+  const context={pending:false,lastTrigger:trigger,form:{dataset:{source},reportValidity:()=>true,elements:{email:{value:'test@example.invalid'},email_consent:{checked:true},website:{value:''}}},$:()=>trigger,setBusy(){},message(){},track(){},location:{search:''},document:{referrer:''},URLSearchParams,URL,send:async body=>{sent.push(body);return {status:'created',token:'test-token'};},openDetails:result=>opened.push(result),confirm(){throw Error('Debe abrir primero los datos');}};
+  await runInNewContext('('+js.slice(start,end)+ '})',context)({preventDefault(){}});
+  assert.equal(sent.length,1,source);assert.equal(sent[0].source,source);assert.equal(opened[0].token,'test-token');assert.equal(context.pending,false);assert.equal(context.lastTrigger,trigger);
+ }
+});

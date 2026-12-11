@@ -120,7 +120,7 @@ if(page){
  fillCountries();country.value='CO';search.addEventListener('input',()=>fillCountries(search.value));
  $$('[data-mc-signup]').forEach(form=>{
   let started=false;form.addEventListener('focusin',()=>{if(!started){started=true;track('waitlist_form_started');}});
-  form.addEventListener('submit',async e=>{e.preventDefault();if(pending||!form.reportValidity())return;lastTrigger=form.dataset.source==='header'?download:$('button[type=submit]',form);pending=true;setBusy(form,true);message(form,'Guardando tu correo…');
+  form.addEventListener('submit',async e=>{e.preventDefault();if(pending||!form.reportValidity())return;if(form.dataset.source!=='header')lastTrigger=$('button[type=submit]',form);pending=true;setBusy(form,true);message(form,'Guardando tu correo…');
    try{const params=new URLSearchParams(location.search),ref=document.referrer;let referrer='';try{referrer=ref?new URL(ref).origin:'';}catch{}const result=await send({email:form.elements.email.value,email_consent:form.elements.email_consent.checked,website:form.elements.website.value,source:form.dataset.source,referrer,...Object.fromEntries(['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].map(k=>[k,(params.get(k)||'').slice(0,150)]))});
     if(!['created','existing'].includes(result.status)||(result.status==='created'&&!result.token))throw Error('No pudimos confirmar el guardado. Inténtalo nuevamente.');
     message(form,result.status==='existing'?'Tu correo ya forma parte de la lista de espera.':'Tu correo quedó guardado. ¡Gracias por ser parte!');track('waitlist_signup_success');
