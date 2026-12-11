@@ -284,9 +284,19 @@ body.medita-body{--yellow:#00c7fb;--mc-accent:#00c7fb}
 .mc-story-frame .mm-phone{transform:scale(var(--story-phone-scale,1));transform-origin:top left;margin:0}
 /* Fit the original compositions without masks, wipes or extra phone frames. */
 .mc-story-frame>img{position:absolute;inset:0;width:100%;max-width:none;height:100%;object-fit:contain}
-.mc-story-frame[data-story-frame="1"],.mc-story-frame[data-story-frame="2"],.mc-story-frame[data-story-frame="3"]{left:-20%;right:-20%}
+/* Device silhouettes share the same height; original PNG padding/reflections vary.
+   Values describe the artwork bounds, without cropping or stretching the supplied images. */
+.mc-story-frame:not([data-story-frame="0"]){inset:0}
+.mc-story-step:not([data-story-step="0"]) .mc-story-inline{position:relative;width:min(300px,100%);height:min(500px,calc((100vw - 48px)*1.05));margin-bottom:60px}
+.mc-story-frame:not([data-story-frame="0"])>img,.mc-story-step:not([data-story-step="0"]) .mc-story-inline>img{position:absolute;left:50%;top:var(--device-art-top);width:auto;max-width:none;height:var(--device-art-height);transform:translateX(-50%);object-fit:contain}
+.mc-story-library-image{--device-art-height:105.69%;--device-art-top:-2.12%}
+.mc-story-player-image{--device-art-height:109.04%;--device-art-top:-4.75%}
+.mc-story-progress-image{--device-art-height:108.32%;--device-art-top:-3.24%}
+.mc-story-journal-image{--device-art-height:115.68%;--device-art-top:-1.98%}
+.mc-story-programs-image{--device-art-height:107.32%;--device-art-top:-1.63%}
+/* Fade only the journal reflection below the complete device, keeping the indicators clear. */
+.mc-story-journal-image{mask-image:linear-gradient(#000 89%,transparent 94%);-webkit-mask-image:linear-gradient(#000 89%,transparent 94%)}
 .mc-story-frame>.mc-story-start-image{left:-20%;width:140%;transform:scale(1.12)}
-.mc-story-frame>.mc-story-journal-image{left:-30%;width:160%;transform:scale(1.08)}
 .mc-story-progress{list-style:none;display:flex;gap:9px;padding:0;margin:28px 0 10px}
 .mc-story-progress li{width:6px;height:6px;border-radius:50%;background:#bdcfdb;transition:width .35s ease,background .35s ease}
 .mc-story-progress li[aria-current]{width:27px;border-radius:9px;background:#00bce9;box-shadow:0 0 12px #00c7fb40}
