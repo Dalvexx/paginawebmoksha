@@ -50,7 +50,7 @@ export function initMeditaStory(){
  function measure(){
   // Measure the actual grid cell, including room for artwork, reflection and indicators.
   const mobile=innerWidth<=700;
-  const height=Math.max(100,Math.min(mobile?300:560,(visual.clientHeight-72)/1.16,(visual.clientWidth-32)/.93));
+  const height=Math.max(100,Math.min(mobile?300:560,(visual.clientHeight-(mobile?46:72))/(mobile?1.12:1.16),(visual.clientWidth-32)/.93));
   story.style.setProperty('--story-phone-scale',String(height/520));
   if(!stepDistance||layoutWidth!==innerWidth){layoutWidth=innerWidth;stepDistance=Math.max(400,Math.min(560,innerHeight*.65));}
   track.style.height=running?(stage.offsetHeight+stepDistance*7)+'px':'';queue();

@@ -366,3 +366,28 @@ body.medita-body{--yellow:#00c7fb;--mc-accent:#00c7fb}
 .mc-testimonial-track blockquote{max-height:240px;overflow-y:auto;white-space:pre-line;padding-right:8px;scrollbar-width:thin;scrollbar-color:#9bcde2 transparent}
 .mc-testimonial-controls .mc-testimonial-toggle{font-size:15px!important}
 @media(max-width:700px){.mc-testimonial-track blockquote{max-height:260px}.mc-testimonial-controls{gap:6px}.medita-body .mc-testimonial-controls .mc-btn{width:34px;min-height:34px}.mc-testimonial-heading h3{font-size:26px}}
+
+/* The supplied portrait keeps its full composition, including the singing bowls. */
+.mc-origin .mc-founder{grid-template-columns:minmax(240px,.85fr) minmax(0,1.15fr);gap:clamp(28px,4vw,56px)}
+.mc-origin .mc-founder>img{display:block;justify-self:center;width:min(100%,382px);height:auto;aspect-ratio:811/1104;max-height:520px;object-fit:contain;object-position:center;border-radius:22px}
+.mc-origin .mc-founder>div{min-width:0}
+@media(max-width:700px){
+ .mc-origin .mc-founder-more{padding:0;margin-top:44px!important;border:0;border-radius:0;background:none}
+ .mc-origin .mc-founder{grid-template-columns:minmax(0,1fr);gap:28px}
+ .mc-origin .mc-founder>img{width:100%;height:auto;max-height:none;border-radius:22px}
+ .mc-origin .mc-founder h3{font-size:34px;line-height:1.12;margin:12px 0 8px}
+ .mc-origin .mc-founder .mc-eyebrow{font-size:10px;line-height:1.6}
+ .mc-origin .mc-founder>div>span{font-size:13px;margin-bottom:20px}
+ .mc-origin .mc-founder p{font-size:15px;line-height:1.75;margin-bottom:16px}
+ .mc-origin .mc-testimonial-carousel{margin-top:48px}
+ .mc-testimonial-carousel>.mc-testimonial-heading{display:grid;grid-template-columns:1fr;gap:20px;margin-bottom:20px}
+ .mc-testimonial-heading h3{font-size:30px;line-height:1.15;max-width:280px}
+ .mc-testimonial-controls{gap:10px;justify-content:flex-start}
+ .medita-body .mc-testimonial-controls .mc-btn{width:44px;min-height:44px;flex:none}
+ .mc-testimonial-track>figure{height:370px;box-sizing:border-box;padding:24px;gap:20px}
+ .mc-testimonial-track blockquote{font-size:15px;line-height:1.7;max-height:245px;margin:0;min-height:0}
+ .mc-testimonial-track figcaption{flex:none;font-size:12px;min-height:42px}
+ .is-story-enhanced .mc-story-stage{grid-template-rows:minmax(0,55fr) minmax(0,45fr)}
+ .is-story-enhanced .mc-story-intro,.is-story-enhanced .mc-story-step{padding:8px}
+ .is-story-enhanced .mc-story-intro>p:last-child,.is-story-enhanced .mc-story-step>p:last-child{font-size:15px;line-height:1.6}
+}
