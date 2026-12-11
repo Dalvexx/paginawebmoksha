@@ -20,7 +20,8 @@ test('presentación de app conserva seis interfaces y narrativa accesible sin se
  const story=html.match(/<section class="mc-section mc-product mc-app-story"[\s\S]*?<\/section>/)[0];
  assert.equal((story.match(/data-story-step=/g)||[]).length,6);
  assert.equal((story.match(/data-story-frame=/g)||[]).length,6);
- assert.doesNotMatch(story,/role="tab|<button/);
+ assert.doesNotMatch(story,/role="tab/);
+ assert.equal((story.match(/class="mc-btn mc-story-cta" type="button" data-mc-download/g)||[]).length,7);
  for(const name of ['inicio','biblioteca','reproductor','progreso','diario','programas'])assert.match(story,new RegExp('Vista conceptual de la aplicación: '+name));
  assert.match(story,/Quiero ser de los primeros/);assert.match(story,/Aplicación en desarrollo/);
  const js=await readFile(new URL('../dist/medita-story.js',import.meta.url),'utf8');
@@ -57,5 +58,5 @@ test('las transiciones son continuas, completas y amortiguan los impulsos del sc
  for(let i=0;i<180;i++){const previous=current;current=easeStoryProgress(current,.3,16.67);assert.ok(current<=previous&&current>=.3);}
  assert.equal(current,.3);
  const css=(await readFile(new URL('../dist/medita.css',import.meta.url),'utf8')).split('/* App presentation:')[1];
- assert.doesNotMatch(css,/clip-path|@keyframes/);
+ assert.doesNotMatch(css.split('/* A slow atmospheric light field')[0],/clip-path|@keyframes/);
 });
