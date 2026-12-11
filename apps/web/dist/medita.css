@@ -333,3 +333,8 @@ body.medita-body{--yellow:#00c7fb;--mc-accent:#00c7fb}
 .mc-story-inline>.mc-story-library-image{display:block;width:280px;max-width:100%;height:auto;margin:auto}
 .mc-story-frame[data-story-frame="1"]{left:-20%;right:-20%}
 .mc-story-frame>.mc-story-library-image{left:0;width:100%}
+
+/* Supplied player mockup, fitted as a complete image. */
+.mc-story-frame[data-story-frame="2"]{left:-20%;right:-20%}
+.mc-story-frame>.mc-story-player-image{position:absolute;inset:0;width:100%;max-width:none;height:100%;object-fit:contain}
+.mc-story-inline>.mc-story-player-image{display:block;width:280px;max-width:100%;height:auto;margin:auto}
