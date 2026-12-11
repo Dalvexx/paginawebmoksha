@@ -39,3 +39,23 @@ test('las siete etapas tienen igual distancia y se recorren en ambos sentidos si
  const js=await readFile(new URL('../dist/medita-story.js',import.meta.url),'utf8');
  assert.doesNotMatch(js,/setTimeout|setInterval|preventDefault\(|scrollTo\(/);
 });
+
+test('las transiciones son continuas, completas y amortiguan los impulsos del scroll',async()=>{
+ const {storyScenePose,easeStoryProgress}=await import('../dist/medita-story.js');
+ // Fade out the complete outgoing scene before revealing the complete incoming one.
+ for(let i=1;i<7;i++){
+  const before=storyScenePose((i-.000001)/7),after=storyScenePose((i+.000001)/7);
+  assert.ok(before.opacity<.000001);assert.ok(after.opacity<.000001);
+  assert.equal(before.scene,i-1);assert.equal(after.scene,i);
+  assert.equal(storyScenePose((i+.5)/7).opacity,1);
+ }
+ assert.equal(storyScenePose(0).opacity,1);assert.equal(storyScenePose(1).opacity,1);
+ let current=.3;
+ const samples=[];
+ for(let i=0;i<180;i++){const previous=current;current=easeStoryProgress(current,.6,16.67);assert.ok(current>=previous&&current<=.6);samples.push(current);}
+ assert.ok(samples[0]<.34);assert.equal(current,.6);
+ for(let i=0;i<180;i++){const previous=current;current=easeStoryProgress(current,.3,16.67);assert.ok(current<=previous&&current>=.3);}
+ assert.equal(current,.3);
+ const css=(await readFile(new URL('../dist/medita.css',import.meta.url),'utf8')).split('/* App presentation:')[1];
+ assert.doesNotMatch(css,/clip-path|@keyframes/);
+});

@@ -244,7 +244,7 @@ body.medita-body{--yellow:#00c7fb;--mc-accent:#00c7fb}
 .mc-philosophy .mc-method-panel:after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;background:radial-gradient(ellipse at 7% 0%,#ffffffa6,transparent 48%),radial-gradient(ellipse at 100% 100%,#c3eaff40,transparent 50%)}
 @supports not (backdrop-filter:blur(1px)){.mc-philosophy .mc-method-panel,.mc-philosophy .mc-foundations article{background:linear-gradient(125deg,#fff,#f0f8fd 75%,#fff)}}
 
-/* App presentation: equal scroll stages, complete artwork and short entrance motion. */
+/* App presentation: continuous scroll poses and complete original artwork. */
 .mc-page .mc-app-story{padding:64px 0 0;overflow:visible;background:#f9fcff}
 .mc-app-story,.mc-app-story *{overflow-anchor:none}
 .mc-app-story>.mc-shell{display:block!important}
@@ -272,14 +272,15 @@ body.medita-body{--yellow:#00c7fb;--mc-accent:#00c7fb}
 .is-story-enhanced .mc-story-stage{position:sticky;top:90px;height:calc(100svh - 105px);display:grid;grid-template-columns:1fr 1fr;gap:65px;align-items:center;padding-bottom:64px;transform:scale(.88);transform-origin:center center}
 .is-story-enhanced .mc-story-narrative{position:relative;height:100%;min-width:0}
 .is-story-enhanced .mc-story-intro,.is-story-enhanced .mc-story-step{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;min-height:0;padding:20px 0;overflow:visible;visibility:hidden;pointer-events:none}
-.is-story-enhanced .mc-story-intro.is-active,.is-story-enhanced .mc-story-step.is-active{visibility:visible;pointer-events:auto}
+.is-story-enhanced .mc-story-intro,.is-story-enhanced .mc-story-step{opacity:var(--scene-opacity,0);transform:translate3d(0,var(--scene-y,0px),0)}
+.is-story-enhanced .mc-story-intro.is-active,.is-story-enhanced .mc-story-step.is-active{pointer-events:auto}
 .is-story-enhanced .mc-story-intro h2{font-size:clamp(38px,4.2vw,60px)}
 .is-story-enhanced .mc-story-inline{display:none}
 .is-story-enhanced .mc-story-visual{position:relative;display:flex;align-items:center;justify-content:center;flex-direction:column;isolation:isolate;height:100%;min-width:0}
 .mc-story-halo{position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 45%,#9cddff73,transparent 64%),radial-gradient(ellipse at 68% 80%,#ffdfb92b,transparent 50%);filter:blur(15px) hue-rotate(calc(var(--story-tone,0)*16deg));transform:translateY(calc(var(--story-tone,0)*-18px))}
 .mc-story-phone{position:relative;width:calc(252px * var(--story-phone-scale,1));height:calc(520px * var(--story-phone-scale,1));flex:none;filter:drop-shadow(8px 18px 22px #0d345024)}
 .mc-story-frame{position:absolute;inset:0;visibility:hidden;pointer-events:none}
-.mc-story-frame.is-active{visibility:visible}
+.is-story-enhanced .mc-story-frame{opacity:var(--scene-opacity,0);transform:translate3d(0,var(--scene-y,0px),0) scale(var(--scene-scale,1));transform-origin:center center}
 .mc-story-frame .mm-phone{transform:scale(var(--story-phone-scale,1));transform-origin:top left;margin:0}
 /* Fit the original compositions without masks, wipes or extra phone frames. */
 .mc-story-frame>img{position:absolute;inset:0;width:100%;max-width:none;height:100%;object-fit:contain}
@@ -291,21 +292,11 @@ body.medita-body{--yellow:#00c7fb;--mc-accent:#00c7fb}
 .mc-story-progress li[aria-current]{width:27px;border-radius:9px;background:#00bce9;box-shadow:0 0 12px #00c7fb40}
 .mc-page .mc-story-position{font-size:10px;letter-spacing:.15em;color:#5a7892;margin:0}
 
-/* One visible scene at a time. Motion settles quickly even if scrolling stops. */
-@media(prefers-reduced-motion:no-preference){
- .is-story-enhanced{--story-enter-y:16px;--story-enter-x:22px}
- .is-story-enhanced.is-story-reversing{--story-enter-y:-16px;--story-enter-x:-22px}
- .is-story-enhanced .mc-story-frame.is-active{animation:mc-story-rise .55s cubic-bezier(.22,1,.36,1) both}
- .is-story-enhanced .mc-story-frame.is-active:nth-child(even){animation-name:mc-story-slide}
- .is-story-enhanced .is-active>.mc-eyebrow{animation:mc-story-copy .4s cubic-bezier(.22,1,.36,1) both}
- .is-story-enhanced .is-active>h2,.is-story-enhanced .is-active>h3{animation:mc-story-copy .5s cubic-bezier(.22,1,.36,1) .025s both}
- .is-story-enhanced .is-active>p:last-child{animation:mc-story-copy .6s cubic-bezier(.22,1,.36,1) .05s both}
-}
-@keyframes mc-story-rise{from{transform:translate3d(0,var(--story-enter-y),0) scale(.985)}to{transform:translate3d(0,0,0) scale(1)}}
-@keyframes mc-story-slide{from{transform:translate3d(var(--story-enter-x),0,0) scale(.99)}to{transform:translate3d(0,0,0) scale(1)}}
-@keyframes mc-story-copy{from{transform:translate3d(0,var(--story-enter-y),0)}to{transform:translate3d(0,0,0)}}
+/* No entrance keyframes, clipping or overlapping translucent mockups.
+   Every intermediate pose is reversible and eases toward the actual scroll position. */
+.is-story-enhanced .mc-story-frame.is-active,.is-story-enhanced .mc-story-step.is-active,.is-story-enhanced .mc-story-intro.is-active{will-change:opacity,transform}
 
-/* Continuous progress feedback is independent of the scene entrance animations. */
+/* Continuous progress feedback follows the same eased timeline. */
 .is-story-enhanced .mc-story-scroll-meter{display:block;position:absolute;bottom:8px;left:0;right:0;z-index:5;padding:12px 18px;border:1px solid #ffffffc4;border-radius:16px;background:#ffffffb8;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 6px 22px #163f5d0d}
 .mc-story-meter-label{display:flex;justify-content:space-between;align-items:center;gap:15px;font-size:11px;font-weight:500;letter-spacing:.025em;color:#315c79;margin-bottom:9px}
 .mc-story-meter-label>[data-story-percent]{font-variant-numeric:tabular-nums;font-weight:600;color:#007da8}
