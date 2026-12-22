@@ -22,7 +22,7 @@ import {handleMediaUpload,serveMedia,validateMediaReferences} from './site-media
 import {setEvents} from './dist/repository.js';
 import {setWeekly} from './dist/data/weekly.js';
 import {weeklyFromCmr} from './dist/cmr-data.js';
-import {setJournalPublished} from './dist/journal-data.js';
+import {setJournalPublished,journalPaths} from './dist/journal-data.js';
 
 if(typeof tls.getCACertificates==='function'&&typeof tls.setDefaultCACertificates==='function'){
   tls.setDefaultCACertificates([...tls.getCACertificates('default'),...tls.getCACertificates('system')]);
@@ -92,7 +92,7 @@ const server=http.createServer(async(req,res)=>{
     if(p==='/sitemap.xml'&&req.method==='GET'){
       const [events,blog,music]=await Promise.all([platform('events'),platform('content/blog'),platform('content/music')]);
       if([events,blog,music].some(x=>x.status!==200)){res.writeHead(503,{'Content-Type':'text/plain; charset=utf-8'});return res.end('Sitemap temporalmente no disponible.');}
-      const paths=['/','/agenda','/blog','/acordes-musica-medicina',...indexed,...events.body.data.map(x=>'/eventos/'+x.id),...blog.body.data.map(x=>'/blog/'+x.slug),...music.body.data.map(x=>'/musica-medicina/acordes/'+x.slug)];
+      const paths=['/','/agenda','/acordes-musica-medicina',...indexed,...events.body.data.map(x=>'/eventos/'+x.id),...journalPaths(blog.body.data),...music.body.data.map(x=>'/musica-medicina/acordes/'+x.slug)];
       const xml='<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+[...new Set(paths)].map(x=>'<url><loc>https://mokshauniversal.com'+x+'</loc></url>').join('')+'</urlset>';
       res.writeHead(200,{'Content-Type':'application/xml; charset=utf-8','Cache-Control':'no-store'});return res.end(xml);
     }

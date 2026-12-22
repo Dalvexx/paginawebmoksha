@@ -14,3 +14,27 @@
 .editorial-body textarea.ed-canvas-title{line-height:1.14!important}.ed-work-head>.ed-back{flex-shrink:0;white-space:nowrap}.ed-work-actions{min-width:0}
 
 .editorial-body textarea.ed-canvas-title{min-height:0!important}@media(max-width:750px){.ed-work-actions .ed-btn{min-height:40px}}
+
+.ed-journal-workspace .ed-canvas-wrap { overflow: visible; }
+.ed-journal-workspace .ed-toolbar { background: white; border-radius: 14px 14px 0 0; padding: 12px; }
+.ed-journal-workspace .ed-toolbar :is(button,select) { font-size: 12px; min-width: 32px; max-width: 132px; }
+.ed-journal-workspace .ed-toolbar :is(b,i,u,s) { font: 17px Georgia,serif; }
+.ed-journal-workspace .ed-toolbar b { font-weight: bold; }
+.ed-journal-workspace .ed-toolbar i { font-style: italic; }
+.ed-journal-workspace .ed-settings, .ed-journal-workspace .ed-settings form { min-width: 0; grid-template-columns: minmax(0,1fr); }
+.ed-journal-workspace .ed-field { min-width: 0; font-size: 11px; color: #565650; }
+.ed-journal-workspace .ed-rich blockquote { margin: 1.7em 0; padding-left: 1em; border-left: 3px solid var(--ed-yellow); font: italic 1.28em/1.5 Georgia,serif; }
+.ed-story-info { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin: 16px 0 24px; border-bottom: 1px solid var(--ed-line); padding-bottom: 12px; color: #64645d; font-size: 11px; }
+.ed-search-settings { padding-block: 14px; border-block: 1px solid var(--ed-line); }
+.ed-search-settings summary { font-size: 12px; }
+.ed-search-settings .ed-field, .ed-search-settings .ed-help, .ed-snippet { margin-top: 14px; }
+.ed-snippet { overflow-wrap: anywhere; font: 14px/1.4 Arial,sans-serif; }
+.ed-snippet strong { color: #204298; font-weight: 400; }
+.ed-snippet p { font: 13px/1.5 Arial,sans-serif; margin: 4px 0 0; }
+@media (max-width: 750px) {
+  .ed-journal-workspace .ed-toolbar { display: flex; flex-wrap: nowrap; overflow-x: auto; position: sticky; }
+  .ed-journal-workspace .ed-toolbar :is(button,select) { flex: none; min-height: 40px; }
+  .ed-journal-workspace .ed-canvas-title { font-size: 32px !important; }
+  .ed-journal-workspace .ed-canvas { padding: 26px 18px; }
+  .ed-journal-workspace .ed-rich .tiptap { overflow-wrap: anywhere; }
+}

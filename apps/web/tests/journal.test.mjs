@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {journalArticles,journalTopics} from '../dist/journal-data.js';
+import {journalArticles,journalTopics,journalPaths,setJournalPublished} from '../dist/journal-data.js';
 import {render,shell} from '../dist/render.js';
 
 test('Journal mantiene los ocho artículos de muestra como borradores y usa una URL por pieza',()=>{
@@ -41,4 +41,39 @@ test('Sitemap excluye artículos y archivos de muestra',async()=>{
   const sitemap=await readFile(new URL('../dist/sitemap.xml',import.meta.url),'utf8');
   assert.doesNotMatch(sitemap,/\/blog/);
   assert.match(sitemap,/\/experiencias\/breathwork/);
+});
+
+test('Las publicaciones del editor controlan portada, índice, metadatos y sitemap', t => {
+  t.after(() => setJournalPublished([]));
+  const payload = {
+    title:'Una pausa', slug:'una-pausa', topic:'meditacion', science:true,
+    author:{name:'Equipo editorial', kind:'collective'}, summary:'Una introducción.',
+    seoTitle:'Una pausa para meditar', seoDescription:'Guía de atención.',
+    document:{type:'doc',content:[
+      {type:'heading',attrs:{level:2},content:[{type:'text',text:'Inicio'}]},
+      {type:'heading',attrs:{level:3},content:[{type:'text',text:'Detalle'}]},
+      {type:'heading',attrs:{level:2},content:[{type:'text',text:'Cierre'}]}
+    ]}
+  };
+  const rows = [
+    {slug:'otra',published_at:'2026-02-01',payload:{slug:'otra',title:'Otra lectura',topic:'meditacion'}},
+    {slug:payload.slug,published_at:'2026-04-01',payload}
+  ];
+  setJournalPublished(rows);
+  for (const path of journalPaths(rows)) {
+    assert.ok(render(path).indexable, path);
+    assert.doesNotMatch(render(path).html,/meditar-sin-dejar-la-mente-en-blanco/);
+  }
+  assert.equal(render('/blog/temas/bienestar-emocional').indexable,false);
+  assert.match(render('/blog').html,/<h1><a href="\/blog\/una-pausa">Una pausa/);
+  const path = '/blog/una-pausa';
+  const html = shell(path,render(path));
+  assert.equal(html.match(/<h1>/g).length,1);
+  assert.match(html,/<title>Una pausa para meditar<\/title>/);
+  assert.match(html,/name="description" content="Guía de atención."/);
+  assert.match(html,/rel="canonical" href="https:\/\/mokshauniversal.com\/blog\/una-pausa"/);
+  assert.match(html,/"@type":"BlogPosting"/);
+  assert.match(html,/href="#seccion-3">Cierre/);
+  assert.match(html,/href="\/blog\/otra"/);
+  assert.doesNotMatch(html,/href="#seccion-2"/);
 });

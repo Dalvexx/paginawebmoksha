@@ -1,54 +1,236 @@
-import {renderDocument,documentText} from './editorial-document.js';
-import {journalArticles,journalTopics,journalArticle,journalTopic} from './journal-data.js';
+import {renderDocument, documentText, escapeHtml as esc} from './editorial-document.js';
+import {journalTopics, journalArticle, journalTopic, journalListing} from './journal-data.js';
 import {sources} from './data/content.js';
 
-const esc=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
-const topicName=slug=>journalTopic(slug)?.name||slug;
-const articleUrl=article=>'/blog/'+article.slug;
-const visual=(article,extra='',priority=false)=>article.image?`<img class="j-visual ${extra}" src="${esc(article.image)}" alt="${esc(article.imageAlt)}" loading="${priority?'eager':'lazy'}" ${priority?'fetchpriority="high"':''}>`:`<div class="j-visual j-illustration ${extra}" role="img" aria-label="${esc(article.imageAlt)}"><span class="j-orbit j-orbit--one"></span><span class="j-orbit j-orbit--two"></span><span class="j-orbit j-orbit--three"></span><i></i></div>`;
-const meta=article=>`<span>${esc(article.format)}</span><span>${article.readingMinutes} min de lectura</span>`;
-const draftBadge='<span class="j-draft">Borrador para revisión</span>';
-const scienceBadge='<span class="j-science-badge"><span aria-hidden="true"></span>Ciencia del bienestar</span>';
+const topicName = slug => journalTopic(slug)?.name || slug;
+const articleUrl = article => '/blog/' + article.slug;
+const dateFormat = new Intl.DateTimeFormat('es-CO', {dateStyle:'long', timeZone:'America/Bogota'});
+const symbols = {
+  menu: '<path d="M2 5.5h20M2 12h20M2 18.5h15"/>',
+  search: '<circle cx="10" cy="10" r="7.5"/><path d="m16 16 6 6"/>',
+  arrow: '<path d="M3 12h18m-7-7 7 7-7 7"/>',
+  clock: '<circle cx="12" cy="12" r="9.5"/><path d="M12 6v6l4 2"/>',
+  share: '<path d="M12 15V2m-5 5 5-5 5 5M6 10H4v11h16V10h-2"/>',
+  link: '<path d="m9 15 6-6m-4-3 2-2a5 5 0 0 1 7 7l-2 2m-5 5-2 2a5 5 0 0 1-7-7l2-2"/>',
+  star: '<path fill="currentColor" stroke="none" d="M12 0C13 8 16 11 24 12 16 13 13 16 12 24 11 16 8 13 0 12 8 11 11 8 12 0Z"/>'
+};
+const icon = name => `<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">${symbols[name]}</svg>`;
+const readingTime = article => `<span class="j-time">${icon('clock')}${Number(article.readingMinutes) || 1} min de lectura</span>`;
+const scienceBadge = '<span class="j-science-badge">Ciencia del bienestar</span>';
+const wordmark = `<a class="j-wordmark" href="/blog" aria-label="MOKSHA / JOURNAL"><img src="/assets/moksha-imagotipov2.lossless.webp" alt="Moksha" width="1565" height="326"><span>Journal</span></a>`;
 
-function header(active=''){
-  return `<header class="j-header"><a class="j-wordmark" href="/blog" aria-label="Moksha Journal, portada"><img src="/assets/moksha-imagotipov2.lossless.webp" alt="Moksha" width="1565" height="326"><span>/ JOURNAL</span></a><nav aria-label="Navegación del Journal"><a href="/blog#lecturas" ${active==='lecturas'?'aria-current="page"':''}>Lecturas</a><a href="/blog#temas">Temas</a><a href="/blog/ciencia" ${active==='ciencia'?'aria-current="page"':''}>Ciencia</a><a href="/blog#perspectivas">Perspectivas</a></nav><a class="j-return" href="/">Volver a Moksha <span aria-hidden="true">↗</span></a></header>`;
-}
-function footer(){return `<footer class="j-footer"><div><a class="j-wordmark" href="/blog" aria-label="Moksha Journal, portada"><img src="/assets/moksha-imagotipov2.lossless.webp" alt="Moksha" width="1565" height="326" loading="lazy"><span>/ JOURNAL</span></a><p>Comprenderte también es una forma de transformarte.</p></div><div><a href="/">Moksha</a><a href="/metodologia">Metodología</a><a href="/privacidad">Privacidad</a></div></footer>`}
-const shell=(body,active='')=>`<div class="j-backdrop"><div class="j-surface">${header(active)}<div class="j-content">${body}</div>${footer()}</div></div>`;
-
-function smallCard(article){return `<article class="j-small-card"><a class="j-small-card__visual" href="${articleUrl(article)}">${visual(article)}</a><div>${article.science?scienceBadge:''}<p class="j-kicker">${esc(topicName(article.topic))} · ${esc(article.format)}</p><h3><a href="${articleUrl(article)}">${esc(article.title)}</a></h3><p>${esc(article.summary)}</p><div class="j-meta">${meta(article)}</div></div></article>`}
-function featureCard(article){return `<article class="j-feature"><a href="${articleUrl(article)}" class="j-feature__link">${visual(article,'',true)}<span class="j-feature__shade"></span><div class="j-feature__copy"><span class="j-feature__eyebrow">EN PORTADA · ${esc(article.format)} ${article.demo?draftBadge:''}</span>${article.science?scienceBadge:''}<h2>${esc(article.title)}</h2><small>${esc(article.summary)}</small><span class="j-feature__read">Leer artículo <b aria-hidden="true">↗</b></span></div></a></article>`}
-function card(article){return `<article class="j-card ${article.science?'j-card--science':''}" data-topic="${esc(article.topic)}" data-format="${esc(article.format)}"><a class="j-card__visual" href="${articleUrl(article)}">${visual(article)}</a><div class="j-card__body">${article.science?scienceBadge:''}<p class="j-kicker">${esc(topicName(article.topic))} / ${esc(article.format)}</p><h3><a href="${articleUrl(article)}">${esc(article.title)}</a></h3><p>${esc(article.summary)}</p><div class="j-card__bottom"><span>${article.readingMinutes} min de lectura</span><a href="${articleUrl(article)}" aria-label="Leer ${esc(article.title)}">↗</a></div></div></article>`}
-function collection(title,lead,items,id=''){return `<section class="j-section" ${id?`id="${id}"`:''}><div class="j-section__head"><div><p class="j-kicker">MOKSHA / JOURNAL</p><h2>${title}</h2></div><p>${lead}</p></div><div class="j-card-grid">${items.map(card).join('')}</div></section>`}
-
-export function journalHome(){
-  const featured=journalArticle('meditar-sin-dejar-la-mente-en-blanco');
-  const latest=[journalArticle('respirar-cuando-todo-se-acelera'),journalArticle('escuchar-tambien-es-participar'),journalArticle('la-naturaleza-como-lugar-de-atencion')];
-  const perspectives=[journalArticle('comprender-no-siempre-es-cambiar'),journalArticle('preguntas-que-nos-ayudan-a-conocernos'),journalArticle('leer-la-evidencia-con-cuidado')];
-  return shell(`<section class="j-intro"><div><p class="j-kicker">UNA REVISTA PARA MIRAR CON MÁS ATENCIÓN</p><h1>Comprenderte <span>también es</span><br><em>una forma de transformarte.</em></h1></div><p>Artículos, reflexiones y guías prácticas sobre meditación, respiración, bienestar emocional, filosofía y naturaleza, para una vida más consciente, presente y humana.</p></section>
-    <section class="j-top-grid" aria-label="Lecturas destacadas">${featureCard(featured)}<aside class="j-latest"><div class="j-latest__heading"><h2>Últimas lecturas</h2></div>${latest.map(smallCard).join('')}</aside></section>
-
-    ${collection('Empieza aquí.','Una primera selección de lecturas para acercarte al Journal y explorar sus principales temas.',[featured,journalArticle('respirar-cuando-todo-se-acelera'),journalArticle('escuchar-tambien-es-participar')],'empezar')}
-    <section class="j-science-banner"><div><p class="j-kicker">CIENCIA DEL BIENESTAR</p><h2>Curiosidad con<br><em>sentido crítico.</em></h2><p>Leemos la evidencia sin convertir una posibilidad en una promesa.</p><a href="/blog/ciencia">Explorar esta sección <span aria-hidden="true">↗</span></a></div><div class="j-science-art" aria-hidden="true"><span></span><span></span><span></span></div></section>
-    ${collection('Perspectivas.','Para profundizar: voces de Moksha, preguntas para la vida y lecturas de evidencia.',perspectives,'perspectivas')}
-    <section class="j-topics" id="temas"><div class="j-section__head"><div><p class="j-kicker">ENCUENTRA TU CAMINO</p><h2>Explora por tema.</h2></div><p>Una misma pregunta puede abrir puertas distintas. Elige la que hoy tenga sentido para ti.</p></div><div class="j-topic-grid">${journalTopics.map((topic,index)=>`<a href="/blog/temas/${topic.slug}"><span>0${index+1} / ${esc(topic.name)}</span><strong>${esc(topic.description)}</strong><b aria-hidden="true">↗</b></a>`).join('')}</div></section>
-    <section class="j-archive" id="lecturas"><div class="j-section__head"><div><p class="j-kicker">EL ARCHIVO</p><h2>Todas las lecturas.</h2></div><p>Busca una idea, un tema o un formato para continuar.</p></div><form class="j-filters" data-journal-filters><label>Buscar<input type="search" name="query" placeholder="¿Qué te gustaría comprender?"></label><label>Tema<select name="topic"><option value="">Todos los temas</option>${journalTopics.map(t=>`<option value="${t.slug}">${esc(t.name)}</option>`).join('')}</select></label><label>Tipo<select name="format"><option value="">Todos los tipos</option>${[...new Set(journalArticles.map(a=>a.format))].map(f=>`<option value="${esc(f)}">${esc(f)}</option>`).join('')}</select></label></form><p class="j-result-count" data-journal-count role="status">${journalArticles.length} lecturas de muestra</p><div class="j-card-grid" data-journal-results>${journalArticles.map(card).join('')}</div><p class="j-no-results" data-journal-empty hidden>No encontramos lecturas con esa búsqueda.</p></section>
-    <section class="j-letter"><div><p class="j-kicker">UNA CARTA DESDE MOKSHA</p><h2>Lecturas que pueden<br><em>volver a encontrarte.</em></h2></div><div><p>Estamos preparando el envío editorial del Journal. Cuando esté activo, podrás recibir cada nueva publicación en tu correo.</p><span>Suscripción próximamente</span></div></section>`);
+function visual(article, priority = false) {
+  if (!article.image) return `<div class="j-art" aria-hidden="true">${icon('star')}</div>`;
+  return `<img src="${esc(article.image)}" alt="${esc(article.imageAlt)}" ${priority ? 'fetchpriority="high"' : 'loading="lazy"'}>`;
 }
 
-export function journalArchive({topic=null,science=false}={}){
-  const items=journalArticles.filter(article=>science?article.science:article.topic===topic.slug);
-  const title=science?'Ciencia del bienestar.':`${topic.name}.`;
-  const description=science?'Una lectura cuidadosa de estudios, preguntas y límites de lo que sabemos.':topic.description;
-  return shell(`<div class="j-archive-head"><a href="/blog">← Volver al Journal</a><p class="j-kicker">${science?'UNA MIRADA A LA EVIDENCIA':'EXPLORAR POR TEMA'}</p><h1>${esc(title)}</h1><p>${esc(description)}</p></div><div class="j-archive-intro"><span>${items.length} ${items.length===1?'lectura':'lecturas'} de muestra</span><span>Textos en revisión editorial</span></div><div class="j-card-grid j-archive-grid">${items.map(card).join('')}</div><div class="j-archive-footer"><a href="/blog#temas">Explorar todos los temas ↗</a></div>`,science?'ciencia':'');
+function topics(active) {
+  const items = journalListing();
+  const links = journalTopics.filter(topic => items.some(a => a.topic === topic.slug))
+    .map(topic => ['/blog/temas/' + topic.slug, topic.name]);
+  if (items.some(a => a.science)) links.push(['/blog/ciencia','Ciencia']);
+  return [['/blog','Portada'], ...links].map(([href,label]) =>
+    `<a href="${href}"${href === active ? ' aria-current="page"' : ''}>${esc(label)}</a>`).join('');
 }
 
-export function journalArticlePage(article){
-  const sections=article.document?(()=>{const headings=[];const visit=n=>{if(n.type==='heading')headings.push(n);for(const c of n.content||[])visit(c);};visit(article.document);return headings;})().map((n,i)=>({title:documentText(n),id:`seccion-${i+1}`})):article.sections.map(([title,body],index)=>({title,body,id:`seccion-${index+1}`}));
-  const related=journalArticles.filter(other=>other.slug!==article.slug&&(other.topic===article.topic||other.science===article.science)).slice(0,3);
-  const sourcesMarkup=[...(article.sourceIds||[]).map(id=>sources[id]).filter(Boolean),...(article.sources||[])];
-  return shell(`<article class="j-article"><div class="j-article__head"><nav class="j-breadcrumb" aria-label="Migas de pan"><a href="/blog">Journal</a><span>/</span><a href="/blog/temas/${article.topic}">${esc(topicName(article.topic))}</a></nav>${article.science?scienceBadge:''}<p class="j-kicker">${esc(article.format)} · ${esc(topicName(article.topic))}</p><h1>${esc(article.title)}</h1><p class="j-article__deck">${esc(article.summary)}</p><div class="j-article__meta"><span>${esc(article.author.name)}</span><span>${article.demo?'Fecha de publicación pendiente':article.publishedAt?new Intl.DateTimeFormat('es-CO',{dateStyle:'long',timeZone:'America/Bogota'}).format(new Date(article.publishedAt)):'Publicado en Moksha'}</span><span>${article.readingMinutes} min de lectura</span>${article.demo?draftBadge:''}</div></div><figure class="j-article__hero">${visual(article,'',true)}<figcaption>${esc(article.imageCaption||(article.image?'Imagen editorial de Moksha':'Ilustración editorial explicativa'))}</figcaption></figure>
-    <div class="j-reading-layout"><div class="j-reading"><p class="j-reading__opening">${esc(article.summary)}</p>${article.document?renderDocument(article.document):sections.map(section=>`<section id="${section.id}"><h2>${esc(section.title)}</h2><p>${esc(section.body)}</p></section>`).join('')}${sourcesMarkup.length?`<section class="j-sources"><h2>Fuentes consultadas</h2><ul>${sourcesMarkup.map(source=>`<li><a href="${esc(source.url)}" target="_blank" rel="noopener noreferrer">${esc(source.title)} ↗</a></li>`).join('')}</ul></section>`:''}${article.demo?'<div class="j-reading-note">Esta pieza es un borrador editorial para revisar el diseño. No sustituye orientación individual de salud.</div>':''}<div class="j-next"><span>CONTINÚA EXPLORANDO</span><h2>Un siguiente paso para esta lectura.</h2><a href="${esc(article.nextStep.href)}">${esc(article.nextStep.label)} <b aria-hidden="true">↗</b></a></div></div><aside class="j-article-side"><div class="j-side-box"><span class="j-kicker">EN ESTA LECTURA</span>${sections.length>=4?`<nav aria-label="Índice del artículo">${sections.map((section,index)=>`<a href="#${section.id}"><span>0${index+1}</span>${esc(section.title)}</a>`).join('')}</nav>`:`<p>Una lectura breve para hacer espacio a una nueva pregunta.</p>`}<div class="j-share"><button type="button" data-journal-share>Compartir ↗</button><button type="button" data-journal-copy>Copiar enlace ↗</button><span role="status" data-journal-copy-status></span></div></div><div class="j-side-author"><span>AUTORÍA</span><strong>${esc(article.author.name)}</strong>${article.demo?'<p>La firma y la revisión final de este borrador están pendientes de aprobación.</p>':''}</div></aside></div></article><section class="j-related"><div class="j-section__head"><div><p class="j-kicker">SEGUIR LEYENDO</p><h2>Otras perspectivas.</h2></div><a href="/blog#lecturas">Ver el archivo ↗</a></div><div class="j-card-grid">${related.map(card).join('')}</div></section><section class="j-letter j-letter--article"><div><p class="j-kicker">SIGAMOS CERCA</p><h2>La próxima lectura<br><em>llegará a tu correo.</em></h2></div><div><p>Estamos preparando la suscripción del Journal para avisarte de cada artículo nuevo.</p><span>Suscripción próximamente</span></div></section>`);
+function shell(body, active = '') {
+  const links = topics(active);
+  return `<div class="j-shell">
+    <header class="j-header">
+      <div class="j-width j-masthead">
+        <details class="j-menu">
+          <summary aria-label="Menú del Journal">${icon('menu')}<span>Menú</span></summary>
+          <nav aria-label="Menú del Journal">${links}<a href="/">Volver a Moksha ↗</a></nav>
+        </details>
+        ${wordmark}
+        <details class="j-search">
+          <summary aria-label="Buscar artículos"><span>Buscar</span>${icon('search')}</summary>
+          <form action="/blog#lecturas" role="search">
+            <input type="search" name="query" aria-label="Buscar artículos" placeholder="Buscar en el Journal…" required>
+            <button aria-label="Buscar">${icon('arrow')}</button>
+          </form>
+        </details>
+      </div>
+      ${active ? `<nav class="j-topics" id="temas" aria-label="Temas del Journal">${links}</nav>` : ''}</header>
+    <div class="j-width">${body}</div>
+    <footer class="j-footer"><div class="j-width">${wordmark}
+      <nav aria-label="Enlaces de Moksha"><a href="/">Moksha Universal ↗</a><a href="/metodologia">Metodología</a><a href="/privacidad">Privacidad</a></nav>
+    </div></footer>
+  </div>`;
 }
 
-export {journalArticle,journalTopic};
+function card(article, level = 3, hidden = false) {
+  return `<article ${hidden ? 'hidden' : ''} class="j-card" data-format="${esc(article.format)}" data-keywords="${esc([article.author.name, topicName(article.topic), ...(Array.isArray(article.tags) ? article.tags : [])].join(' '))}">
+    <a href="${articleUrl(article)}">
+      <div class="j-picture">${visual(article)}</div>
+      <div class="j-label">${article.science ? scienceBadge : esc(topicName(article.topic))}</div>
+      <h${level}>${esc(article.title)}</h${level}>
+      ${article.summary ? `<p>${esc(article.summary)}</p>` : ''}
+      <div class="j-meta">${esc(article.format)} <span>·</span> ${readingTime(article)}</div>
+    </a>
+  </article>`;
+}
+
+function feature(article) {
+  return `<section class="j-top-grid" aria-label="En portada">
+    <a href="${articleUrl(article)}" class="j-picture" tabindex="-1" aria-hidden="true">${visual(article,true)}</a>
+    <div class="j-lead">
+      <div class="j-label">${esc(topicName(article.topic))}</div>
+      <h1><a href="${articleUrl(article)}">${esc(article.title)}</a></h1>
+      ${article.summary ? `<p>${esc(article.summary)}</p>` : ''}
+      <div class="j-actions">
+        <a class="j-button" href="${articleUrl(article)}">Leer artículo ${icon('arrow')}</a>
+        ${readingTime(article)}
+      </div>
+    </div>
+  </section>`;
+}
+
+function journalHome(items) {
+  const [lead] = items;
+  const formats = [...new Set(items.map(a => a.format))];
+  return shell(`${feature(lead)}
+    <section class="j-archive" id="lecturas" ${items.length === 1 ? 'hidden' : ''}>
+      <div class="j-section-head">
+        <h2>${icon('star')}<span data-journal-heading>Últimas lecturas</span></h2>
+        <form data-journal-filters role="search">
+          <label>${icon('search')}<input type="search" aria-label="Filtrar lecturas" name="query" placeholder="Buscar lecturas"></label>
+          <select aria-label="Filtrar por formato" name="format"><option value="">Todos los formatos</option>
+            ${formats.map(f => `<option>${esc(f)}</option>`).join('')}
+          </select>
+        </form>
+      </div>
+      <p role="status" data-journal-count></p>
+      <div class="j-grid" data-journal-results>${items.map((a,i) => card(a,3,i === 0)).join('')}</div>
+    </section>
+    ${lead.demo ? `<aside class="j-sample"><span>Borradores para revisión</span>
+      <a href="${articleUrl(lead)}">Empieza aquí</a>
+      <a id="perspectivas" href="/blog/ciencia">Para profundizar</a>
+      <span>Suscripción próximamente</span></aside>` : ''}`, '/blog');
+}
+
+function journalArchive(items, title, description, path) {
+  return shell(`<section class="j-archive">
+    <div class="j-heading"><h1>${esc(title)}</h1><p>${esc(description)}</p></div>
+    ${items.length ? `<div class="j-grid">${items.map(a => card(a,2)).join('')}</div>` : '<p>Aún no hay lecturas publicadas en esta sección.</p>'}
+    <a class="j-back" href="/blog">← Volver al Journal</a>
+  </section>`, path);
+}
+
+function outline(article) {
+  if (!article.document) return article.sections.map(([title], i) => ({title, id:'seccion-' + (i+1)}));
+  const headings = [];
+  function visit(node) {
+    if (node.type === 'heading') headings.push({
+      title:(node.content || []).map(child => child.text || ' ').join('').trim(), id:'seccion-' + (headings.length + 1), level:node.attrs.level
+    });
+    node.content?.forEach(visit);
+  }
+  visit(article.document);
+  return headings.filter(h => h.title && h.level === 2);
+}
+
+function indexLinks(sections) {
+  if (!sections.length) return '';
+  return `<details class="j-index" open><summary>En este artículo</summary>
+    <nav aria-label="Índice del artículo">
+    ${sections.map(s => `<a href="#${s.id}">${esc(s.title)}</a>`).join('')}
+  </nav></details>`;
+}
+
+function recommendations(article) {
+  const others = journalListing().filter(a => a.slug !== article.slug);
+  const related = others.sort((a,b) => Number(b.topic === article.topic) - Number(a.topic === article.topic)).slice(0,3);
+  return `<aside class="j-related">
+    ${related.length ? `<h2>Sigue leyendo</h2>${related.map(a => `<a href="${articleUrl(a)}">
+      <div class="j-picture">${visual(a)}</div>
+      <div><span>${esc(topicName(a.topic))}</span><h3>${esc(a.title)}</h3></div></a>`).join('')}` : ''}
+    <a class="j-back" href="/blog">Ver el Journal ${icon('arrow')}</a>
+  </aside>`;
+}
+
+export function journalArticlePage(article) {
+  const headings = outline(article);
+  const references = [...(article.sourceIds || []).map(id => sources[id]).filter(Boolean), ...(article.sources || [])];
+  const date = article.publishedAt && new Date(article.publishedAt);
+  const author = article.author.name || 'Moksha';
+  const body = article.document ? renderDocument(article.document) : article.sections.map(([title,text],i) =>
+    `<h2 id="seccion-${i+1}">${esc(title)}</h2><p>${esc(text)}</p>`).join('');
+  return shell(`<div class="j-progress" aria-hidden="true"></div>
+    <article class="j-article">
+      <div class="j-heading">
+        <div class="j-label"><a href="/blog/temas/${esc(article.topic)}">${esc(topicName(article.topic))}</a>
+          ${article.science ? `<a href="/blog/ciencia">${scienceBadge}</a>` : ''}</div>
+        <h1>${esc(article.title)}</h1>
+        ${article.summary ? `<p>${esc(article.summary)}</p>` : ''}
+        <div class="j-byline">
+          <span>Por <strong>${esc(author)}</strong></span>
+          ${date && Number.isFinite(+date) && !article.demo ? `<time datetime="${date.toISOString()}">${dateFormat.format(date)}</time>` : ''}${readingTime(article)}
+        </div>
+      </div>
+      <div class="j-reading-layout">
+        <aside class="j-sidebar">
+          ${indexLinks(headings)}
+          <div class="j-share">
+            <button type="button" data-journal-share>${icon('share')}Compartir</button>
+            <button type="button" data-journal-copy aria-label="Copiar enlace" title="Copiar enlace">${icon('link')}</button>
+            <span role="status" data-journal-copy-status></span>
+          </div>
+        </aside>
+        <div class="j-reading">
+          ${article.image ? `<figure class="j-cover"><div class="j-picture">${visual(article,true)}</div>
+            ${article.imageCaption ? `<figcaption>${esc(article.imageCaption)}</figcaption>` : ''}</figure>` : ''}${body}
+          ${references.length ? `<section class="j-sources"><h2>Fuentes consultadas</h2><ul>
+            ${references.map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.title)} ↗</a></li>`).join('')}
+          </ul></section>` : ''}${article.nextStep?.href ? `<a class="j-button" href="${esc(article.nextStep.href)}">${esc(article.nextStep.label)} ${icon('arrow')}</a>` : ''}
+          ${article.demo ? '<p class="j-note">Borrador para revisión · Fecha de publicación pendiente</p>' : ''}
+        </div>
+        ${recommendations(article)}
+      </div>
+    </article>`);
+}
+
+export function journalPage(path) {
+  const items = journalListing();
+  const published = !items[0].demo;
+  if (path === '/blog') return {
+    title:'Blog de meditación y bienestar emocional | Moksha Journal',
+    description:'Guías y reflexiones de Moksha sobre meditación, respiración consciente, bienestar emocional, filosofía y naturaleza.',
+    html:journalHome(items), status:200, indexable:published, cover:items[0].image
+  };
+  const topic = journalTopic(path.match(/^\/blog\/temas\/([^/]+)$/)?.[1]);
+  const science = path === '/blog/ciencia';
+  if (topic || science) {
+    const articles = items.filter(a => science ? a.science : a.topic === topic.slug);
+    const title = science ? 'Ciencia del bienestar' : topic.name;
+    const description = science ? 'Una lectura cuidadosa de estudios, preguntas y límites de lo que sabemos.' : topic.description;
+    return {title:title+' | Moksha Journal', description, html:journalArchive(articles,title,description,path),
+      status:200, indexable:published && articles.length > 0, cover:articles[0]?.image};
+  }
+  const article = journalArticle(path.match(/^\/blog\/([^/]+)$/)?.[1]);
+  if (!article) return null;
+  return {
+    title:String(article.seoTitle || '').trim() || article.title + ' | Moksha Journal',
+    description:String(article.seoDescription || '').trim() || article.summary || documentText(article.document).trim().slice(0,160),
+    html:journalArticlePage(article), status:200, indexable:!article.demo, article, cover:article.image
+  };
+}
+
+export function journalHead(path, page) {
+  if (!page.indexable) return '';
+  const base = 'https://mokshauniversal.com';
+  const url = base + path.replace(/\/$/, '');
+  const image = page.cover ? base + page.cover : undefined;
+  const article = page.article;
+  const schema = article ? {
+    '@context':'https://schema.org', '@type':'BlogPosting', mainEntityOfPage:url, url,
+    headline:article.title, description:page.description, image, inLanguage:'es-CO',
+    articleSection:topicName(article.topic), datePublished:article.publishedAt || undefined,
+    author:{'@type':article.author.kind === 'person' ? 'Person' : 'Organization',name:article.author.name || 'Moksha'},
+    publisher:{'@type':'Organization',name:'Moksha Universal',url:base}
+  } : null;
+  return `<link rel="canonical" href="${esc(url)}"><meta property="og:url" content="${esc(url)}">
+    <meta property="og:locale" content="es_CO">
+    ${image ? `<meta property="og:image" content="${esc(image)}"><meta name="twitter:card" content="summary_large_image">` : ''}
+    ${schema ? `<script type="application/ld+json">${JSON.stringify(schema).replace(/</g,'\\u003c')}</script>` : ''}`;
+}

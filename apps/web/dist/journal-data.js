@@ -57,6 +57,30 @@ export const journalArticle=slug=>journalArticles.find(article=>article.slug===s
 export const journalTopic=slug=>journalTopics.find(topic=>topic.slug===slug);
 
 const sampleArticles=journalArticles.map(article=>structuredClone(article));
+export function journalListing() {
+  const live = journalArticles.filter(article => !article.demo);
+  if (live.length) return live.sort((a,b) => (Date.parse(b.publishedAt) || 0) - (Date.parse(a.publishedAt) || 0));
+  const featured = journalArticle('meditar-sin-dejar-la-mente-en-blanco');
+  return [featured, ...journalArticles.filter(article => article !== featured)];
+}
+
+function publishedTopic(article) {
+  return journalTopic(article.topic)?.slug ||
+    sampleArticles.find(sample => sample.slug === article.slug)?.topic || 'bienestar-emocional';
+}
+
+export function journalPaths(rows) {
+  if (!rows.length) return [];
+  const paths = ['/blog'];
+  for (const row of rows) {
+    const article = row.payload || row;
+    paths.push('/blog/' + row.slug);
+    paths.push('/blog/temas/' + publishedTopic(article));
+    if (article.science) paths.push('/blog/ciencia');
+  }
+  return paths;
+}
+
 export function setJournalPublished(items){
   const rows=sampleArticles.map(article=>structuredClone(article));
   for(const item of items){
@@ -64,8 +88,16 @@ export function setJournalPublished(items){
     if(!payload.slug||!payload.title)continue;
     const index=rows.findIndex(article=>article.slug===payload.slug);
     const previous=index>=0?rows[index]:{};
-    const topic=journalTopics.some(topic=>topic.slug===payload.topic)?payload.topic:previous.topic||'bienestar-emocional';
-    const article={...previous,...payload,topic,demo:false,status:'published',publishedAt:item.published_at||payload.publishedAt,author:typeof payload.author==='string'?{name:payload.author}:payload.author||previous.author||{name:'Moksha'},sections:Array.isArray(payload.sections)?payload.sections:previous.sections||[],readingMinutes:Number(payload.readingMinutes)||previous.readingMinutes||2,format:payload.format||previous.format||'Artículo',sourceIds:payload.sourceIds||previous.sourceIds||[],nextStep:payload.nextStep||previous.nextStep||{label:'Seguir leyendo en el Journal',href:'/blog'}};
+    const topic=publishedTopic(payload);
+    const article = {
+      ...payload, topic, demo:false, status:'published',
+      publishedAt:item.published_at || payload.publishedAt,
+      author:typeof payload.author === 'string' ? {name:payload.author} : payload.author || {name:'Moksha'},
+      sections:Array.isArray(payload.sections) ? payload.sections : [],
+      readingMinutes:Number(payload.readingMinutes) || 1,
+      format:payload.format || previous.format || 'Artículo',
+      nextStep:payload.nextStep || {label:'Seguir leyendo en el Journal',href:'/blog'}
+    };
     if(index>=0)rows[index]=article;else rows.unshift(article);
   }
   journalArticles.splice(0,journalArticles.length,...rows);
