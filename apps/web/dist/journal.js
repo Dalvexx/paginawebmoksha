@@ -5,7 +5,8 @@ if (header && stage) {
   let queued = false;
   function position() {
     queued = false;
-    header.classList.toggle('scrolled', window.scrollY > 26);
+    const scrolled = header.classList.contains('scrolled');
+    header.classList.toggle('scrolled', scrolled ? window.scrollY > 24 : window.scrollY > 96);
     const resting = window.scrollY > stage.offsetHeight;
     stage.classList.toggle('resting', resting);
     if (!resting) stage.style.setProperty('--zoom', motion.matches ? 1 + Math.max(0, window.scrollY) * .00015 : 1);
