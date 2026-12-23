@@ -188,3 +188,39 @@ html{scroll-behavior:smooth;scroll-padding-top:100px}
   @keyframes moksha-menu-backdrop-in { from { opacity: 0; } to { opacity: 1; } }
   @keyframes moksha-menu-backdrop-out { from { opacity: 1; } to { opacity: 0; } }
 }
+
+/* Cuenta editorial */
+.mk-account{padding:0;border:0;position:relative;margin-right:16px;color:white;font-size:14px}
+.mk-account summary{display:flex;align-items:center;gap:9px;cursor:pointer;list-style:none;font-weight:650}
+.mk-account summary::-webkit-details-marker{display:none}
+.mk-account summary b{display:grid;place-items:center;background:linear-gradient(135deg,#fff3b0,#ffc700 75%);color:#191813;width:38px;height:38px;border-radius:50%;font-size:13px}
+.mk-account summary:after{content:'';width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin:-3px 3px 0 0}
+.mk-account[open] summary:after{transform:rotate(225deg);margin-top:3px}
+.mk-pop,.mk-settings{box-sizing:border-box;background:#1c1c1b;color:#fff;border:1px solid #ffffff26;border-radius:22px;box-shadow:0 18px 60px #0004;padding:14px;overflow-wrap:anywhere;text-align:left;line-height:1.5}
+.mk-pop{position:absolute;right:0;top:calc(100% + 16px);width:min(310px,92vw);max-height:calc(100dvh - 110px);overflow:auto}
+.mk-pop strong,.mk-pop small{display:block;padding:0 12px}
+.mk-pop strong{padding-top:8px;font-size:16px}
+.mk-pop small{padding-bottom:14px;border-bottom:1px solid #ffffff24;margin-bottom:6px;color:#ccc}
+.mk-pop a:not([hidden]),.mk-pop button,.mk-settings button{display:flex;align-items:center;justify-content:space-between;width:100%;background:none;color:inherit;border:0;border-radius:12px;min-height:44px;padding:10px 12px;text-decoration:none;font:inherit;font-weight:600;cursor:pointer;text-align:left}
+.mk-pop a[hidden]{display:none}
+.mk-pop a span,.mk-pop [data-exit],.mk-settings [data-others]{color:#ffda57}
+.mk-pop :is(a,button):hover,.mk-settings button:hover{background:#ffffff14}
+.mk-settings{width:min(430px,92vw);padding:30px;margin:auto;font-size:14px;max-height:90dvh}
+.mk-settings::backdrop{background:#0009;backdrop-filter:blur(5px)}
+.mk-settings .mk-close{position:absolute;top:12px;right:12px;width:44px;font-size:24px;justify-content:center}
+.mk-settings h2,.mk-settings h3{margin:0;color:white;font-size:26px;letter-spacing:-.04em}
+.mk-settings h3{font-size:18px;border-top:1px solid #ffffff24;padding-top:18px;margin-top:24px}
+.mk-settings p,.mk-settings small{color:#ccc;margin:6px 0 16px;font-size:14px}
+.mk-settings input{display:block;width:100%;border:1px solid #ffffff50;background:#ffffff09;color:white;font:inherit;font-size:16px;padding:11px;border-radius:10px;margin:6px 0}
+.mk-settings .mk-save,.mk-settings .mk-save:hover{background:#ffc700;color:#191813;margin-top:16px;justify-content:center}
+.mk-settings [data-others]{padding:8px 0}
+@media(prefers-reduced-motion:no-preference){
+ .mk-account[open] .mk-pop,.mk-settings[open]{animation:mk-account-in .35s cubic-bezier(.22,1,.36,1)}
+ @keyframes mk-account-in{from{opacity:0;transform:translateY(-8px) scale(.98)}}
+}
+@media(max-width:1100px){
+ .mk-account summary span,.mk-account summary:after{display:none}
+ .mk-account{margin-right:4px}
+ .mk-pop{position:fixed;top:82px;right:4vw}
+}
+@media(max-width:420px){.nav-right:has(.mk-account) .btn{display:none}}

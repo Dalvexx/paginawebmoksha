@@ -55,11 +55,11 @@ const server=http.createServer(async(req,res)=>{
     if(p==='/api/site/login'&&req.method==='POST'){
       if(!validOrigin(req))return apiJson(res,403,{error:'Origen no autorizado.'});
       const b=await jsonBody(req);const result=await platform('login','POST',{...b,address:req.socket.remoteAddress||'local'});
-      if(result.status===200){res.setHeader('Set-Cookie',siteCookie(result.body.token));return apiJson(res,200,{user:result.body.user,csrf:result.body.csrf});}
+      if(result.status===200){res.setHeader('Set-Cookie',siteCookie(result.body.token,false,result.body.maxAge));return apiJson(res,200,{user:result.body.user,csrf:result.body.csrf});}
       return apiJson(res,result.status,result.body);
     }
-    if(p==='/api/site/session'&&req.method==='GET'){const result=await platform('session','POST',{token:tokenFrom(req)});return apiJson(res,result.status,result.body);}
-    if(p==='/api/site/logout'&&req.method==='POST'){if(!validOrigin(req))return apiJson(res,403,{error:'Origen no autorizado.'});const token=tokenFrom(req);await platform('logout','POST',{token});res.setHeader('Set-Cookie',siteCookie('',true));return apiJson(res,200,{ok:true});}
+    if(p==='/api/site/session'&&req.method==='GET'){if(!tokenFrom(req))return apiJson(res,401,{error:"Ingresa al panel."});const result=await platform('session','POST',{token:tokenFrom(req)});return apiJson(res,result.status,result.body);}
+    if(p==='/api/site/logout'&&req.method==='POST'){if(!validOrigin(req))return apiJson(res,403,{error:'Origen no autorizado.'});const token=tokenFrom(req);const result=await platform('logout','POST',{token},'',req.headers['x-moksha-csrf']);if(result.status!==200)return apiJson(res,result.status,result.body);res.setHeader('Set-Cookie',siteCookie('',true));return apiJson(res,200,{ok:true});}
     if(p==='/api/site/media'&&req.method==='POST')return await handleMediaUpload(req,res);
     if(p==='/api/site/editor/version'&&req.method==='POST'){
       if(!validOrigin(req))return apiJson(res,403,{error:'Origen no autorizado.'});

@@ -44,9 +44,13 @@ export async function editUser(db,id,b,actor){
     if(current.role==='admin'&&current.active&&(!active||profile.role!=='admin')&&db.prepare("SELECT COUNT(*) n FROM users WHERE active=1 AND role='admin'").get().n<=1)fail('Debe quedar al menos un administrador activo.');
     if(actor.id===current.id&&!active)fail('No puedes desactivar tu propia cuenta.');
     db.prepare('UPDATE users SET name=?,username=?,role=?,active=?,password_hash=?,password_salt=? WHERE id=?').run(profile.name,profile.username,profile.role,active,secret?.hash||current.password_hash,secret?.salt||current.password_salt,current.id);
-    if(secret||!active||current.role!==profile.role)db.prepare('DELETE FROM sessions WHERE user_id=?').run(current.id);
+    if(secret||!active||current.role!==profile.role||current.username!==profile.username){
+      db.prepare('DELETE FROM sessions WHERE user_id=?').run(current.id);
+      if(db.prepare("SELECT 1 FROM sqlite_master WHERE type='table' AND name='site_sessions'").get())
+        db.prepare('DELETE FROM site_sessions WHERE user_id=?').run(current.id);
+    }
     const changes=['name','username','role','active'].filter(k=>current[k]!==({...profile,active})[k]);if(secret)changes.push('password_reset');
-    audit(db,actor,'update_user','user',id,`Actualizó el usuario ${profile.name} (@${profile.username})`,{changes,role:profile.role,active:Boolean(active),sessions_revoked:Boolean(secret||!active||current.role!==profile.role)});
+    audit(db,actor,'update_user','user',id,`Actualizó el usuario ${profile.name} (@${profile.username})`,{changes,role:profile.role,active:Boolean(active),sessions_revoked:Boolean(secret||!active||current.role!==profile.role||current.username!==profile.username)});
     return publicUser(db.prepare('SELECT * FROM users WHERE id=?').get(current.id));
   });
 }

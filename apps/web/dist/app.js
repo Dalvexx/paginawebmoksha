@@ -227,3 +227,5 @@ const blogForm=document.querySelector('#blog-filters');
 const normalize=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('es');
 function updateBlog(){const data=Object.fromEntries(new FormData(blogForm));const query=normalize(data.search||'');const filtered=articles.filter(a=>(!data.category||a.category===data.category)&&normalize(a.title+' '+a.summary+' '+a.sections.flat().join(' ')).includes(query));document.querySelector('#blog-count').textContent=`${filtered.length} borrador${filtered.length===1?'':'es'}`;document.querySelector('#blog-results').innerHTML=filtered.length?filtered.map(articleCard).join(''):'<div class="empty" style="grid-column:1/-1"><h3>No encontramos artículos.</h3><p>Prueba con otra palabra o categoría.</p><button class="btn" id="reset-blog">Restablecer búsqueda</button></div>';document.querySelector('#reset-blog')?.addEventListener('click',()=>{blogForm.reset();updateBlog();});}
 blogForm?.addEventListener('input',updateBlog);blogForm?.addEventListener('submit',e=>e.preventDefault());
+
+import './account.js';

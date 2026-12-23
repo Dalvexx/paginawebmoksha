@@ -17,7 +17,7 @@ import {accountingReport,maintainStatements,statementList,saveStatement,saveAcco
 import {GoogleCalendar} from './google-calendar.mjs';
 import {publicExperience,previewHTML} from './public-preview.mjs';
 import {timingSafeEqual} from 'node:crypto';
-import {botClient,botReservation,initPlatform,seedPlatformContent,hasCrmAccess,listPlatformUsers,createEditor,setGrants,loginSite,siteSession,logoutSite,listPublicEvents,listPublicWeekly,publicEvent,setPublication,submitRequest,listRequests,decideRequest,listContent,getContent,saveContent,publishContent} from './platform.mjs';
+import {botClient,botReservation,initPlatform,seedPlatformContent,hasCrmAccess,listPlatformUsers,createEditor,setGrants,loginSite,siteSession,updateSiteAccount,logoutSite,listPublicEvents,listPublicWeekly,publicEvent,setPublication,submitRequest,listRequests,decideRequest,listContent,getContent,saveContent,publishContent} from './platform.mjs';
 const root=dirname(fileURLToPath(import.meta.url)),dataDir=process.env.MOKSHA_DATA_DIR||join(root,'..','..','.local-data','cmr');
 mkdirSync(dataDir,{recursive:true});
 const realPath=join(dataDir,'moksha.sqlite');
@@ -75,8 +75,8 @@ const server=http.createServer(async(req,res)=>{
         }catch(error){return json(res,error.status||503,{error:error.status?error.message:'No pudimos guardar el registro. Intenta de nuevo.'});}
       }
       if(p==='/api/platform/internal/login'&&req.method==='POST')return json(res,200,await loginSite(authDB,b,String(b.address||req.socket.remoteAddress||'local').slice(0,100)));
-      if(p==='/api/platform/internal/session'&&req.method==='POST'){const s=siteSession(authDB,b.token);return json(res,s?200:401,s?{user:s.user,csrf:s.csrf}:{error:'Sesión vencida.'});}
-      if(p==='/api/platform/internal/logout'&&req.method==='POST'){const s=siteSession(authDB,b.token);if(s)logoutSite(authDB,s);return json(res,200,{ok:true});}
+      if(p==='/api/platform/internal/session'&&req.method==='POST'){const s=siteSession(authDB,b.token);return json(res,s?200:401,s?{user:s.user,csrf:s.csrf,expiresAt:s.expiresAt,remembered:s.remembered}:{error:'Sesión vencida.'});}
+      if(p==='/api/platform/internal/logout'&&req.method==='POST'){const s=siteSession(authDB,b.token);if(s&&req.headers['x-moksha-site-csrf']!==s.csrf)fail('Sesión distinta. Recarga la página.',403);if(s)logoutSite(authDB,s);return json(res,200,{ok:true});}
       if(p==='/api/platform/internal/events'&&req.method==='GET')return json(res,200,{data:listPublicEvents(real)});
       if(p==='/api/platform/internal/weekly'&&req.method==='GET')return json(res,200,{data:listPublicWeekly(real)});
       if(/^\/api\/platform\/internal\/events\/\d+$/.test(p)&&req.method==='GET')return json(res,200,publicEvent(real,p.split('/')[5]));
@@ -88,6 +88,7 @@ const server=http.createServer(async(req,res)=>{
       if(p==='/api/platform/internal/media-public'&&req.method==='GET')return json(res,200,{allowed:publicMedia(real,url.searchParams.get('url')||'INVALID')});
       const s=siteSession(authDB,req.headers['x-moksha-site-session']);if(!s)fail('Ingresa al panel editorial.',401);
       if(['POST','PUT'].includes(req.method)&&req.headers['x-moksha-site-csrf']!==s.csrf)fail('La sesión no permite esta solicitud.',403);
+      if(p==='/api/platform/internal/editor/account'&&req.method==='POST')return json(res,200,updateSiteAccount(authDB,s,b));
       if(p==='/api/platform/internal/editor/media-access'&&req.method==='GET')return json(res,200,{allowed:privateMedia(real,authDB,s.user,url.searchParams.get('url')||'INVALID'),linked:linkedMedia(real,url.searchParams.get('url')||'INVALID')});
       if(p==='/api/platform/internal/editor/users'&&req.method==='GET'){if(!s.user.grants.includes('site.admin'))fail('Sin permiso.',403);return json(res,200,{data:listPlatformUsers(authDB)});}
       if(p==='/api/platform/internal/editor/profiles'){if(!s.user.grants.some(x=>['site.admin','music.edit','music.publish'].includes(x)))fail('Sin permiso.',403);return json(res,req.method==='POST'?201:200,req.method==='POST'?profileSave(real,authDB,s.user,b):{data:profileList(real,url.searchParams.get('q')||'',false,authDB,s.user)});}

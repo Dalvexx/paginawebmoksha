@@ -26,6 +26,8 @@ export function initPlatform(authDB,real){
   authDB.exec(`CREATE TABLE IF NOT EXISTS site_permissions(user_id INTEGER NOT NULL REFERENCES users(id),scope TEXT NOT NULL,PRIMARY KEY(user_id,scope));
     CREATE TABLE IF NOT EXISTS site_only(user_id INTEGER PRIMARY KEY REFERENCES users(id));
     CREATE TABLE IF NOT EXISTS site_sessions(token_hash TEXT PRIMARY KEY,user_id INTEGER NOT NULL REFERENCES users(id),csrf TEXT NOT NULL,created_at INTEGER NOT NULL,last_seen INTEGER NOT NULL,expires_at INTEGER NOT NULL);`);
+  if(!authDB.prepare('PRAGMA table_info(site_sessions)').all().some(c=>c.name==='remembered'))
+    authDB.exec('ALTER TABLE site_sessions ADD COLUMN remembered INTEGER NOT NULL DEFAULT 0');
   real.exec(`CREATE TABLE IF NOT EXISTS event_publications(event_id INTEGER PRIMARY KEY REFERENCES events(id),published_at TEXT NOT NULL,published_by INTEGER NOT NULL);
     CREATE TABLE IF NOT EXISTS registration_requests(id INTEGER PRIMARY KEY,event_id INTEGER NOT NULL REFERENCES events(id),name TEXT NOT NULL,phone TEXT NOT NULL DEFAULT '',email TEXT NOT NULL DEFAULT '',consent_at TEXT NOT NULL,marketing_consent INTEGER NOT NULL DEFAULT 0,state TEXT NOT NULL DEFAULT 'pending',created_at TEXT NOT NULL,reviewed_at TEXT,reviewer_id INTEGER,client_id INTEGER,enrollment_id INTEGER,address_hash TEXT NOT NULL);
     CREATE INDEX IF NOT EXISTS registration_event ON registration_requests(event_id,state);
@@ -57,11 +59,27 @@ export async function loginSite(authDB,body,address){
   if(!valid){authDB.prepare('INSERT INTO login_attempts(username,address,created_at) VALUES(?,?,?)').run(username,address,time);audit(authDB,null,'site_login_failed','access','','Intento fallido de acceso editorial',{username});fail('Usuario o contraseña incorrectos.',401);}
   authDB.prepare('DELETE FROM login_attempts WHERE username=?').run(username);
   const token=randomBytes(32).toString('base64url'),csrf=randomBytes(24).toString('base64url');
-  authDB.prepare('INSERT INTO site_sessions(token_hash,user_id,csrf,created_at,last_seen,expires_at) VALUES(?,?,?,?,?,?)').run(hash(token),user.id,csrf,time,time,time+8*3600000);
+  const remembered=body.remember===true;
+  const maxAge=remembered?7*86400:8*3600;
+  authDB.prepare('DELETE FROM site_sessions WHERE expires_at<=? OR (remembered=0 AND last_seen<=?)').run(time,time-1800000);
+  authDB.prepare('INSERT INTO site_sessions(token_hash,user_id,csrf,created_at,last_seen,expires_at,remembered) VALUES(?,?,?,?,?,?,?)').run(hash(token),user.id,csrf,time,time,time+maxAge*1000,Number(remembered));
   audit(authDB,user,'site_login','access',user.id,'Ingresó al panel editorial');
-  return {token,csrf,user:{id:user.id,name:user.name,username:user.username,grants:siteGrants(authDB,user.id)}};
+  return {token,csrf,maxAge,user:{id:user.id,name:user.name,username:user.username,grants:siteGrants(authDB,user.id)}};
 }
-export function siteSession(authDB,token){if(!/^[A-Za-z0-9_-]{43}$/.test(token||''))return null;const s=authDB.prepare('SELECT * FROM site_sessions WHERE token_hash=?').get(hash(token));if(!s)return null;const user=authDB.prepare('SELECT id,name,username,active FROM users WHERE id=?').get(s.user_id);const time=Date.now();if(!user?.active||s.expires_at<=time||s.last_seen<=time-1800000){authDB.prepare('DELETE FROM site_sessions WHERE token_hash=?').run(s.token_hash);return null;}if(time-s.last_seen>60000)authDB.prepare('UPDATE site_sessions SET last_seen=? WHERE token_hash=?').run(time,s.token_hash);return {user:{...user,grants:siteGrants(authDB,user.id)},csrf:s.csrf,token_hash:s.token_hash};}
+export function siteSession(authDB,token){if(!/^[A-Za-z0-9_-]{43}$/.test(token||''))return null;const s=authDB.prepare('SELECT * FROM site_sessions WHERE token_hash=?').get(hash(token));if(!s)return null;const user=authDB.prepare('SELECT id,name,username,active FROM users WHERE id=?').get(s.user_id);const time=Date.now();if(!user?.active||s.expires_at<=time||(!s.remembered&&s.last_seen<=time-1800000)){authDB.prepare('DELETE FROM site_sessions WHERE token_hash=?').run(s.token_hash);return null;}if(time-s.last_seen>60000)authDB.prepare('UPDATE site_sessions SET last_seen=? WHERE token_hash=?').run(time,s.token_hash);return {expiresAt:s.expires_at,remembered:!!s.remembered,user:{...user,grants:siteGrants(authDB,user.id)},csrf:s.csrf,token_hash:s.token_hash};}
+export function updateSiteAccount(db,s,body){
+  if(body.action==='logoutOthers'){
+    db.prepare('DELETE FROM site_sessions WHERE user_id=? AND token_hash<>?').run(s.user.id,s.token_hash);
+    return {ok:true};
+  }
+  const name=typeof body.name==='string'?body.name.trim():'';
+  if(!name||name.length>80||/[\x00-\x1f<>]/.test(name))fail('Revisa tu nombre (máximo 80 caracteres).');
+  return transaction(db,()=>{
+    db.prepare('UPDATE users SET name=? WHERE id=?').run(name,s.user.id);
+    audit(db,s.user,'site_profile','user',s.user.id,'Actualizó su nombre');
+    return {name};
+  });
+}
 export function logoutSite(authDB,s){authDB.prepare('DELETE FROM site_sessions WHERE token_hash=?').run(s.token_hash);}
 
 function publicFields(real,id){const event=publicExperience(real,id);event.upcoming=event.upcoming.filter(e=>event.series_id?real.prepare('SELECT active FROM session_series WHERE id=?').get(event.series_id)?.active:real.prepare('SELECT event_id FROM event_publications WHERE event_id=?').get(e.id));return event;}
