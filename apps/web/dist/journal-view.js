@@ -1,3 +1,4 @@
+import {writers,writer,catalog,tagKey,tags} from './revista-meta.js';
 import {renderDocument, documentText, escapeHtml as esc} from './editorial-document.js';
 import {journalTopics, journalArticle, journalTopic, journalListing} from './journal-data.js';
 import {sources} from './data/content.js';
@@ -24,7 +25,7 @@ const symbols = {
 };
 const icon = name => `<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">${symbols[name]}</svg>`;
 const readingTime = article => `<span class="j-time">${icon('clock')}${Number(article.readingMinutes) || 1} min de lectura</span>`;
-const scienceBadge = '<span class="j-science-badge">Ciencia del bienestar</span>';
+const scienceBadge = '<span class="j-science-badge">Ciencia</span>';
 const wordmark = (logo = 'moksha-imagotipov2') => `<a class="j-wordmark" href="/revista" aria-label="REVISTA MOKSHA"><span>Revista</span><img src="/assets/${logo}.lossless.webp" alt="Moksha" width="1565" height="326"></a>`;
 
 function visual(article, priority = false) {
@@ -82,7 +83,7 @@ function shell(body, active = '', cover = '') {
 }
 
 function card(article, level = 3, hidden = false, wide = false) {
-  return `<article ${hidden ? 'hidden' : ''} class="j-card${wide ? ' j-wide' : ''}" data-format="${esc(article.format)}" data-keywords="${esc([article.author.name, topicName(article.topic), ...(Array.isArray(article.tags) ? article.tags : [])].join(' '))}">
+  return `<article ${hidden ? 'hidden' : ''} class="j-card${wide ? ' j-wide' : ''}" data-autor="${writer(article)?.id||'moksha'}" data-tags="${esc(JSON.stringify(tags(article).map(tagKey)))}" data-format="${esc(article.format)}" data-keywords="${esc([article.author.name, topicName(article.topic), ...(Array.isArray(article.tags) ? article.tags : [])].join(' '))}">
     <a href="${articleUrl(article)}">
       <div class="j-picture">${visual(article)}<span class="j-open">${icon('arrow')}</span></div>
       <div class="j-card-copy">
@@ -135,6 +136,8 @@ function journalHome(items) {
         <h2><span data-journal-heading>Últimas lecturas</span></h2>
         <form data-journal-filters role="search">
           <label>${icon('search')}<input type="search" aria-label="Filtrar lecturas" name="query" placeholder="Buscar lecturas"></label>
+          <select name="autor" aria-label="Filtrar por autor"><option value="">Todos los autores</option><option value="moksha">Solo Moksha</option>${writers.map(w=>`<option value="${w.id}">${esc(w.name)}</option>`).join('')}</select>
+          <select name="etiqueta" aria-label="Filtrar por etiqueta"><option value="">Todas las etiquetas</option>${catalog(items).map(({name,count})=>`<option value="${esc(tagKey(name))}">${esc(name)} (${count})</option>`).join('')}</select>
           <select aria-label="Filtrar por formato" name="format"><option value="">Todos los formatos</option>
             ${formats.map(f => `<option>${esc(f)}</option>`).join('')}
           </select>
@@ -197,7 +200,7 @@ export function journalArticlePage(article) {
   const headings = outline(article);
   const references = [...(article.sourceIds || []).map(id => sources[id]).filter(Boolean), ...(article.sources || [])];
   const date = article.publishedAt && new Date(article.publishedAt);
-  const author = article.author.name || 'Moksha';
+  const by=writer(article);
   const body = article.document ? renderDocument(article.document) : article.sections.map(([title,text],i) =>
     `<h2 id="seccion-${i+1}">${esc(title)}</h2><p>${esc(text)}</p>`).join('');
   return shell(`<div class="j-progress" aria-hidden="true"></div>
@@ -210,7 +213,8 @@ export function journalArticlePage(article) {
           <h1>${headline(article.title)}</h1>
           ${article.summary ? `<p>${esc(article.summary)}</p>` : ''}
           <div class="j-byline">
-            <span>Por <strong>${esc(author)}</strong></span>
+            <span>Por <strong>Moksha</strong>${by?` · Escrito por <a href="${by.url}">${esc(by.name)}</a> · <a href="/revista?autor=${by.id}#lecturas">Ver artículos</a>`:''}</span>
+            ${tags(article).map(t=>`<a href="/revista?etiqueta=${encodeURIComponent(tagKey(t))}#lecturas">#${esc(t)}</a>`).join('')}
             ${date && Number.isFinite(+date) && !article.demo ? `<time datetime="${date.toISOString()}">${dateFormat.format(date)}</time>` : ''}${readingTime(article)}
           </div>
         </div>
@@ -248,7 +252,7 @@ export function journalPage(path) {
   const science = path === '/revista/ciencia';
   if (topic || science) {
     const articles = items.filter(a => science ? a.science : a.topic === topic.slug);
-    const title = science ? 'Ciencia del bienestar' : topic.name;
+    const title = science ? 'Ciencia' : topic.name;
     const description = science ? 'Una lectura cuidadosa de estudios, preguntas y límites de lo que sabemos.' : topic.description;
     return {title:title+' | Revista Moksha', description, html:journalArchive(articles,title,description,path),
       status:200, indexable:published && articles.length > 0, cover:articles[0]?.image};
@@ -272,7 +276,7 @@ export function journalHead(path, page) {
     '@context':'https://schema.org', '@type':'BlogPosting', mainEntityOfPage:url, url,
     headline:article.title, description:page.description, image, inLanguage:'es-CO',
     articleSection:topicName(article.topic), datePublished:article.publishedAt || undefined,
-    author:{'@type':article.author.kind === 'person' ? 'Person' : 'Organization',name:article.author.name || 'Moksha'},
+    author:writer(article)?{'@type':'Person',name:writer(article).name,url:'https://mokshauniversal.com'+writer(article).url}:{'@type':'Organization',name:'Moksha'},
     publisher:{'@type':'Organization',name:'Moksha Universal',url:base}
   } : null;
   return `<link rel="canonical" href="${esc(url)}"><meta property="og:url" content="${esc(url)}">

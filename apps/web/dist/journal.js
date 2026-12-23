@@ -139,16 +139,19 @@ if (form) {
   form.elements.query.value = params.get('query') || '';
   form.elements.format.value = params.get('format') || '';
 
+  for(const key of ['autor','etiqueta'])if(params.has(key))form.elements[key].value=params.get(key);
   function filter() {
     const query = normalize(form.elements.query.value.trim());
     const format = form.elements.format.value;
-    const searching = Boolean(query || format);
+    const {autor,etiqueta}=form.elements;
+    const searching = Boolean(query || format || autor.value || etiqueta.value);
     archive.querySelector('.j-grid').classList.toggle('filtered',searching);
     let visible = 0;
     cards.forEach((card,index) => {
       // La lectura de portada también debe aparecer en las búsquedas.
       card.hidden = (!searching && index === 0) || !keywords[index].includes(query) ||
-        Boolean(format && card.dataset.format !== format);
+        Boolean(format && card.dataset.format !== format || autor.value && card.dataset.autor!==autor.value ||
+          etiqueta.value && !JSON.parse(card.dataset.tags).includes(etiqueta.value));
       if (!card.hidden) visible++;
     });
     archive.hidden = cards.length === 1 && !searching;

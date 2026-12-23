@@ -368,3 +368,7 @@ body.journal-body main { padding-top: 0 !important; background: white; }
 /* Contraste constante en la navegación del Journal. */
 .j-header .j-masthead :is(summary,.j-wordmark) { color: #fff; }
 .j-header .j-masthead summary:hover { color: var(--yellow); }
+
+.j-section-head form[data-journal-filters]{flex-wrap:wrap;justify-content:flex-end;max-width:100%}
+@media(max-width:850px){.j-section-head form[data-journal-filters]{justify-content:flex-start}}
+.j-byline a{overflow-wrap:anywhere;text-decoration:underline;text-underline-offset:3px}

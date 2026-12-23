@@ -1,3 +1,4 @@
+import {catalog,writer,tags,tagKey} from '../web/dist/revista-meta.js';
 import {musicProfileResolver} from './music-profile-sync.mjs';
 import {randomUUID} from 'node:crypto';
 import {transaction,fail} from './db.mjs';
@@ -32,9 +33,11 @@ function access(auth,user,kind){const g=siteGrants(auth,user.id);if(!['blog','mu
 function permitted(db,auth,user,kind,item){const rights=access(auth,user,kind);if(rights.admin)return rights;const m=db.prepare('SELECT owner_id FROM editorial_meta WHERE content_id=?').get(item.id);if(m?.owner_id!==user.id&&!db.prepare('SELECT user_id FROM editorial_assignments WHERE content_id=? AND user_id=?').get(item.id,user.id))fail('Contenido no asignado a tu perfil.',403);return rights;}
 function shape(db,row){const m=db.prepare('SELECT * FROM editorial_meta WHERE content_id=?').get(row.id)||{};return {...row,...m,payload:(row.kind==='music'?musicProfileResolver(db):p=>p)(JSON.parse(row.draft_payload||row.payload)),hasPending:Boolean(row.draft_payload),assignments:db.prepare('SELECT user_id FROM editorial_assignments WHERE content_id=?').all(row.id).map(x=>x.user_id)};}
 export function editorialList(db,auth,user,kind,query={}){const rights=access(auth,user,kind);let rows=db.prepare('SELECT * FROM content_items WHERE kind=? ORDER BY updated_at DESC').all(kind).filter(row=>{try{permitted(db,auth,user,kind,row);return true;}catch{return false;}}).map(row=>shape(db,row));
+ const tagCatalog=kind==='blog'?catalog(rows.map(r=>r.payload)):undefined;
+ if(kind==='blog'&&query.catalog==='1')return {meta:{tagCatalog}};
  const counts={all:rows.length,draft:rows.filter(r=>r.status==='draft').length,published:rows.filter(r=>r.status==='published').length};
  if(query.status&&query.status!=='all')rows=rows.filter(r=>r.status===query.status);
- if(query.q)rows=rows.filter(r=>([r.payload.title,r.payload.artist||'',r.payload.version?.performers||'',...(r.payload.credits||[]).map(c=>c.name)].join(' ')).normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase().includes(query.q.normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase()));
+ if(query.q)rows=rows.filter(r=>([r.payload.title,writer(r.payload)?.name,...tags(r.payload),r.payload.artist||'',r.payload.version?.performers||'',...(r.payload.credits||[]).map(c=>c.name)].join(' ')).normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase().includes(query.q.normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase()));
  if(query.owner&&rights.total)rows=rows.filter(r=>String(r.owner_id||'')===query.owner);
  const field=['created_at','published_at','updated_at'].includes(query.dateField)?query.dateField:'updated_at';
  const localDate=value=>value?new Date(new Date(value).getTime()-5*3600000).toISOString().slice(0,10):null;rows=rows.filter(r=>(!query.from||r[field]&&localDate(r[field])>=query.from)&&(!query.to||r[field]&&localDate(r[field])<=query.to));
@@ -48,7 +51,14 @@ function normalize(payload,kind,db){if(!payload||typeof payload.title!=='string'
  if(p.version?.url&&!/^https:\/\/(?:www\.)?(youtube\.com|youtu\.be|open\.spotify\.com)\//.test(p.version.url))fail('Versión musical no válida.');
  if(p.version?.cover&&!mediaPath(p.version.cover)&&!/^https:\/\/(?:i\.scdn\.co|image-cdn-[a-z]+\.spotifycdn\.com|i\.ytimg\.com|img\.youtube\.com)\//.test(p.version.cover))fail('Portada de la versión no válida.');
  if((p.sources||[]).some(s=>!safeLink(s.url)))fail('Enlace de fuente no válido.');
- if(kind==='blog'){if(p.topic&&!['meditacion','respiracion-y-cuerpo','bienestar-emocional','filosofia-y-autoconocimiento','naturaleza-y-vida-cotidiana'].includes(p.topic))fail('Tema no válido.');p.sourceIds=Array.isArray(p.sourceIds)?p.sourceIds.filter(x=>typeof x==='string'):[];p.document=p.document||legacyDocument(p);try{validateDocument(p.document);}catch(e){fail(e.message);}p.documentVersion=1;p.readingMinutes=Math.max(1,Math.ceil(documentText(p.document).split(/\s+/).length/180));p.sections=p.sections||[];}
+ if(kind==='blog'){
+ if(p.author?.id&&!writer(p))fail('Selecciona un autor de la lista.');
+ const person=writer(p);
+ p.author=person?{id:person.id,kind:'person',name:person.name}:{name:'Moksha',kind:'collective'};
+ p.tags=tags(p);
+ if(p.tags.some(t=>t.length>80)||p.tags.length>40)fail('Usa hasta 40 etiquetas de máximo 80 caracteres.');
+ p.science=p.tags.some(t=>tagKey(t)==='ciencia');
+ if(p.topic&&!['meditacion','respiracion-y-cuerpo','bienestar-emocional','filosofia-y-autoconocimiento','naturaleza-y-vida-cotidiana'].includes(p.topic))fail('Tema no válido.');p.sourceIds=Array.isArray(p.sourceIds)?p.sourceIds.filter(x=>typeof x==='string'):[];p.document=p.document||legacyDocument(p);try{validateDocument(p.document);}catch(e){fail(e.message);}p.documentVersion=1;p.readingMinutes=Math.max(1,Math.ceil(documentText(p.document).split(/\s+/).length/180));p.sections=p.sections||[];}
  else{p.lyrics=p.lyrics||importChart(p.chart||'');if(typeof p.lyrics.text!=='string'||!Array.isArray(p.lyrics.anchors)||p.lyrics.anchors.length>3000)fail('Letra no válida.');for(const a of p.lyrics.anchors)if(!Number.isInteger(a.offset)||a.offset<0||a.offset>p.lyrics.text.length||!Number.isInteger(a.length)||a.length<0||!/^[A-G][#b]?(?:(?:maj|min|sus|dim|aug|add|m|M)?\d*(?:M)?)(?:\/[A-G][#b]?)?$/.test(a.chord))fail('Revisa la posición y el nombre de los acordes.');p.chart=chartFromLyrics(p.lyrics);p.hasChords=p.lyrics.anchors.length>0;p.chords=[...new Set(p.lyrics.anchors.filter(x=>!x.orphaned).map(x=>x.chord))];p.capo=Number(p.capo)||0;if(p.capo<0||p.capo>12||!Number.isInteger(p.capo))fail('Capotraste no válido.');p.strum=null;if(p.keyConfirmed&&!/^[A-G][#b]?m?$/.test(p.key||''))fail('Confirma una tonalidad mayor o menor.');
  if(!Array.isArray(p.credits||[])||(p.credits||[]).length>40)fail('Créditos no válidos.');
  p.credits=(p.credits||[]).map(c=>{if(!['performer','composer'].includes(c.role))fail('Indica intérprete o compositor.');const profile=db.prepare('SELECT * FROM music_profiles WHERE id=?').get(c.profileId);if(!profile)fail('Selecciona un perfil musical existente.');return {...c,name:profile.name,slug:profile.slug,spotify:profile.spotify,youtube:profile.youtube};});

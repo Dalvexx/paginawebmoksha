@@ -39,6 +39,7 @@ function encodingFor(req){
 function compressedStream(file,encoding){
   return createReadStream(file).pipe(encoding==='br'?createBrotliCompress({params:{[constants.BROTLI_PARAM_QUALITY]:7}}):createGzip({level:6}));
 }
+import {matches as matchesArticle} from './dist/revista-meta.js';
 const server=http.createServer(async(req,res)=>{
   try{
     const url=new URL(req.url,'http://localhost');
@@ -90,7 +91,9 @@ const server=http.createServer(async(req,res)=>{
       return apiJson(res,result.status,publicBody);
     }
     if(p==='/api/v1/music-index'&&req.method==='GET'){const result=await platform('content/music');if(result.status!==200)return apiJson(res,result.status,result.body);return apiJson(res,200,{data:result.body.data.map(({payload:s})=>({slug:s.slug,title:s.title,artist:s.artist,artistSlug:s.artistSlug,key:s.key,hasChords:s.hasChords,credits:s.credits,version:s.version}))});}
-    if(/^\/api\/v1\/content\/(blog|music)(\/[a-z0-9-]+)?$/.test(p)&&req.method==='GET'){const result=await platform('content/'+p.slice('/api/v1/content/'.length));return apiJson(res,result.status,result.body);}
+    if(/^\/api\/v1\/content\/(blog|music)(\/[a-z0-9-]+)?$/.test(p)&&req.method==='GET'){const result=await platform('content/'+p.slice('/api/v1/content/'.length));
+      if(p==='/api/v1/content/blog'&&result.status===200)result.body.data=result.body.data.filter(item=>matchesArticle(item.payload,url.searchParams));
+      return apiJson(res,result.status,result.body);}
     if(p==='/sitemap.xml'&&req.method==='GET'){
       const [events,blog,music]=await Promise.all([platform('events'),platform('content/blog'),platform('content/music')]);
       if([events,blog,music].some(x=>x.status!==200)){res.writeHead(503,{'Content-Type':'text/plain; charset=utf-8'});return res.end('Sitemap temporalmente no disponible.');}
