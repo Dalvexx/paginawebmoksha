@@ -24,7 +24,7 @@ const symbols = {
 const icon = name => `<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">${symbols[name]}</svg>`;
 const readingTime = article => `<span class="j-time">${icon('clock')}${Number(article.readingMinutes) || 1} min de lectura</span>`;
 const scienceBadge = '<span class="j-science-badge">Ciencia del bienestar</span>';
-const wordmark = (logo = 'moksha-imagotipov2') => `<a class="j-wordmark" href="/revista" aria-label="REVISTA MOKSHA"><img src="/assets/${logo}.lossless.webp" alt="Moksha" width="1565" height="326"><span>Revista Moksha</span></a>`;
+const wordmark = (logo = 'moksha-imagotipov2') => `<a class="j-wordmark" href="/revista" aria-label="REVISTA MOKSHA"><span>Revista</span><img src="/assets/${logo}.lossless.webp" alt="Moksha" width="1565" height="326"></a>`;
 
 function visual(article, priority = false) {
   if (!article.image) return '<div class="j-art" aria-hidden="true"></div>';
@@ -239,8 +239,8 @@ export function journalPage(path) {
   const items = journalListing();
   const published = !items[0].demo;
   if (path === '/revista') return {
-    title:'Revista de meditación y bienestar emocional | Revista Moksha',
-    description:'Guías y reflexiones de Moksha sobre meditación, respiración consciente, bienestar emocional, filosofía y naturaleza.',
+    title:'Revista Moksha | Ciencia, filosofía y desarrollo humano',
+    description:'Explora artículos sobre psicología, neurociencia, filosofía, meditación, respiración, autoconocimiento y bienestar integral. Conocimiento para transformar tu vida.',
     html:journalHome(items), status:200, indexable:published, cover:items[0].image
   };
   const topic = journalTopic(path.match(/^\/revista\/temas\/([^/]+)$/)?.[1]);

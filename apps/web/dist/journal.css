@@ -42,7 +42,7 @@ body.journal-body main { padding-top: 0 !important; background: white; }
 .j-wordmark { display: inline-flex; align-items: center; gap: 15px; }
 .j-wordmark:hover { text-decoration: none; }
 .j-wordmark img { width: 146px; height: auto; }
-.j-wordmark span { font: italic 500 25px/1 Montserrat,sans-serif; letter-spacing: -.06em; border-left: 1px solid #aaaaaa85; padding-left: 14px; }
+.j-wordmark span { font: italic 500 25px/1 Montserrat,sans-serif; letter-spacing: -.06em; border-right: 1px solid #aaaaaa85; padding-right: 14px; }
 .j-header details { justify-self: start; border: 0; padding: 0; margin: 0; }
 .j-header .j-search { justify-self: end; }
 .j-header summary, .j-share button, .j-back { display: inline-flex; align-items: center; gap: 10px; font: 600 13px/1.35 Montserrat,sans-serif; min-height: 44px; }
@@ -262,7 +262,7 @@ body.journal-body main { padding-top: 0 !important; background: white; }
   .j-header summary span { display: none; }
   .j-wordmark { gap: 10px; }
   .j-wordmark img { width: clamp(92px,28vw,126px); }
-  .j-wordmark span { font-size: 15px; padding-left: 10px; }
+  .j-wordmark span { font-size: 19px; padding-right: 10px; }
   .j-topics a { font-size: 12px; padding-block: 18px 15px; }
   .j-topics { gap: 22px; mask-image: linear-gradient(to right,black 94%,transparent); padding-right: 9%; }
   .j-slide, .j-story, .j-topic-hero { align-items: end; padding: clamp(268px,72vw,370px) 0 100px; min-height: 0; }
