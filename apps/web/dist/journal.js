@@ -71,20 +71,59 @@ if (motion.matches && 'IntersectionObserver' in window) {
 }
 
 const menus = document.querySelectorAll('.j-header details');
+const menuStates = new WeakMap();
+function showMenu(menu, open) {
+  const panel = menu.querySelector('nav, form');
+  const previous = menuStates.get(menu);
+  if ((previous?.open ?? menu.open) === open) return;
+  const wasOpen = menu.open;
+  const current = getComputedStyle(panel);
+  const from = wasOpen ? {opacity: current.opacity, transform: current.transform} :
+    {opacity: 0, transform: 'translateY(-10px) scale(.975)'};
+  previous?.animation?.cancel();
+  menuStates.set(menu, {open});
+  panel.inert = !open;
+  if (open) {
+    for (const other of menus) if (other !== menu) showMenu(other, false);
+    menu.open = true;
+  }
+  if (!motion.matches || !panel.animate) {
+    menu.open = open;
+    if (open) panel.querySelector('input')?.focus();
+    return;
+  }
+  const animation = panel.animate([from, open ? {opacity: 1, transform: 'none'} :
+    {opacity: 0, transform: 'translateY(-6px) scale(.985)'}], {
+    duration: open ? 450 : 260, easing: 'cubic-bezier(.22,1,.36,1)'
+  });
+  const state = {open, animation};
+  menuStates.set(menu, state);
+  if (open && !wasOpen) {
+    [...panel.children].forEach((item, i) => item.animate([
+      {opacity: 0, transform: 'translateY(7px)'}, {opacity: 1, transform: 'none'}
+    ], {duration: 400, delay: 45 + i * 35, fill: 'backwards', easing: 'cubic-bezier(.22,1,.36,1)'}));
+  }
+  animation.onfinish = () => {
+    if (menuStates.get(menu) !== state) return;
+    menu.open = open;
+    state.animation = null;
+    if (open) panel.querySelector('input')?.focus();
+  };
+}
 for (const menu of menus) {
-  menu.addEventListener('toggle', () => {
-    if (!menu.open) return;
-    for (const other of menus) if (other !== menu) other.open = false;
-    menu.querySelector('input')?.focus();
+  const summary = menu.querySelector('summary');
+  summary.addEventListener('click', event => {
+    event.preventDefault();
+    showMenu(menu, !(menuStates.get(menu)?.open ?? menu.open));
   });
   menu.addEventListener('keydown', event => {
     if (event.key === 'Escape') {
-      menu.open = false;
-      menu.querySelector('summary').focus();
+      showMenu(menu, false);
+      summary.focus();
     }
   });
   document.addEventListener('click', event => {
-    if (!menu.contains(event.target)) menu.open = false;
+    if (!menu.contains(event.target)) showMenu(menu, false);
   });
 }
 

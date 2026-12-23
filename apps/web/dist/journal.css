@@ -54,6 +54,7 @@ body.journal-body main { padding-top: 0 !important; background: white; }
   max-height: calc(100dvh - 115px); overflow: auto;
   padding: 16px 22px; border-radius: 22px; color: var(--ink);
   background: white; box-shadow: 0 15px 44px #1d180e38;
+  transform-origin: top left;
 }
 .j-menu nav { left: 0; display: grid; font-size: 14px; }
 .j-menu nav a { display: flex; align-items: center; gap: 14px; padding-block: 11px; }
@@ -67,7 +68,7 @@ body.journal-body main { padding-top: 0 !important; background: white; }
   .j-menu-home .j-button::after { content: ''; position: absolute; inset: -80% auto -80% -55%; width: 28%; background: linear-gradient(90deg,transparent,#ffffffa6,transparent); transform: rotate(24deg); animation: j-menu-shine 6s ease-in-out infinite; pointer-events: none; }
   @keyframes j-menu-shine { 0%,40% { left: -55%; } 75%,100% { left: 135%; } }
 }
-.j-search form { right: 0; display: flex; gap: 14px; }
+.j-search form { transform-origin: top right; right: 0; display: flex; gap: 14px; }
 .j-search input { min-width: 0; flex: 1; }
 .j-search button { width: 44px; border-radius: 50%; background: var(--yellow); flex: none; }
 .j-topics {
