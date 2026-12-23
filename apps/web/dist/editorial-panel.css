@@ -53,3 +53,18 @@
 .article-tags [data-picks] button,.article-tags button:hover{background:#fff3bd;border-color:#ffcd1a}
 .article-control .ed-cover{padding-right:25px}
 .article-tags .article-control .ed-field{line-height:24px}.ed-settings .article-section{padding-bottom:0}
+
+body:has(#ed-dialog.ed-proof[open]){overflow:hidden}
+#ed-dialog.ed-proof[open]{display:flex;flex-direction:column;width:100%;max-width:none;height:100vh;height:100dvh;max-height:none;padding:0;border:0;border-radius:0;background:#eee}
+.ed-proof .ed-dialog-close{display:none}
+.ed-proof-bar{display:flex;align-items:center;flex-wrap:wrap;gap:10px;padding:12px 3vw;background:white;border-bottom:1px solid #ddd}
+#ed-dialog .ed-proof-bar select{width:auto;margin-right:auto;border:none;background:white;color:#444;font:inherit;font-size:13px}
+.ed-proof-bar [data-feedback]{border:none;color:#555}
+.ed-proof .ed-preview-frame{width:100%;flex:1;min-height:0;border:0;background:white}
+[data-proof-status]:not(:empty){padding:12px;text-align:center}
+@media(max-width:760px){
+ .ed-proof-bar{justify-content:space-between;gap:5px}
+ .ed-proof-bar select{display:none}
+ .ed-proof-bar .ed-btn{font-size:12px;padding:8px 10px;min-height:38px}
+ .ed-proof-bar [data-feedback]{order:3;width:100%;min-height:30px;padding:4px}
+}
