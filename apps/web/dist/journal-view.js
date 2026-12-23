@@ -12,16 +12,37 @@ const symbols = {
   clock: '<circle cx="12" cy="12" r="9.5"/><path d="M12 6v6l4 2"/>',
   share: '<path d="M12 15V2m-5 5 5-5 5 5M6 10H4v11h16V10h-2"/>',
   link: '<path d="m9 15 6-6m-4-3 2-2a5 5 0 0 1 7 7l-2 2m-5 5-2 2a5 5 0 0 1-7-7l2-2"/>',
-  star: '<path fill="currentColor" stroke="none" d="M12 0C13 8 16 11 24 12 16 13 13 16 12 24 11 16 8 13 0 12 8 11 11 8 12 0Z"/>'
+  down: '<path d="M12 3v18m-7-7 7 7 7-7"/>',
+  portada: '<path d="M3 5c3-1 6-.6 9 1.4C15 4.4 18 4 21 5v14c-3-1-6-.6-9 1.4C9 18.4 6 18 3 19zM12 6.4v14"/>',
+  meditacion: '<path d="M12 20c-5-5-5-11 0-17 5 6 5 12 0 17ZM8 10Q5 8 2 8q0 12 10 12 10 0 10-12-3 0-6 2"/>',
+  'respiracion-y-cuerpo': '<path d="M2 9h10a3 3 0 1 0-3-3M4 13h15a3 3 0 1 0-3-3M2 17h9a2.5 2.5 0 1 1-2.5 2.5"/>',
+  'bienestar-emocional': '<path d="M12 21 4 13C-2 6 7 0 12 7c5-7 14-1 8 6z"/>',
+  'filosofia-y-autoconocimiento': '<circle cx="12" cy="12" r="10"/><path d="M16 8l-2.5 5.5L8 16l2.5-5.5z"/>',
+  'naturaleza-y-vida-cotidiana': '<path d="M4 21 16 9M7 18C-1 6 13 6 21 3c0 10-2 19-14 15Z"/>',
+  ciencia: '<ellipse cx="12" cy="12" rx="11" ry="4" transform="rotate(45 12 12)"/><ellipse cx="12" cy="12" rx="11" ry="4" transform="rotate(-45 12 12)"/><circle cx="12" cy="12" r=".8"/>'
 };
 const icon = name => `<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">${symbols[name]}</svg>`;
 const readingTime = article => `<span class="j-time">${icon('clock')}${Number(article.readingMinutes) || 1} min de lectura</span>`;
 const scienceBadge = '<span class="j-science-badge">Ciencia del bienestar</span>';
-const wordmark = `<a class="j-wordmark" href="/blog" aria-label="MOKSHA / JOURNAL"><img src="/assets/moksha-imagotipov2.lossless.webp" alt="Moksha" width="1565" height="326"><span>Journal</span></a>`;
+const wordmark = (logo = 'moksha-imagotipov2') => `<a class="j-wordmark" href="/blog" aria-label="MOKSHA / JOURNAL"><img src="/assets/${logo}.lossless.webp" alt="Moksha" width="1565" height="326"><span>Journal</span></a>`;
 
 function visual(article, priority = false) {
-  if (!article.image) return `<div class="j-art" aria-hidden="true">${icon('star')}</div>`;
-  return `<img src="${esc(article.image)}" alt="${esc(article.imageAlt)}" ${priority ? 'fetchpriority="high"' : 'loading="lazy"'}>`;
+  if (!article.image) return '<div class="j-art" aria-hidden="true"></div>';
+  return `<img src="${esc(article.image)}" alt="${esc(article.imageAlt || '')}" ${priority ? 'fetchpriority="high"' : 'loading="lazy"'}>`;
+}
+
+// El énfasis se adapta al título del editor sin guardar formato en sus metadatos.
+function headline(title) {
+  const words = title.trim().split(/\s+/);
+  if (words.length < 3) return esc(title);
+  const sentence = words.findLastIndex(word => /^[¿¡]/.test(word));
+  const split = sentence > 0 ? sentence : -Math.min(4, Math.round(words.length / 3));
+  const tail = words.splice(split);
+  return `${esc(words.join(' '))} <em>${esc(tail.join(' '))}</em>`;
+}
+
+function scene(article, priority) {
+  return `<div class="j-scene">${visual(article, priority)}<div class="j-light" aria-hidden="true"></div></div>`;
 }
 
 function topics(active) {
@@ -30,10 +51,10 @@ function topics(active) {
     .map(topic => ['/blog/temas/' + topic.slug, topic.name]);
   if (items.some(a => a.science)) links.push(['/blog/ciencia','Ciencia']);
   return [['/blog','Portada'], ...links].map(([href,label]) =>
-    `<a href="${href}"${href === active ? ' aria-current="page"' : ''}>${esc(label)}</a>`).join('');
+    `<a href="${href}"${href === active ? ' aria-current="page"' : ''}>${icon(href === '/blog' ? 'portada' : href.split('/').pop())}${esc(label)}</a>`).join('');
 }
 
-function shell(body, active = '') {
+function shell(body, active = '', cover = '') {
   const links = topics(active);
   return `<div class="j-shell">
     <header class="j-header">
@@ -42,7 +63,7 @@ function shell(body, active = '') {
           <summary aria-label="Menú del Journal">${icon('menu')}<span>Menú</span></summary>
           <nav aria-label="Menú del Journal">${links}<a href="/">Volver a Moksha ↗</a></nav>
         </details>
-        ${wordmark}
+        ${wordmark('moksha-blanco')}
         <details class="j-search">
           <summary aria-label="Buscar artículos"><span>Buscar</span>${icon('search')}</summary>
           <form action="/blog#lecturas" role="search">
@@ -51,48 +72,66 @@ function shell(body, active = '') {
           </form>
         </details>
       </div>
-      ${active ? `<nav class="j-topics" id="temas" aria-label="Temas del Journal">${links}</nav>` : ''}</header>
-    <div class="j-width">${body}</div>
-    <footer class="j-footer"><div class="j-width">${wordmark}
+    </header>${cover}${active ? `<nav class="j-topics" id="temas" aria-label="Temas del Journal">${links}</nav>` : ''}
+    ${active ? `<div class="j-width">${body}</div>` : body}
+    <footer class="j-footer"><div class="j-width">${wordmark()}
       <nav aria-label="Enlaces de Moksha"><a href="/">Moksha Universal ↗</a><a href="/metodologia">Metodología</a><a href="/privacidad">Privacidad</a></nav>
     </div></footer>
   </div>`;
 }
 
-function card(article, level = 3, hidden = false) {
-  return `<article ${hidden ? 'hidden' : ''} class="j-card" data-format="${esc(article.format)}" data-keywords="${esc([article.author.name, topicName(article.topic), ...(Array.isArray(article.tags) ? article.tags : [])].join(' '))}">
+function card(article, level = 3, hidden = false, wide = false) {
+  return `<article ${hidden ? 'hidden' : ''} class="j-card${wide ? ' j-wide' : ''}" data-format="${esc(article.format)}" data-keywords="${esc([article.author.name, topicName(article.topic), ...(Array.isArray(article.tags) ? article.tags : [])].join(' '))}">
     <a href="${articleUrl(article)}">
-      <div class="j-picture">${visual(article)}</div>
-      <div class="j-label">${article.science ? scienceBadge : esc(topicName(article.topic))}</div>
-      <h${level}>${esc(article.title)}</h${level}>
-      ${article.summary ? `<p>${esc(article.summary)}</p>` : ''}
-      <div class="j-meta">${esc(article.format)} <span>·</span> ${readingTime(article)}</div>
+      <div class="j-picture">${visual(article)}<span class="j-open">${icon('arrow')}</span></div>
+      <div class="j-card-copy">
+        <div class="j-label">${article.science ? scienceBadge : esc(topicName(article.topic))}</div>
+        <h${level}>${esc(article.title)}</h${level}>
+        ${article.summary ? `<p>${esc(article.summary)}</p>` : ''}
+        <div class="j-meta">${esc(article.format)} <span>·</span> ${readingTime(article)}</div>
+      </div>
     </a>
   </article>`;
 }
 
-function feature(article) {
-  return `<section class="j-top-grid" aria-label="En portada">
-    <a href="${articleUrl(article)}" class="j-picture" tabindex="-1" aria-hidden="true">${visual(article,true)}</a>
-    <div class="j-lead">
-      <div class="j-label">${esc(topicName(article.topic))}</div>
-      <h1><a href="${articleUrl(article)}">${esc(article.title)}</a></h1>
-      ${article.summary ? `<p>${esc(article.summary)}</p>` : ''}
-      <div class="j-actions">
-        <a class="j-button" href="${articleUrl(article)}">Leer artículo ${icon('arrow')}</a>
-        ${readingTime(article)}
-      </div>
+function feature(items) {
+  const slides = items.slice(0,3);
+  return `<section class="j-stage" aria-label="En portada">
+    <div class="j-slides" aria-live="polite">
+      ${slides.map((article,i) => {
+        const level = i ? 'h2' : 'h1';
+        return `<div class="j-slide" ${i ? 'inert aria-hidden="true"' : ''}>
+          ${scene(article,!i)}
+          <div class="j-width j-lead">
+            <div class="j-label">${esc(topicName(article.topic))}</div>
+            <${level}><a href="${articleUrl(article)}">${headline(article.title)}</a></${level}>
+            ${article.summary ? `<p>${esc(article.summary)}</p>` : ''}
+            <div class="j-actions">
+              <a class="j-button" href="${articleUrl(article)}">Leer artículo ${icon('arrow')}</a>
+              ${readingTime(article)}
+            </div>
+          </div>
+        </div>`;
+      }).join('')}
     </div>
+    ${items.length > 1 ? `<div class="j-width j-stage-foot">
+      <a href="#lecturas">${icon('down')} Explorar lecturas</a>
+      <div class="j-switch" hidden>
+        <span class="j-meter" aria-hidden="true">${slides.map((_,i)=>`<i class="${i ? '' : 'current'}"></i>`).join('')}</span>
+        <button type="button" aria-label="Artículo anterior">${icon('arrow')}</button>
+        <button type="button" aria-label="Artículo siguiente">${icon('arrow')}</button>
+      </div>
+    </div>` : ''}
   </section>`;
 }
 
 function journalHome(items) {
   const [lead] = items;
   const formats = [...new Set(items.map(a => a.format))];
-  return shell(`${feature(lead)}
+  return shell(`
     <section class="j-archive" id="lecturas" ${items.length === 1 ? 'hidden' : ''}>
       <div class="j-section-head">
-        <h2>${icon('star')}<span data-journal-heading>Últimas lecturas</span></h2>
+        <h2><span data-journal-heading>Últimas lecturas</span></h2>
         <form data-journal-filters role="search">
           <label>${icon('search')}<input type="search" aria-label="Filtrar lecturas" name="query" placeholder="Buscar lecturas"></label>
           <select aria-label="Filtrar por formato" name="format"><option value="">Todos los formatos</option>
@@ -101,20 +140,24 @@ function journalHome(items) {
         </form>
       </div>
       <p role="status" data-journal-count></p>
-      <div class="j-grid" data-journal-results>${items.map((a,i) => card(a,3,i === 0)).join('')}</div>
+      <div class="j-grid" data-journal-results>${items.map((a,i) => card(a,3,i === 0,i === 4 || items.length === 2)).join('')}</div>
     </section>
     ${lead.demo ? `<aside class="j-sample"><span>Borradores para revisión</span>
       <a href="${articleUrl(lead)}">Empieza aquí</a>
       <a id="perspectivas" href="/blog/ciencia">Para profundizar</a>
-      <span>Suscripción próximamente</span></aside>` : ''}`, '/blog');
+      <span>Suscripción próximamente</span></aside>` : ''}`, '/blog', feature(items));
 }
 
 function journalArchive(items, title, description, path) {
   return shell(`<section class="j-archive">
-    <div class="j-heading"><h1>${esc(title)}</h1><p>${esc(description)}</p></div>
-    ${items.length ? `<div class="j-grid">${items.map(a => card(a,2)).join('')}</div>` : '<p>Aún no hay lecturas publicadas en esta sección.</p>'}
+    ${items.length ? `<div class="j-grid">${items.map(a => card(a,2,false,items.length === 1)).join('')}</div>` : '<p>Aún no hay lecturas publicadas en esta sección.</p>'}
     <a class="j-back" href="/blog">← Volver al Journal</a>
-  </section>`, path);
+  </section>`, path, `<div class="j-stage j-topic-hero">
+    ${scene(items[0] || {},true)}
+    <div class="j-width j-lead"><div class="j-label"><a href="/blog">Moksha Journal</a></div>
+      <h1>${esc(title)}</h1><p>${esc(description)}</p>
+    </div>
+  </div>`);
 }
 
 function outline(article) {
@@ -141,11 +184,11 @@ function indexLinks(sections) {
 function recommendations(article) {
   const others = journalListing().filter(a => a.slug !== article.slug);
   const related = others.sort((a,b) => Number(b.topic === article.topic) - Number(a.topic === article.topic)).slice(0,3);
-  return `<aside class="j-related">
-    ${related.length ? `<h2>Sigue leyendo</h2>${related.map(a => `<a href="${articleUrl(a)}">
-      <div class="j-picture">${visual(a)}</div>
-      <div><span>${esc(topicName(a.topic))}</span><h3>${esc(a.title)}</h3></div></a>`).join('')}` : ''}
-    <a class="j-back" href="/blog">Ver el Journal ${icon('arrow')}</a>
+  return `<aside class="j-width j-related">
+    <div class="j-section-head">${related.length ? '<h2>Sigue leyendo</h2>' : ''}
+      <a class="j-back" href="/blog">Ver el Journal ${icon('arrow')}</a>
+    </div>
+    ${related.length ? `<div class="j-grid">${related.map(a => card(a)).join('')}</div>` : ''}
   </aside>`;
 }
 
@@ -158,17 +201,20 @@ export function journalArticlePage(article) {
     `<h2 id="seccion-${i+1}">${esc(title)}</h2><p>${esc(text)}</p>`).join('');
   return shell(`<div class="j-progress" aria-hidden="true"></div>
     <article class="j-article">
-      <div class="j-heading">
-        <div class="j-label"><a href="/blog/temas/${esc(article.topic)}">${esc(topicName(article.topic))}</a>
-          ${article.science ? `<a href="/blog/ciencia">${scienceBadge}</a>` : ''}</div>
-        <h1>${esc(article.title)}</h1>
-        ${article.summary ? `<p>${esc(article.summary)}</p>` : ''}
-        <div class="j-byline">
-          <span>Por <strong>${esc(author)}</strong></span>
-          ${date && Number.isFinite(+date) && !article.demo ? `<time datetime="${date.toISOString()}">${dateFormat.format(date)}</time>` : ''}${readingTime(article)}
+      <div class="j-stage j-story">
+        ${scene(article,true)}
+        <div class="j-width j-lead">
+          <div class="j-label"><a href="/blog/temas/${esc(article.topic)}">${esc(topicName(article.topic))}</a>
+            ${article.science ? `<a href="/blog/ciencia">${scienceBadge}</a>` : ''}</div>
+          <h1>${headline(article.title)}</h1>
+          ${article.summary ? `<p>${esc(article.summary)}</p>` : ''}
+          <div class="j-byline">
+            <span>Por <strong>${esc(author)}</strong></span>
+            ${date && Number.isFinite(+date) && !article.demo ? `<time datetime="${date.toISOString()}">${dateFormat.format(date)}</time>` : ''}${readingTime(article)}
+          </div>
         </div>
-      </div>
-      <div class="j-reading-layout">
+      </div>${article.image && article.imageCaption ? `<p class="j-width j-caption">${esc(article.imageCaption)}</p>` : ''}
+      <div class="j-width j-reading-layout">
         <aside class="j-sidebar">
           ${indexLinks(headings)}
           <div class="j-share">
@@ -178,16 +224,15 @@ export function journalArticlePage(article) {
           </div>
         </aside>
         <div class="j-reading">
-          ${article.image ? `<figure class="j-cover"><div class="j-picture">${visual(article,true)}</div>
-            ${article.imageCaption ? `<figcaption>${esc(article.imageCaption)}</figcaption>` : ''}</figure>` : ''}${body}
+          ${body}
           ${references.length ? `<section class="j-sources"><h2>Fuentes consultadas</h2><ul>
             ${references.map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.title)} ↗</a></li>`).join('')}
           </ul></section>` : ''}${article.nextStep?.href ? `<a class="j-button" href="${esc(article.nextStep.href)}">${esc(article.nextStep.label)} ${icon('arrow')}</a>` : ''}
           ${article.demo ? '<p class="j-note">Borrador para revisión · Fecha de publicación pendiente</p>' : ''}
         </div>
-        ${recommendations(article)}
       </div>
-    </article>`);
+    </article>
+    ${recommendations(article)}`);
 }
 
 export function journalPage(path) {

@@ -1,3 +1,74 @@
+const header = document.querySelector('.j-header');
+const stage = document.querySelector('.j-stage');
+const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+if (header && stage) {
+  let queued = false;
+  function position() {
+    queued = false;
+    header.classList.toggle('scrolled', window.scrollY > 26);
+    const resting = window.scrollY > stage.offsetHeight;
+    stage.classList.toggle('resting', resting);
+    if (!resting) stage.style.setProperty('--zoom', motion.matches ? 1 + Math.max(0, window.scrollY) * .00015 : 1);
+  }
+  function schedulePosition() {
+    if (!queued) requestAnimationFrame(position);
+    queued = true;
+  }
+  window.addEventListener('scroll',schedulePosition,{passive:true});
+  window.addEventListener('resize',schedulePosition);
+  motion.addEventListener('change',schedulePosition);
+  position();
+}
+
+const controls = document.querySelector('.j-switch');
+if (controls) {
+  const slides = [...stage.querySelectorAll('.j-slide')];
+  const indicators = controls.querySelectorAll('i');
+  let active = 0;
+  function change(direction) {
+    const next = (active + direction + slides.length) % slides.length;
+    slides[active].inert = true;
+    slides[active].setAttribute('aria-hidden','true');
+    indicators[active].classList.remove('current');
+    slides[next].inert = false;
+    slides[next].removeAttribute('aria-hidden');
+    indicators[next].classList.add('current');
+    active = next;
+  }
+  controls.hidden = false;
+  const [previous,next] = controls.querySelectorAll('button');
+  previous.addEventListener('click',()=>change(-1));
+  next.addEventListener('click',()=>change(1));
+  let start;
+  stage.addEventListener('touchstart',e=>{
+    start = e.touches.length === 1 ? e.touches[0] : null;
+  },{passive:true});
+  stage.addEventListener('touchend',e=>{
+    if (!start) return;
+    const dx = e.changedTouches[0].clientX - start.clientX;
+    const dy = e.changedTouches[0].clientY - start.clientY;
+    if (Math.abs(dx) > 55 && Math.abs(dx) > 2 * Math.abs(dy)) change(dx < 0 ? 1 : -1);
+    start = null;
+  },{passive:true});
+}
+
+const activeTopic = document.querySelector('.j-topics [aria-current]');
+if (activeTopic) {
+  const rail = activeTopic.parentElement;
+  rail.scrollLeft = activeTopic.offsetLeft - (rail.clientWidth - activeTopic.offsetWidth) / 2;
+}
+
+if (motion.matches && 'IntersectionObserver' in window) {
+  const reveal = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      reveal.unobserve(entry.target);
+      entry.target.classList.add('entering');
+    }
+  });
+  document.querySelectorAll('.j-card').forEach(card => reveal.observe(card));
+}
+
 const menus = document.querySelectorAll('.j-header details');
 for (const menu of menus) {
   menu.addEventListener('toggle', () => {
@@ -32,6 +103,7 @@ if (form) {
     const query = normalize(form.elements.query.value.trim());
     const format = form.elements.format.value;
     const searching = Boolean(query || format);
+    archive.querySelector('.j-grid').classList.toggle('filtered',searching);
     let visible = 0;
     cards.forEach((card,index) => {
       // La lectura de portada también debe aparecer en las búsquedas.
@@ -75,7 +147,7 @@ if (reading) {
     const end = reading.getBoundingClientRect().bottom + window.scrollY - window.innerHeight;
     const fraction = Math.max(0, Math.min(1, window.scrollY / Math.max(1,end)));
     const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1;
-    const current = atEnd ? sections.length - 1 : sections.findLastIndex(node => node?.getBoundingClientRect().top <= 85);
+    const current = atEnd ? sections.length - 1 : sections.findLastIndex(node => node?.getBoundingClientRect().top <= 110);
     bar.style.transform = 'scaleX(' + fraction + ')';
     links.forEach((link,i) => {
       if (i === Math.max(0,current)) link.setAttribute('aria-current','location');

@@ -24,14 +24,14 @@ const drafts=[
     ]
   },
   {
-    slug:'la-naturaleza-como-lugar-de-atencion',title:'La naturaleza como lugar de atención',summary:'Salir al encuentro del paisaje también puede ser una forma de escuchar.',topic:'naturaleza-y-vida-cotidiana',format:'Ensayo',image:'/assets/metodologia/encuentro.webp',imageAlt:'Encuentro de Moksha en un entorno natural',nextStep:{label:'Conocer nuestra metodología',href:'/metodologia'},sections:[
+    slug:'la-naturaleza-como-lugar-de-atencion',title:'La naturaleza como lugar de atención',summary:'Salir al encuentro del paisaje también puede ser una forma de escuchar.',topic:'naturaleza-y-vida-cotidiana',format:'Ensayo',image:'/assets/about/conoce-moksha-bosque-1200.webp',imageAlt:'Luz del sol entre las ramas del bosque',nextStep:{label:'Conocer nuestra metodología',href:'/metodologia'},sections:[
       ['Un cambio de ritmo','En un espacio natural, los sonidos, la luz y la temperatura nos recuerdan que no todo ocurre al ritmo de una pantalla. La atención puede comenzar por detalles muy pequeños.'],
       ['Estar, sin convertirlo en tarea','No hay una manera correcta de sentir el paisaje. A veces aparece calma; otras veces, cansancio o preguntas. La invitación es notar la experiencia sin imponerle un resultado.'],
       ['Regresar con algo sencillo','Quizá lo que vuelve contigo es una imagen, una conversación o el deseo de hacer una pausa más a menudo.']
     ]
   },
   {
-    slug:'preguntas-que-nos-ayudan-a-conocernos',title:'Las preguntas que nos ayudan a conocernos',summary:'Una reflexión sobre observar lo que vivimos antes de buscar respuestas definitivas.',topic:'filosofia-y-autoconocimiento',format:'Ensayo',image:'/assets/empresas/equipo-yoga.webp',imageAlt:'Personas reunidas en una experiencia de Moksha',nextStep:{label:'Seguir leyendo el Journal',href:'/blog'},sections:[
+    slug:'preguntas-que-nos-ayudan-a-conocernos',title:'Las preguntas que nos ayudan a conocernos',summary:'Una reflexión sobre observar lo que vivimos antes de buscar respuestas definitivas.',topic:'filosofia-y-autoconocimiento',format:'Ensayo',image:'/assets/experiencias/meditacion-grupo-luz-calida.jpg',imageAlt:'Manos en reposo durante una práctica de meditación',nextStep:{label:'Seguir leyendo el Journal',href:'/blog'},sections:[
       ['La pregunta antes de la respuesta','A veces queremos una explicación inmediata para lo que sentimos. Una pregunta bien formulada puede ser más útil que una conclusión apresurada.'],
       ['Mirar el contexto','Lo que hacemos tiene relación con nuestra historia, nuestros vínculos y las condiciones del momento. Conocernos también exige mirar alrededor.'],
       ['Una práctica de curiosidad','Preguntarnos qué necesitamos hoy puede abrir una conversación más honesta con nosotros mismos y con otras personas.']
@@ -47,9 +47,9 @@ const drafts=[
 ];
 
 const existingMeta={
-  'comprender-no-siempre-es-cambiar':{topic:'bienestar-emocional',format:'Ensayo',image:'/assets/experiencias/meditacion-practica-exterior.jpg',imageAlt:'Práctica de Moksha al aire libre',nextStep:{label:'Explorar meditación',href:'/experiencias/meditacion-presencial'}},
-  'meditar-sin-dejar-la-mente-en-blanco':{topic:'meditacion',format:'Guía',image:'/assets/experiencias/meditacion-banner-real.jpg',imageAlt:'Grupo en una práctica de meditación guiada en Moksha',nextStep:{label:'Conocer meditación presencial',href:'/experiencias/meditacion-presencial'}},
-  'escuchar-tambien-es-participar':{topic:'bienestar-emocional',format:'Nota de campo',image:'/assets/empresas/equipo-yoga.webp',imageAlt:'Participantes reunidos en una experiencia de Moksha',nextStep:{label:'Explorar la comunidad',href:'/comunidad'}}
+  'comprender-no-siempre-es-cambiar':{topic:'bienestar-emocional',format:'Ensayo',image:'/assets/experiencias/meditacion-visualizacion-grupo.jpg',imageAlt:'Participantes con las manos sobre el pecho durante una meditación',nextStep:{label:'Explorar meditación',href:'/experiencias/meditacion-presencial'}},
+  'meditar-sin-dejar-la-mente-en-blanco':{topic:'meditacion',format:'Guía',image:'/assets/journal/meditacion-amanecer.webp',imageAlt:'Mujer meditando al amanecer frente a las montañas',nextStep:{label:'Conocer meditación presencial',href:'/experiencias/meditacion-presencial'}},
+  'escuchar-tambien-es-participar':{topic:'bienestar-emocional',format:'Nota de campo',image:'/assets/metodologia/encuentro.webp',imageAlt:'Participantes reunidos en círculo en una experiencia de Moksha',nextStep:{label:'Explorar la comunidad',href:'/comunidad'}}
 };
 
 export const journalArticles=[...existing.map(article=>({...article,...existingMeta[article.slug]})),...drafts.map((article,index)=>({id:`journal-draft-${index+1}`,demo:true,status:'draft',publishedAt:null,updatedAt:null,sourceIds:[],...article}))].map(article=>({author:{name:'Moksha · equipo editorial',kind:'collective'},readingMinutes:Math.max(2,Math.ceil(article.sections.flat().join(' ').split(/\s+/).length/180)),...article}));

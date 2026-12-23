@@ -24,7 +24,7 @@ document.addEventListener('click',event=>{
  if(!target)return;
  event.preventDefault();
  const navigate=()=>{
-  const header=document.querySelector('.site-header');
+  const header=document.querySelector('.site-header, .j-header');
   const fixed=header&&['fixed','sticky'].includes(getComputedStyle(header).position);
   const offset=fixed?header.getBoundingClientRect().height+20:20;
   const top=Math.max(0,target.getBoundingClientRect().top+window.scrollY-offset);

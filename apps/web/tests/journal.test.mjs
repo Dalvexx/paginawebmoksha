@@ -77,3 +77,17 @@ test('Las publicaciones del editor controlan portada, índice, metadatos y sitem
   assert.match(html,/href="\/blog\/otra"/);
   assert.doesNotMatch(html,/href="#seccion-2"/);
 });
+
+test('La portada destaca hasta tres lecturas, conserva un H1 y admite una sola publicación sin controles', t => {
+  t.after(() => setJournalPublished([]));
+  const home = render('/blog').html;
+  assert.equal(home.match(/class="j-slide"/g).length,3);
+  assert.equal(home.match(/inert aria-hidden="true"/g).length,2);
+  assert.equal(home.match(/<h1>/g).length,1);
+  const title = 'Respirar & escuchar <hoy>';
+  setJournalPublished([{slug:'respirar',title,topic:'meditacion'}]);
+  const single = render('/blog').html;
+  assert.doesNotMatch(single,/class="j-switch"|href="#lecturas"|<hoy>/);
+  assert.match(single,/Respirar &amp; escuchar <em>&lt;hoy&gt;<\/em>/);
+  assert.match(render('/blog/respirar').html,/class="j-art"/);
+});
