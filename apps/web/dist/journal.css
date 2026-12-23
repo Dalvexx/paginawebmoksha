@@ -57,7 +57,16 @@ body.journal-body main { padding-top: 0 !important; background: white; }
 }
 .j-menu nav { left: 0; display: grid; font-size: 14px; }
 .j-menu nav a { display: flex; align-items: center; gap: 14px; padding-block: 11px; }
-.j-menu nav a:last-child { margin-top: 10px; padding-top: 17px; border-top: 1px solid var(--line); font-weight: 600; }
+.j-menu nav > a { border-radius: 10px; padding-inline: 8px; }
+.j-menu nav > a:is(:hover,[aria-current]) { background: #f6f4ec; text-decoration: none; }
+.j-menu-home { border-top: 1px solid var(--line); margin-top: 14px; padding-top: 20px; }
+.j-menu-home a.j-button { position: relative; overflow: hidden; display: flex; gap: 12px; padding: 15px 16px; border: 1px solid #e8b700; font-size: 13px; }
+.j-menu-home a.j-button > svg:last-child { margin-left: auto; width: 18px; transform: rotate(-45deg); }
+.j-menu-caption { display: block; text-align: center; font-size: 11px; color: var(--muted); margin-top: 9px; }
+@media(prefers-reduced-motion: no-preference) {
+  .j-menu-home .j-button::after { content: ''; position: absolute; inset: -80% auto -80% -55%; width: 28%; background: linear-gradient(90deg,transparent,#ffffffa6,transparent); transform: rotate(24deg); animation: j-menu-shine 6s ease-in-out infinite; pointer-events: none; }
+  @keyframes j-menu-shine { 0%,40% { left: -55%; } 75%,100% { left: 135%; } }
+}
 .j-search form { right: 0; display: flex; gap: 14px; }
 .j-search input { min-width: 0; flex: 1; }
 .j-search button { width: 44px; border-radius: 50%; background: var(--yellow); flex: none; }

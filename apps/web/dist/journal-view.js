@@ -12,6 +12,7 @@ const symbols = {
   clock: '<circle cx="12" cy="12" r="9.5"/><path d="M12 6v6l4 2"/>',
   share: '<path d="M12 15V2m-5 5 5-5 5 5M6 10H4v11h16V10h-2"/>',
   link: '<path d="m9 15 6-6m-4-3 2-2a5 5 0 0 1 7 7l-2 2m-5 5-2 2a5 5 0 0 1-7-7l2-2"/>',
+  globe: '<circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20M4 6h16M4 18h16"/>',
   down: '<path d="M12 3v18m-7-7 7 7 7-7"/>',
   portada: '<path d="M3 5c3-1 6-.6 9 1.4C15 4.4 18 4 21 5v14c-3-1-6-.6-9 1.4C9 18.4 6 18 3 19zM12 6.4v14"/>',
   meditacion: '<path d="M12 20c-5-5-5-11 0-17 5 6 5 12 0 17ZM8 10Q5 8 2 8q0 12 10 12 10 0 10-12-3 0-6 2"/>',
@@ -61,7 +62,7 @@ function shell(body, active = '', cover = '') {
       <div class="j-width j-masthead">
         <details class="j-menu">
           <summary aria-label="Menú de la Revista Moksha">${icon('menu')}<span>Menú</span></summary>
-          <nav aria-label="Menú de la Revista Moksha">${links}<a href="/">Volver a Moksha ↗</a></nav>
+          <nav aria-label="Menú de la Revista Moksha">${links}<div class="j-menu-home"><a class="j-button" href="/">${icon('globe')}<span>Ir a Moksha Universal</span>${icon('arrow')}</a><span class="j-menu-caption">Sitio web principal</span></div></nav>
         </details>
         ${wordmark('moksha-blanco')}
         <details class="j-search">
