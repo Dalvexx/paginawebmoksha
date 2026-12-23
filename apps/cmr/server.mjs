@@ -100,7 +100,7 @@ const server=http.createServer(async(req,res)=>{
       if(p==='/api/platform/internal/editor/media-access'&&req.method==='GET')return json(res,200,{allowed:privateMedia(real,authDB,s.user,url.searchParams.get('url')||'INVALID'),linked:linkedMedia(real,url.searchParams.get('url')||'INVALID')});
       if(p==='/api/platform/internal/editor/users'&&req.method==='GET'){if(!s.user.grants.includes('site.admin'))fail('Sin permiso.',403);return json(res,200,{data:listPlatformUsers(authDB)});}
       if(p==='/api/platform/internal/editor/profiles'){if(!s.user.grants.some(x=>['site.admin','music.edit','music.publish'].includes(x)))fail('Sin permiso.',403);return json(res,req.method==='POST'?201:200,req.method==='POST'?profileSave(real,authDB,s.user,b):{data:profileList(real,url.searchParams.get('q')||'',false,authDB,s.user)});}
-      const route=p.match(/^\/api\/platform\/internal\/editor\/(blog|music)(?:\/([a-z0-9-]+))?(?:\/(submit|return|publish|unpublish|assign|history|restore))?$/);
+      const route=p.match(/^\/api\/platform\/internal\/editor\/(blog|music)(?:\/([a-z0-9-]+))?(?:\/(submit|return|publish|unpublish|assign|history|restore|delete))?$/);
       if(route){const [,kind,slug,action]=route;if(req.method==='GET'&&action==='history')return json(res,200,editorialHistory(real,authDB,s.user,kind,slug));if(req.method==='GET')return json(res,200,slug?editorialGet(real,authDB,s.user,kind,slug):editorialList(real,authDB,s.user,kind,Object.fromEntries(url.searchParams)));if(req.method==='PUT'&&!action)return json(res,200,editorialSave(real,authDB,s.user,kind,slug,b));if(req.method==='POST'&&action)return json(res,200,editorialAction(real,authDB,s.user,kind,slug,action,b));}
       fail('Ruta de plataforma no encontrada.',404);
     }

@@ -25,6 +25,13 @@ test('editores propios/asignados, conflicto, revisión, aprobación explícita e
  item=editorialAction(db,auth,admin,'blog','una-idea','publish',{revision:item.revision,confirm:true});assert.equal(getContent(db,'blog','una-idea').payload.title,'Cambio pendiente');
  const versions=editorialHistory(db,auth,admin,'blog','una-idea').data;assert.equal(versions.length,2);
  item=editorialAction(db,auth,writer,'blog','una-idea','restore',{revision:item.revision,versionId:versions.at(-1).id});assert.equal(item.payload.title,'Una idea');assert.equal(getContent(db,'blog','una-idea').payload.title,'Cambio pendiente');
+ const revision=item.revision;
+ assert.throws(()=>editorialAction(db,auth,writer,'blog','una-idea','delete',{revision,confirm:true}),e=>e.status===403);
+ assert.throws(()=>editorialAction(db,auth,admin,'blog','una-idea','delete',{revision}),e=>e.status===400);
+ assert.throws(()=>editorialAction(db,auth,admin,'blog','una-idea','delete',{revision:revision-1,confirm:true}),e=>e.status===409);
+ assert.equal(editorialAction(db,auth,admin,'blog','una-idea','delete',{revision,confirm:true}).deleted,true);
+ for(const table of ['content_items','editorial_meta','editorial_assignments','editorial_versions'])assert.equal(db.prepare('SELECT count(*) AS n FROM '+table).get().n,0);
+ assert.throws(()=>editorialGet(db,auth,admin,'blog','una-idea'),e=>e.status===404);
  assert.throws(()=>editorialList(db,auth,writer,'music'),e=>e.status===403);
  const profile=profileSave(db,auth,admin,{name:'Artista de prueba'});assert.equal(profileSave(db,auth,admin,{name:'Artista de prueba'}).id,profile.id);assert.equal(profileList(db,'Artista')[0].count,0);
 });

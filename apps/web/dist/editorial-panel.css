@@ -68,3 +68,5 @@ body:has(#ed-dialog.ed-proof[open]){overflow:hidden}
  .ed-proof-bar .ed-btn{font-size:12px;padding:8px 10px;min-height:38px}
  .ed-proof-bar [data-feedback]{order:3;width:100%;min-height:30px;padding:4px}
 }
+
+.ed-row-actions .ed-delete{color:#a42b28}.ed-delete-actions{display:flex;gap:12px;justify-content:flex-end;flex-wrap:wrap}.ed-btn.ed-danger{background:#a42b28;color:white;border-color:#a42b28}

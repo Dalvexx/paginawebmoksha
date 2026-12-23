@@ -79,6 +79,14 @@ export function editorialAction(db,auth,user,kind,slug,action,body){return trans
  else if(action==='return'){if(!rights.admin)fail('Sin permiso para revisar.',403);if(!String(body.note||'').trim())fail('Escribe una observación.');db.prepare("UPDATE editorial_meta SET review_state='returned',review_note=?,reviewed_by=?,reviewed_at=? WHERE content_id=?").run(body.note,user.id,now(),item.id);}
  else if(action==='publish'){if(!rights.admin||body.confirm!==true)fail('Revisa y confirma explícitamente la publicación.',403);normalize(item.payload,kind,db);if(kind==='music'&&item.payload.lyrics?.anchors.some(a=>a.orphaned))fail('Hay acordes por recolocar.');publishContent(db,auth,kind,slug,true,user);db.prepare('INSERT INTO editorial_versions(content_id,payload,actor_id,created_at) VALUES(?,?,?,?)').run(item.id,JSON.stringify({...item.payload,_editorialAudit:{editedBy:item.updated_by,approvedBy:user.id}}),user.id,now());db.prepare("UPDATE editorial_meta SET review_state='approved',reviewed_by=?,reviewed_at=? WHERE content_id=?").run(user.id,now(),item.id);}
  else if(action==='unpublish'){if(!rights.admin||body.confirm!==true)fail('Confirma retirar la publicación.',403);publishContent(db,auth,kind,slug,false,user);}
+ else if(action==='delete'){
+ if(kind!=='blog'||!rights.admin)fail('Solo los administradores del blog pueden borrar artículos.',403);
+ if(body.confirm!==true)fail('Confirma que deseas borrar el artículo.',400);
+ for(const table of ['editorial_assignments','editorial_versions','editorial_meta'])db.prepare('DELETE FROM '+table+' WHERE content_id=?').run(item.id);
+ db.prepare('DELETE FROM content_items WHERE id=?').run(item.id);
+ audit(db,user,'editorial_delete',kind,slug,'Borró un artículo',{title:item.payload.title});
+ return {deleted:true,slug};
+ }
  else if(action==='restore'){const v=db.prepare('SELECT payload FROM editorial_versions WHERE id=? AND content_id=?').get(Number(body.versionId),item.id);if(!v)fail('Versión no encontrada.',404);return editorialSave(db,auth,user,kind,slug,{revision:item.revision,payload:JSON.parse(v.payload)});}
  else fail('Acción no disponible.',404);
  db.prepare('UPDATE editorial_meta SET revision=revision+1 WHERE content_id=?').run(item.id);audit(db,user,'editorial_'+action,kind,slug,'Actualizó el flujo editorial',{note:body.note||''});return editorialGet(db,auth,user,kind,slug);});}
