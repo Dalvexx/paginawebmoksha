@@ -46,6 +46,8 @@ const server=http.createServer(async(req,res)=>{
     res.setHeader('X-Content-Type-Options','nosniff');
     res.setHeader('X-Robots-Tag',indexed.has(p)?'index, follow':'noindex, nofollow');
     res.setHeader('Referrer-Policy','strict-origin-when-cross-origin');
+    if(p==='/panel/journal'||p.startsWith('/panel/journal/')){res.writeHead(301,{'Location':p.replace('/panel/journal','/panel/revista')+url.search});return res.end();}
+    if(p==='/blog'||p.startsWith('/blog/')){res.writeHead(301,{'Location':'/revista'+p.slice(5)+url.search+url.hash});return res.end();}
     if(p==='/musica-medicina'){res.writeHead(301,{'Location':'/acordes-musica-medicina'});return res.end();}
     if(p==='/musica-medicina/acordes/fuerza-y-voluntad-2'){res.writeHead(301,{'Location':'/musica-medicina/acordes/fuerza-y-voluntad'});return res.end();}
     if(process.env.MOKSHA_WEB_PUBLIC_ORIGIN&&p.startsWith('/api/local/')&&!['/api/local/music-rating','/api/local/music-pdf'].includes(p)&&req.method!=='GET')return apiJson(res,403,{error:'La edición local está deshabilitada en la web pública.'});
@@ -154,7 +156,7 @@ const server=http.createServer(async(req,res)=>{
     const [liveEvents,liveWeekly]=await Promise.all([platform('events'),platform('weekly')]);
     setEvents(liveEvents.status===200?liveEvents.body.data||[]:[]);
     setWeekly(liveWeekly.status===200?weeklyFromCmr(liveWeekly.body.data||[]):[]);
-    if(p==='/blog'||p.startsWith('/blog/')){
+    if(p==='/revista'||p.startsWith('/revista/')){
       const journal=await platform('content/blog');
       setJournalPublished(journal.status===200?journal.body.data||[]:[]);
     }
@@ -163,7 +165,7 @@ const server=http.createServer(async(req,res)=>{
     const heroSettings=dynamic?null:await readHero();
     const page=dynamic||render(p,heroSettings);
     const html=addImageHints(dynamic?.editorial?editorialShell(page):dynamic&&!dynamic.music&&!dynamic.native?platformShell(p,page):shell(page.shellPath||p,page,heroSettings));
-    if(dynamic||p==='/blog'||p.startsWith('/blog/'))res.setHeader('X-Robots-Tag',page.indexable?'index, follow':'noindex, nofollow');
+    if(dynamic||p==='/revista'||p.startsWith('/revista/'))res.setHeader('X-Robots-Tag',page.indexable?'index, follow':'noindex, nofollow');
     const encoding=encodingFor(req);
     res.setHeader('Cache-Control','no-store');
     if(encoding){

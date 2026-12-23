@@ -31,14 +31,14 @@ const drafts=[
     ]
   },
   {
-    slug:'preguntas-que-nos-ayudan-a-conocernos',title:'Las preguntas que nos ayudan a conocernos',summary:'Una reflexión sobre observar lo que vivimos antes de buscar respuestas definitivas.',topic:'filosofia-y-autoconocimiento',format:'Ensayo',image:'/assets/experiencias/meditacion-grupo-luz-calida.jpg',imageAlt:'Manos en reposo durante una práctica de meditación',nextStep:{label:'Seguir leyendo el Journal',href:'/blog'},sections:[
+    slug:'preguntas-que-nos-ayudan-a-conocernos',title:'Las preguntas que nos ayudan a conocernos',summary:'Una reflexión sobre observar lo que vivimos antes de buscar respuestas definitivas.',topic:'filosofia-y-autoconocimiento',format:'Ensayo',image:'/assets/experiencias/meditacion-grupo-luz-calida.jpg',imageAlt:'Manos en reposo durante una práctica de meditación',nextStep:{label:'Seguir leyendo la Revista Moksha',href:'/revista'},sections:[
       ['La pregunta antes de la respuesta','A veces queremos una explicación inmediata para lo que sentimos. Una pregunta bien formulada puede ser más útil que una conclusión apresurada.'],
       ['Mirar el contexto','Lo que hacemos tiene relación con nuestra historia, nuestros vínculos y las condiciones del momento. Conocernos también exige mirar alrededor.'],
       ['Una práctica de curiosidad','Preguntarnos qué necesitamos hoy puede abrir una conversación más honesta con nosotros mismos y con otras personas.']
     ]
   },
   {
-    slug:'leer-la-evidencia-con-cuidado',title:'Leer la evidencia sin convertirla en promesa',summary:'Cómo acercarnos a estudios sobre bienestar con curiosidad y sentido crítico.',topic:'bienestar-emocional',format:'Lectura de evidencia',science:true,image:null,imageAlt:'Ilustración abstracta de círculos y conexiones',nextStep:{label:'Explorar Ciencia del bienestar',href:'/blog/ciencia'},sections:[
+    slug:'leer-la-evidencia-con-cuidado',title:'Leer la evidencia sin convertirla en promesa',summary:'Cómo acercarnos a estudios sobre bienestar con curiosidad y sentido crítico.',topic:'bienestar-emocional',format:'Lectura de evidencia',science:true,image:null,imageAlt:'Ilustración abstracta de círculos y conexiones',nextStep:{label:'Explorar Ciencia del bienestar',href:'/revista/ciencia'},sections:[
       ['Una pregunta concreta','Antes de repetir un resultado, conviene preguntar a quiénes se estudió, qué se comparó y durante cuánto tiempo. Un estudio no describe necesariamente la experiencia de todas las personas.'],
       ['Distinguir posibilidad de garantía','Que una práctica pueda ayudar en cierto contexto no significa que produzca el mismo resultado para cualquier persona. El lenguaje que usamos debe conservar esa diferencia.'],
       ['La experiencia y sus límites','La experiencia de Moksha aporta observaciones y preguntas propias. Cuando hablamos de salud, las situamos junto a fuentes verificables y evitamos presentarlas como pruebas clínicas.']
@@ -71,12 +71,12 @@ function publishedTopic(article) {
 
 export function journalPaths(rows) {
   if (!rows.length) return [];
-  const paths = ['/blog'];
+  const paths = ['/revista'];
   for (const row of rows) {
     const article = row.payload || row;
-    paths.push('/blog/' + row.slug);
-    paths.push('/blog/temas/' + publishedTopic(article));
-    if (article.science) paths.push('/blog/ciencia');
+    paths.push('/revista/' + row.slug);
+    paths.push('/revista/temas/' + publishedTopic(article));
+    if (article.science) paths.push('/revista/ciencia');
   }
   return paths;
 }
@@ -96,7 +96,7 @@ export function setJournalPublished(items){
       sections:Array.isArray(payload.sections) ? payload.sections : [],
       readingMinutes:Number(payload.readingMinutes) || 1,
       format:payload.format || previous.format || 'Artículo',
-      nextStep:payload.nextStep || {label:'Seguir leyendo en el Journal',href:'/blog'}
+      nextStep:payload.nextStep || {label:'Seguir leyendo en la Revista Moksha',href:'/revista'}
     };
     if(index>=0)rows[index]=article;else rows.unshift(article);
   }

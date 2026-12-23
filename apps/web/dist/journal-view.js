@@ -3,7 +3,7 @@ import {journalTopics, journalArticle, journalTopic, journalListing} from './jou
 import {sources} from './data/content.js';
 
 const topicName = slug => journalTopic(slug)?.name || slug;
-const articleUrl = article => '/blog/' + article.slug;
+const articleUrl = article => '/revista/' + article.slug;
 const dateFormat = new Intl.DateTimeFormat('es-CO', {dateStyle:'long', timeZone:'America/Bogota'});
 const symbols = {
   menu: '<path d="M2 5.5h20M2 12h20M2 18.5h15"/>',
@@ -24,7 +24,7 @@ const symbols = {
 const icon = name => `<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">${symbols[name]}</svg>`;
 const readingTime = article => `<span class="j-time">${icon('clock')}${Number(article.readingMinutes) || 1} min de lectura</span>`;
 const scienceBadge = '<span class="j-science-badge">Ciencia del bienestar</span>';
-const wordmark = (logo = 'moksha-imagotipov2') => `<a class="j-wordmark" href="/blog" aria-label="MOKSHA / JOURNAL"><img src="/assets/${logo}.lossless.webp" alt="Moksha" width="1565" height="326"><span>Journal</span></a>`;
+const wordmark = (logo = 'moksha-imagotipov2') => `<a class="j-wordmark" href="/revista" aria-label="REVISTA MOKSHA"><img src="/assets/${logo}.lossless.webp" alt="Moksha" width="1565" height="326"><span>Revista Moksha</span></a>`;
 
 function visual(article, priority = false) {
   if (!article.image) return '<div class="j-art" aria-hidden="true"></div>';
@@ -48,10 +48,10 @@ function scene(article, priority) {
 function topics(active) {
   const items = journalListing();
   const links = journalTopics.filter(topic => items.some(a => a.topic === topic.slug))
-    .map(topic => ['/blog/temas/' + topic.slug, topic.name]);
-  if (items.some(a => a.science)) links.push(['/blog/ciencia','Ciencia']);
-  return [['/blog','Portada'], ...links].map(([href,label]) =>
-    `<a href="${href}"${href === active ? ' aria-current="page"' : ''}>${icon(href === '/blog' ? 'portada' : href.split('/').pop())}${esc(label)}</a>`).join('');
+    .map(topic => ['/revista/temas/' + topic.slug, topic.name]);
+  if (items.some(a => a.science)) links.push(['/revista/ciencia','Ciencia']);
+  return [['/revista','Portada'], ...links].map(([href,label]) =>
+    `<a href="${href}"${href === active ? ' aria-current="page"' : ''}>${icon(href === '/revista' ? 'portada' : href.split('/').pop())}${esc(label)}</a>`).join('');
 }
 
 function shell(body, active = '', cover = '') {
@@ -60,19 +60,19 @@ function shell(body, active = '', cover = '') {
     <header class="j-header">
       <div class="j-width j-masthead">
         <details class="j-menu">
-          <summary aria-label="Menú del Journal">${icon('menu')}<span>Menú</span></summary>
-          <nav aria-label="Menú del Journal">${links}<a href="/">Volver a Moksha ↗</a></nav>
+          <summary aria-label="Menú de la Revista Moksha">${icon('menu')}<span>Menú</span></summary>
+          <nav aria-label="Menú de la Revista Moksha">${links}<a href="/">Volver a Moksha ↗</a></nav>
         </details>
         ${wordmark('moksha-blanco')}
         <details class="j-search">
           <summary aria-label="Buscar artículos"><span>Buscar</span>${icon('search')}</summary>
-          <form action="/blog#lecturas" role="search">
-            <input type="search" name="query" aria-label="Buscar artículos" placeholder="Buscar en el Journal…" required>
+          <form action="/revista#lecturas" role="search">
+            <input type="search" name="query" aria-label="Buscar artículos" placeholder="Buscar en la Revista Moksha…" required>
             <button aria-label="Buscar">${icon('arrow')}</button>
           </form>
         </details>
       </div>
-    </header>${cover}${active ? `<nav class="j-topics" id="temas" aria-label="Temas del Journal">${links}</nav>` : ''}
+    </header>${cover}${active ? `<nav class="j-topics" id="temas" aria-label="Temas de la Revista Moksha">${links}</nav>` : ''}
     ${active ? `<div class="j-width">${body}</div>` : body}
     <footer class="j-footer"><div class="j-width">${wordmark()}
       <nav aria-label="Enlaces de Moksha"><a href="/">Moksha Universal ↗</a><a href="/metodologia">Metodología</a><a href="/privacidad">Privacidad</a></nav>
@@ -144,17 +144,17 @@ function journalHome(items) {
     </section>
     ${lead.demo ? `<aside class="j-sample"><span>Borradores para revisión</span>
       <a href="${articleUrl(lead)}">Empieza aquí</a>
-      <a id="perspectivas" href="/blog/ciencia">Para profundizar</a>
-      <span>Suscripción próximamente</span></aside>` : ''}`, '/blog', feature(items));
+      <a id="perspectivas" href="/revista/ciencia">Para profundizar</a>
+      <span>Suscripción próximamente</span></aside>` : ''}`, '/revista', feature(items));
 }
 
 function journalArchive(items, title, description, path) {
   return shell(`<section class="j-archive">
     ${items.length ? `<div class="j-grid">${items.map(a => card(a,2,false,items.length === 1)).join('')}</div>` : '<p>Aún no hay lecturas publicadas en esta sección.</p>'}
-    <a class="j-back" href="/blog">← Volver al Journal</a>
+    <a class="j-back" href="/revista">← Volver a la Revista Moksha</a>
   </section>`, path, `<div class="j-stage j-topic-hero">
     ${scene(items[0] || {},true)}
-    <div class="j-width j-lead"><div class="j-label"><a href="/blog">Moksha Journal</a></div>
+    <div class="j-width j-lead"><div class="j-label"><a href="/revista">Revista Moksha</a></div>
       <h1>${esc(title)}</h1><p>${esc(description)}</p>
     </div>
   </div>`);
@@ -186,7 +186,7 @@ function recommendations(article) {
   const related = others.sort((a,b) => Number(b.topic === article.topic) - Number(a.topic === article.topic)).slice(0,3);
   return `<aside class="j-width j-related">
     <div class="j-section-head">${related.length ? '<h2>Sigue leyendo</h2>' : ''}
-      <a class="j-back" href="/blog">Ver el Journal ${icon('arrow')}</a>
+      <a class="j-back" href="/revista">Ver la Revista Moksha ${icon('arrow')}</a>
     </div>
     ${related.length ? `<div class="j-grid">${related.map(a => card(a)).join('')}</div>` : ''}
   </aside>`;
@@ -204,8 +204,8 @@ export function journalArticlePage(article) {
       <div class="j-stage j-story">
         ${scene(article,true)}
         <div class="j-width j-lead">
-          <div class="j-label"><a href="/blog/temas/${esc(article.topic)}">${esc(topicName(article.topic))}</a>
-            ${article.science ? `<a href="/blog/ciencia">${scienceBadge}</a>` : ''}</div>
+          <div class="j-label"><a href="/revista/temas/${esc(article.topic)}">${esc(topicName(article.topic))}</a>
+            ${article.science ? `<a href="/revista/ciencia">${scienceBadge}</a>` : ''}</div>
           <h1>${headline(article.title)}</h1>
           ${article.summary ? `<p>${esc(article.summary)}</p>` : ''}
           <div class="j-byline">
@@ -238,24 +238,24 @@ export function journalArticlePage(article) {
 export function journalPage(path) {
   const items = journalListing();
   const published = !items[0].demo;
-  if (path === '/blog') return {
-    title:'Blog de meditación y bienestar emocional | Moksha Journal',
+  if (path === '/revista') return {
+    title:'Revista de meditación y bienestar emocional | Revista Moksha',
     description:'Guías y reflexiones de Moksha sobre meditación, respiración consciente, bienestar emocional, filosofía y naturaleza.',
     html:journalHome(items), status:200, indexable:published, cover:items[0].image
   };
-  const topic = journalTopic(path.match(/^\/blog\/temas\/([^/]+)$/)?.[1]);
-  const science = path === '/blog/ciencia';
+  const topic = journalTopic(path.match(/^\/revista\/temas\/([^/]+)$/)?.[1]);
+  const science = path === '/revista/ciencia';
   if (topic || science) {
     const articles = items.filter(a => science ? a.science : a.topic === topic.slug);
     const title = science ? 'Ciencia del bienestar' : topic.name;
     const description = science ? 'Una lectura cuidadosa de estudios, preguntas y límites de lo que sabemos.' : topic.description;
-    return {title:title+' | Moksha Journal', description, html:journalArchive(articles,title,description,path),
+    return {title:title+' | Revista Moksha', description, html:journalArchive(articles,title,description,path),
       status:200, indexable:published && articles.length > 0, cover:articles[0]?.image};
   }
-  const article = journalArticle(path.match(/^\/blog\/([^/]+)$/)?.[1]);
+  const article = journalArticle(path.match(/^\/revista\/([^/]+)$/)?.[1]);
   if (!article) return null;
   return {
-    title:String(article.seoTitle || '').trim() || article.title + ' | Moksha Journal',
+    title:String(article.seoTitle || '').trim() || article.title + ' | Revista Moksha',
     description:String(article.seoDescription || '').trim() || article.summary || documentText(article.document).trim().slice(0,160),
     html:journalArticlePage(article), status:200, indexable:!article.demo, article, cover:article.image
   };
