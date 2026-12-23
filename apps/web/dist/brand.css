@@ -178,3 +178,13 @@ html{scroll-behavior:smooth;scroll-padding-top:100px}
 .footer-socials a svg{flex:none}
 .footer-socials a span{font-size:12px}
 @media(max-width:600px){.footer-socials a{width:44px;padding:0}.footer-socials a span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
+
+/* Aparición y cierre del menú general. */
+.site-menu { transform-origin: left top; }
+.site-menu.is-closing { pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .site-menu[open]::backdrop { animation: moksha-menu-backdrop-in .45s ease both; }
+  .site-menu.is-closing::backdrop { animation: moksha-menu-backdrop-out .26s ease both; }
+  @keyframes moksha-menu-backdrop-in { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes moksha-menu-backdrop-out { from { opacity: 1; } to { opacity: 0; } }
+}
