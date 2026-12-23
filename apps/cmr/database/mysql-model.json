@@ -1574,7 +1574,8 @@
         "csrf",
         "created_at",
         "last_seen",
-        "expires_at"
+        "expires_at",
+        "remembered"
       ],
       "primary": [
         "token_hash"

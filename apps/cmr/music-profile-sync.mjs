@@ -1,7 +1,7 @@
 // Resolve profile snapshots at read time; never change the published document
 // or a pending revision just because a profile's name or links were updated.
 export function musicProfileResolver(db) {
-  if (!db.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name='music_profiles'").get()) return value => value;
+  if (!db.prepare('PRAGMA table_info(music_profiles)').all().length) return value => value;
   const profiles = db.prepare('SELECT id,slug,name,spotify,youtube FROM music_profiles').all();
   const ids = new Map(profiles.map(p => [p.id,p]));
   const slugs = new Map(profiles.map(p => [p.slug,p]));

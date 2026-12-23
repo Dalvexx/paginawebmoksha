@@ -18,6 +18,7 @@ import {GoogleCalendar} from './google-calendar.mjs';
 import {publicExperience,previewHTML} from './public-preview.mjs';
 import {timingSafeEqual} from 'node:crypto';
 import {botClient,botReservation,initPlatform,seedPlatformContent,hasCrmAccess,listPlatformUsers,createEditor,setGrants,loginSite,siteSession,updateSiteAccount,logoutSite,listPublicEvents,listPublicWeekly,publicEvent,setPublication,submitRequest,listRequests,decideRequest,listContent,getContent,saveContent,publishContent} from './platform.mjs';
+import {saveAccess,describeAccess,crmUser,checkSection,checkRoute,visibleState,verifySongs} from './permissions.mjs';
 const root=dirname(fileURLToPath(import.meta.url)),dataDir=process.env.MOKSHA_DATA_DIR||join(root,'..','..','.local-data','cmr');
 mkdirSync(dataDir,{recursive:true});
 const realPath=join(dataDir,'moksha.sqlite');
@@ -83,8 +84,15 @@ const server=http.createServer(async(req,res)=>{
       if(p==='/api/platform/internal/bot/client'&&req.method==='GET')return json(res,200,{client:botClient(real,url.searchParams.get('phone')||'')});
       if(/^\/api\/platform\/internal\/bot\/events\/\d+\/reservations$/.test(p)&&req.method==='POST')return json(res,201,botReservation(real,p.split('/')[6],b));
       if(/^\/api\/platform\/internal\/events\/\d+\/requests$/.test(p)&&req.method==='POST')return json(res,201,submitRequest(real,p.split('/')[5],b,String(b.address||req.socket.remoteAddress||'local'),platformKey));
-      if(/^\/api\/platform\/internal\/content\/(blog|music)$/.test(p)&&req.method==='GET')return json(res,200,{data:listContent(real,p.split('/')[5])});
-      if(/^\/api\/platform\/internal\/content\/(blog|music)\/[a-z0-9-]+$/.test(p)&&req.method==='GET')return json(res,200,getContent(real,p.split('/')[5],p.split('/')[6]));
+      if(/^\/api\/platform\/internal\/content\/(blog|music)$/.test(p)&&req.method==='GET'){
+        const kind=p.split('/')[5],rows=listContent(real,kind);
+        return json(res,200,{data:kind==='music'?verifySongs(real,authDB,rows):rows});
+      }
+      if(/^\/api\/platform\/internal\/content\/(blog|music)\/[a-z0-9-]+$/.test(p)&&req.method==='GET'){
+        const kind=p.split('/')[5],item=getContent(real,kind,p.split('/')[6]);
+        if(kind==='music')verifySongs(real,authDB,[item]);
+        return json(res,200,item);
+      }
       if(p==='/api/platform/internal/media-public'&&req.method==='GET')return json(res,200,{allowed:publicMedia(real,url.searchParams.get('url')||'INVALID')});
       const s=siteSession(authDB,req.headers['x-moksha-site-session']);if(!s)fail('Ingresa al panel editorial.',401);
       if(['POST','PUT'].includes(req.method)&&req.headers['x-moksha-site-csrf']!==s.csrf)fail('La sesión no permite esta solicitud.',403);
@@ -98,6 +106,7 @@ const server=http.createServer(async(req,res)=>{
     }
     auth=session(authDB,req);
     if(auth&&!hasCrmAccess(authDB,auth.user))auth=null;
+    if(auth)auth.user=crmUser(authDB,auth.user);
     if(p==='/api/auth/me'&&req.method==='GET')return json(res,200,{user:auth?.user||null,csrf:auth?.csrf||null,needsSetup:needsSetup(authDB)});
     if(p==='/api/auth/setup'&&req.method==='POST'){
       if(process.env.MOKSHA_SETUP_DISABLED==='1')fail('El administrador inicial se crea desde la consola de instalación.',403);
@@ -106,7 +115,7 @@ const server=http.createServer(async(req,res)=>{
     }
     if(p==='/api/auth/login'&&req.method==='POST'){
       if(req.headers['x-moksha-request']!=='local')fail('Solicitud no autorizada.',403);
-      const result=await login(authDB,await body(req),req.socket.remoteAddress||'local');if(!hasCrmAccess(authDB,result.user)){const s=session(authDB,{headers:{cookie:'moksha_session='+result.token}});if(s)logout(authDB,s);fail('Esta cuenta solo tiene acceso al editor de la web.',403);}res.setHeader('Set-Cookie',cookie(result.token));return json(res,200,{user:result.user,csrf:result.csrf});
+      const result=await login(authDB,await body(req),req.socket.remoteAddress||'local');if(!hasCrmAccess(authDB,result.user)){const s=session(authDB,{headers:{cookie:'moksha_session='+result.token}});if(s)logout(authDB,s);fail('Esta cuenta solo tiene acceso al editor de la web.',403);}res.setHeader('Set-Cookie',cookie(result.token));return json(res,200,{user:crmUser(authDB,result.user),csrf:result.csrf});
     }
     if(p==='/api/google/callback'&&req.method==='GET'){
       const ticket=google.capture(url.searchParams);
@@ -119,6 +128,7 @@ const server=http.createServer(async(req,res)=>{
         if(req.headers['x-moksha-request']!=='local')fail('Solicitud no autorizada.',403);checkCsrf(auth,req);
       }
     }
+    if(auth)checkRoute(auth.user,p,req.method,real);
     if(p.startsWith('/api/google/')){
       requireAdmin(auth.user);
       if(p==='/api/google/status'&&req.method==='GET')return json(res,200,google.status());
@@ -134,9 +144,13 @@ const server=http.createServer(async(req,res)=>{
       fail('Ruta de Google no encontrada.',404);
     }
     if(p==='/api/auth/logout'&&req.method==='POST'){logout(authDB,auth);res.setHeader('Set-Cookie',cookie('',true));return json(res,200,{ok:true});}
-    if(p==='/api/users'&&req.method==='GET'){requireAdmin(auth.user);return json(res,200,{users:listUsers(authDB)});}
-    if(p==='/api/users'&&req.method==='POST'){requireAdmin(auth.user);return json(res,201,{user:await createUser(authDB,await body(req),auth.user)});}
-    if(/^\/api\/users\/\d+$/.test(p)&&req.method==='PUT'){requireAdmin(auth.user);return json(res,200,{user:await editUser(authDB,p.split('/')[3],await body(req),auth.user)});}
+    if(p==='/api/users'&&req.method==='GET'){
+      if(auth.user.permissions?.includes('users'))return json(res,200,{users:listUsers(authDB).map(({id,name,role,active})=>({id,name,role,active}))});
+      requireAdmin(auth.user);return json(res,200,{users:listUsers(authDB).map(user=>describeAccess(authDB,user)),profiles:real.prepare('SELECT id,name FROM music_profiles ORDER BY name').all()});}
+    if(p==='/api/users'&&req.method==='POST'){requireAdmin(auth.user);const b=await body(req);
+      return json(res,201,{user:await createUser(authDB,b,auth.user,false,false,u=>saveAccess(authDB,real,auth.user,u,b.access))});}
+    if(/^\/api\/users\/\d+$/.test(p)&&req.method==='PUT'){requireAdmin(auth.user);const b=await body(req);
+      return json(res,200,{user:await editUser(authDB,p.split('/')[3],b,auth.user,u=>saveAccess(authDB,real,auth.user,u,b.access))});}
     if(p==='/api/platform/accounts'&&req.method==='GET'){requireAdmin(auth.user);return json(res,200,{users:listPlatformUsers(authDB)});}
     if(p==='/api/platform/accounts'&&req.method==='POST'){requireAdmin(auth.user);return json(res,201,{user:await createEditor(authDB,await body(req),auth.user)});}
     if(/^\/api\/platform\/accounts\/\d+\/grants$/.test(p)&&req.method==='PUT'){requireAdmin(auth.user);return json(res,200,{grants:setGrants(authDB,p.split('/')[4],(await body(req)).grants,auth.user)});}
@@ -147,14 +161,19 @@ const server=http.createServer(async(req,res)=>{
     if(p==='/api/activity'&&req.method==='GET')return json(res,200,history(auth.user,url));
     if(p==='/api/activity/view'&&req.method==='POST'){
       const b=await body(req);if(!pageLabels[b.page])fail('Página no válida.');
-      if(b.page==='users')requireAdmin(auth.user);
+      if(b.page==='users'&&!auth.user.permissions?.includes('users'))requireAdmin(auth.user);
+      if(b.page==='event')checkSection(auth.user,'calendar','events');
+      else checkSection(auth.user,({client:'clients',facilitator:'events'})[b.page]||b.page);
       let summary='Consultó '+pageLabels[b.page],entityId='';
       if(['event','client','facilitator'].includes(b.page)){const table=b.page==='event'?'events':b.page==='facilitator'?'facilitators':'clients',row=db.prepare(`SELECT * FROM ${table} WHERE id=?`).get(Number(b.id));if(!row)fail('El registro no existe.',404);entityId=row.id;summary=`Consultó ${b.page==='event'?'el evento':'el perfil de'} ${row.title||row.name}`;}
       audit(db,auth.user,'view',b.page,entityId,summary,{mode});return json(res,200,{ok:true});
     }
-    if(/^\/api\/clients\/\d+\/history$/.test(p)&&req.method==='GET')return json(res,200,clientHistory(db,Number(p.split('/')[3])));
+    if(/^\/api\/clients\/\d+\/history$/.test(p)&&req.method==='GET'){
+      const history=clientHistory(db,Number(p.split('/')[3]));
+      return json(res,200,auth.user.permissions&&!auth.user.permissions.includes('accounting')?history.filter(item=>['client','attendance'].includes(item.entity)):history);
+    }
     if(p==='/api/medita-waitlist'&&req.method==='GET')return json(res,200,listMeditaWaitlist(real,Object.fromEntries(url.searchParams)));
-    if(p==='/api/state'&&req.method==='GET'){generateSessions(db,new Date(),url.searchParams.get('through')||'');reconcileTickets(db);maintainClosures(db,new Date(),mode);maintainStatements(db);if(db===real)google.kick();const current=getState(db);current.events=current.events.filter(e=>!current.settings['removedEvent:'+e.id]);return json(res,200,{...current,monthly_statements:statementList(db),mode});}
+    if(p==='/api/state'&&req.method==='GET'){generateSessions(db,new Date(),url.searchParams.get('through')||'');reconcileTickets(db);maintainClosures(db,new Date(),mode);maintainStatements(db);if(db===real)google.kick();const current=getState(db);current.events=current.events.filter(e=>!current.settings['removedEvent:'+e.id]);return json(res,200,visibleState({...current,monthly_statements:statementList(db),mode},auth.user));}
     if(p==='/api/accounting/report'&&req.method==='GET'){maintainStatements(db);return json(res,200,{...accountingReport(db,Object.fromEntries(url.searchParams)),statements:statementList(db)});}
     if(p==='/api/accounting/movements.csv'&&req.method==='GET'){const report=accountingReport(db,Object.fromEntries(url.searchParams));audit(db,auth.user,'export_accounting','accounting','',`Exportó movimientos de ${report.start||'todos los periodos'}`,{mode,filters:report.filters});res.writeHead(200,{'Content-Type':'text/csv; charset=utf-8','Content-Disposition':'attachment; filename="Moksha-movimientos.csv"'});return res.end('\uFEFF'+[['Fecha','Descripción','Encuentro','Medio','Responsable','Digitado por','Entrada COP','Salida COP','Saldo COP','Categoría','Referencia'],...report.rows.map(e=>[e.date,e.description,e.event,e.method,e.responsible,e.actor,Math.max(0,e.amount),Math.max(0,-e.amount),e.balance,e.category,e.reference])].map(r=>r.map(csvCell).join(';')).join('\r\n'));}
     if(/^\/api\/accounting\/statements\/\d+$/.test(p)&&req.method==='GET'){const statement=db.prepare('SELECT * FROM monthly_statements WHERE id=?').get(Number(p.split('/')[4]));if(!statement)fail('Extracto no encontrado.',404);audit(db,auth.user,'view_statement','statement',statement.id,'Consultó el extracto '+statement.month+' · v'+statement.version,{mode});return json(res,200,{...statement,snapshot:JSON.parse(statement.snapshot_json)});}

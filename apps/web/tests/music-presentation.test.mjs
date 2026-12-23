@@ -38,3 +38,12 @@ test('el catálogo conserva enlaces de perfiles y serializa los créditos de la 
     assert.doesNotMatch(home,/<iframe/);assert.match(home,/class="moksha-pill"[^>]*data-music-more/);
   }finally{setMusicPublished(original);}
 });
+
+test('la ficha distingue una canción subida por su autor de un crédito normal',()=>{
+  const song={slug:'luz',artist:'Artista',artistSlug:'artista',title:'Luz',chart:'Canto',chords:[]};
+  const render=()=>enrichMusicSong(musicSongPage(song),song);
+  assert.doesNotMatch(render(),/Autor verificado/);
+  song.verifiedAuthor={name:'Sol & Luna'};
+  assert.match(render(),/aria-label="Autor verificado"/);
+  assert.match(render(),/Subida por su autor · Sol &amp; Luna/);
+});

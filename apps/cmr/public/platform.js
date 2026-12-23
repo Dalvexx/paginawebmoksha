@@ -2,7 +2,7 @@ const $=(selector,root=document)=>root.querySelector(selector);
 const esc=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 const grantLabels={'site.admin':'Administración web','blog.edit':'Edición de blog','blog.publish':'Publicación de blog','music.edit':'Edición de música','music.publish':'Publicación de música'};
 const grantDescriptions={'site.admin':'Gestiona todos los espacios editoriales.','blog.edit':'Prepara y revisa artículos.','blog.publish':'Aprueba y publica artículos.','music.edit':'Prepara fichas del cancionero.','music.publish':'Aprueba y publica canciones.'};
-let csrf='',isAdmin=false,users=[],dialogUser=null;
+let csrf='',canPublish=false,canViewEvents=true,canApprove=true,canReject=true,isAdmin=false,users=[],dialogUser=null;
 const status=$('#platform-status'),dialog=$('#platform-dialog');
 if(['127.0.0.1','localhost'].includes(location.hostname))document.querySelectorAll('.platform-site-link').forEach(link=>link.href='http://'+location.hostname+':4174/');
 
@@ -29,9 +29,13 @@ async function refresh(){
   $('#requests-badge').textContent=requests.data.length+' '+(requests.data.length===1?'pendiente':'pendientes');
   $('#platform-events .platform-rows').innerHTML=(weekly.length?`<div class="platform-row"><div class="platform-row-main"><div class="platform-row-title">${weekly.length} programaciones semanales sincronizadas</div><p class="platform-row-meta">Sus fechas y precios se actualizan desde Programaciones. Pausar una programación retira sus fechas de la web.</p></div><a class="btn small" href="/#events">Gestionar clases ↗</a></div>`:'')+(events.length?events.map(event=>{
     const live=publishedIds.has(Number(event.id));
-    return `<div class="platform-row"><div class="platform-row-main"><div class="platform-row-title">${esc(event.title)}</div><p class="platform-row-meta">${esc(dateLabel(event.start_time))} · ${esc(event.location||'Lugar por definir')}</p></div><div class="platform-row-actions"><span class="badge ${live?'green':''}">${live?'Publicado':'Sin publicar'}</span>${isAdmin?`<button class="btn small ${live?'':'primary'}" type="button" data-event="${event.id}" data-action="${live?'unpublish':'publish'}">${live?'Retirar':'Publicar'}</button>`:''}</div></div>`;
+    return `<div class="platform-row"><div class="platform-row-main"><div class="platform-row-title">${esc(event.title)}</div><p class="platform-row-meta">${esc(dateLabel(event.start_time))} · ${esc(event.location||'Lugar por definir')}</p></div><div class="platform-row-actions"><span class="badge ${live?'green':''}">${live?'Publicado':'Sin publicar'}</span>${canPublish?`<button class="btn small ${live?'':'primary'}" type="button" data-event="${event.id}" data-action="${live?'unpublish':'publish'}">${live?'Retirar':'Publicar'}</button>`:''}</div></div>`;
   }).join(''):empty('Todavía no hay encuentros en la base real.','Crea una programación en el CMR y vuelve aquí para publicarla.','<a class="btn small" href="/#events">Ir a programaciones ↗</a>'));
   $('#platform-requests .platform-rows').innerHTML=requests.data.length?requests.data.map(request=>`<div class="platform-row"><div class="platform-row-main"><div class="platform-row-title">${esc(request.name)} · ${esc(request.event_title)}${request.client_id?' <span class="platform-tag">Cliente existente</span>':''}${request.source==='whatsapp'?' <span class="platform-tag">WhatsApp</span>':''}</div><p class="platform-row-meta">${esc(request.phone||request.email||'Sin contacto')} · ${esc(dateLabel(request.created_at))}</p></div><div class="platform-row-actions"><button class="btn primary small" type="button" data-request="${request.id}" data-action="approve">Confirmar</button><button class="btn small" type="button" data-request="${request.id}" data-action="reject">Rechazar</button></div></div>`).join(''):empty('Todo al día.','Las solicitudes hechas desde la web aparecerán aquí para revisión.');
+  if(!canViewEvents)document.querySelectorAll('#platform-events a[href="/#events"]').forEach(el=>el.remove());
+  if(!canApprove)document.querySelectorAll('[data-action="approve"]').forEach(el=>el.remove());
+  if(!canReject)document.querySelectorAll('[data-action="reject"]').forEach(el=>el.remove());
+
 }
 
 async function refreshAccounts(){
@@ -95,11 +99,22 @@ $('#platform-account-form').addEventListener('submit',async event=>{
 api('auth/me').then(async data=>{
   if(!data.user){notice('Ingresa primero en el CMR para gestionar la web.','error');return;}
   csrf=data.csrf;isAdmin=data.user.role==='admin';
+  const grants=data.user.permissions;
+  if(grants&&!grants.includes('platform')){location.replace('/');return;}
+  canPublish=isAdmin||grants?.includes('publish');
+  if(grants){
+    canViewEvents=grants.includes('events');
+    canReject=grants.includes('edit');
+    canApprove=canReject&&['clients','profileCreate','events'].every(k=>grants.includes(k));
+    document.querySelectorAll('a[href^="/#"]').forEach(link=>{
+      if(!grants.includes(link.hash.slice(1))&&!link.classList.contains('brand'))link.hidden=true;
+    });
+  }
   $('#platform-user-name').textContent=data.user.name;
   $('#platform-user-role').textContent=isAdmin?'Administrador':'Operador';
   $('#platform-activity-label').textContent=isAdmin?'Historial de actividad':'Mi actividad';
   $('#platform-user-avatar').textContent=initials(data.user.name);
-  $('.platform-admin-link').hidden=!isAdmin;
+  $('.platform-admin-link').hidden=!isAdmin&&!grants?.includes('users');
   $('#platform-accounts').hidden=!isAdmin;
   await refresh();
   if(isAdmin)await refreshAccounts();

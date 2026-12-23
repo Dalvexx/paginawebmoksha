@@ -57,6 +57,38 @@ test('acceso, permisos, sesiones y trazabilidad en el servidor real',async t=>{
   assert.equal((await req('enrollments/'+enId+'/remove','POST',{reason:'No asistirá'},admin)).status,200);
   const financialHistory=(await req('activity','GET',null,admin)).body.items;
   const correction=financialHistory.find(h=>h.action==='edit_payment');assert.equal(JSON.parse(correction.details).before.amount,40000);assert.equal(JSON.parse(correction.details).after.amount,30000);assert.ok(financialHistory.some(h=>h.action==='move_enrollment'));assert.ok(financialHistory.some(h=>h.action==='remove_enrollment'));
+  const restricted={name:'Consulta',username:'consulta',role:'operator',password:randomBytes(16).toString('hex'),
+    access:{crm:true,permissions:['reminders'],grants:['blog.edit']}};
+  const created=await req('users','POST',restricted,admin);
+  assert.equal(created.status,201);
+  const logged=await req('auth/login','POST',{username:restricted.username,password:restricted.password});
+  const reader={cookie:logged.cookie,csrf:logged.body.csrf};
+  assert.deepEqual(logged.body.user.permissions,['reminders']);
+  const filtered=(await req('state','GET',null,reader)).body;
+  assert.deepEqual(filtered.payments,[]);
+  assert.deepEqual(filtered.events,[]);
+  assert.ok(filtered.clients.every(c=>!('phone' in c)));
+  for(const path of ['users','accounting/report','accounting.csv','medita-waitlist','platform/requests','activity','backup'])
+    assert.equal((await req(path,'GET',null,reader)).status,403,path);
+  assert.equal((await req('reminders','POST',{},reader)).status,403);
+  assert.equal((await req('clients','POST',{name:'Sin permiso'},reader)).status,403);
+  const limited={...restricted,password:'',active:true,access:{crm:true,permissions:['clients','profileCreate','users','platform','publish'],grants:[]}};
+  assert.equal((await req('users/'+created.body.user.id,'PUT',limited,admin)).status,200);
+  assert.equal((await req('state','GET',null,reader)).status,401);
+  const renewed=await req('auth/login','POST',{username:restricted.username,password:restricted.password});
+  const publisher={cookie:renewed.cookie,csrf:renewed.body.csrf};
+  const directory=await req('users','GET',null,publisher);
+  assert.equal(directory.status,200);
+  assert.ok(directory.body.users.every(u=>!('grants' in u)&&!('username' in u)));
+  assert.equal((await req('users','POST',restricted,publisher)).status,403);
+  const added=await req('clients','POST',{name:'Perfil permitido'},publisher);
+  assert.equal(added.status,200);
+  assert.equal((await req('clients/'+added.body.id,'PUT',{name:'Cambio no permitido'},publisher)).status,403);
+  assert.equal((await req('platform/events/'+destination.body.id+'/publish','POST',{},publisher)).status,200);
+  const update={...restricted,active:true,password:'',access:{crm:false,permissions:[],grants:['blog.publish']}};
+  assert.equal((await req('users/'+created.body.user.id,'PUT',update,admin)).status,200);
+  assert.equal((await req('state','GET',null,publisher)).status,401);
+  assert.equal((await req('auth/login','POST',{username:restricted.username,password:restricted.password})).status,403);
   const operatorPassword=randomBytes(18).toString('base64url');
   const operatorCreated=await req('users','POST',{name:'Operador de prueba',username:'operator-test',password:operatorPassword,role:'operator'},admin);assert.equal(operatorCreated.status,201);
   const operatorLogin=await req('auth/login','POST',{username:'operator-test',password:operatorPassword});const operator={cookie:operatorLogin.cookie,csrf:operatorLogin.body.csrf};

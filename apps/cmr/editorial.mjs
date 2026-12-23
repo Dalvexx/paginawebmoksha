@@ -42,7 +42,7 @@ export function editorialList(db,auth,user,kind,query={}){const rights=access(au
  const total=rows.length,page=Math.max(1,Math.min(Math.ceil(total/20)||1,Number(query.page)||1));return {data:rows.slice((page-1)*20,page*20),meta:{total,page,pages:Math.ceil(total/20)||1,counts},rights};
 }
 export function editorialGet(db,auth,user,kind,slug){const row=db.prepare('SELECT * FROM content_items WHERE kind=? AND slug=?').get(kind,slug);if(!row)fail('Contenido no encontrado.',404);permitted(db,auth,user,kind,row);return shape(db,row);}
-function normalize(payload,kind,db){if(!payload||typeof payload.title!=='string'||!payload.title.trim()||payload.title.length>400)fail('Completa el título.');const p=structuredClone(payload);delete p._editorialAudit;
+function normalize(payload,kind,db){if(!payload||typeof payload.title!=='string'||!payload.title.trim()||payload.title.length>400)fail('Completa el título.');const p=structuredClone(payload);delete p._editorialAudit;delete p.verifiedAuthor;
  if(p.image&&!mediaPath(p.image))fail('Imagen no válida.');
  if(p.nextStep&&!safeLink(p.nextStep.href))fail('Enlace del siguiente paso no válido.');
  if(p.version?.url&&!/^https:\/\/(?:www\.)?(youtube\.com|youtu\.be|open\.spotify\.com)\//.test(p.version.url))fail('Versión musical no válida.');

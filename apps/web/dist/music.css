@@ -131,3 +131,5 @@
  .music-home-lead>.music-banner-image{height:210px;object-position:70% center}
  .music-home-lead::after{background:linear-gradient(180deg,transparent 0,rgba(32,32,32,.08) 115px,#202020 210px)}
 }
+
+.music-author-check{display:flex;align-items:center;gap:7px;margin:10px 0;font-size:14px;font-weight:600;line-height:1.5}.music-author-check svg{flex:none}

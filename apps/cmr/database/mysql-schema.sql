@@ -967,6 +967,7 @@ CREATE TABLE IF NOT EXISTS `access_site_sessions` (
   `created_at` BIGINT NOT NULL,
   `last_seen` BIGINT NOT NULL,
   `expires_at` BIGINT NOT NULL,
+  `remembered` BIGINT NOT NULL DEFAULT 0,
   PRIMARY KEY (`token_hash`),
   FOREIGN KEY (`user_id`) REFERENCES `access_users` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_bin;

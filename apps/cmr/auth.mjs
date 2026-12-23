@@ -25,7 +25,7 @@ function validatedProfile(b){
   if(!['admin','operator'].includes(b.role))fail('Perfil de usuario no válido.');return{name,username,role:b.role};
 }
 async function passwordHash(password){if(typeof password!=='string'||password.length<10||password.length>128)fail('La contraseña debe tener entre 10 y 128 caracteres.');const salt=randomBytes(16).toString('hex'),hash=(await derive(password,salt,64,costs)).toString('hex');return{salt,hash};}
-export async function createUser(db,b,actor=null,setup=false,siteOnly=false){
+export async function createUser(db,b,actor=null,setup=false,siteOnly=false,configure=null){
   if(setup&&!needsSetup(db))fail('El administrador inicial ya fue creado.',409);
   const profile=validatedProfile({...b,role:setup?'admin':b.role}),secret=await passwordHash(b.password);
   return transaction(db,()=>{
@@ -33,10 +33,11 @@ export async function createUser(db,b,actor=null,setup=false,siteOnly=false){
     const id=Number(db.prepare('INSERT INTO users(name,username,password_hash,password_salt,role,created_at,audit_key) VALUES(?,?,?,?,?,?,?)').run(profile.name,profile.username,secret.hash,secret.salt,profile.role,new Date().toISOString(),randomBytes(16).toString('hex')).lastInsertRowid);
     if(siteOnly)db.prepare('INSERT INTO site_only(user_id) VALUES(?)').run(id);
     const user=publicUser(db.prepare('SELECT * FROM users WHERE id=?').get(id));
+    configure?.(user);
     audit(db,actor||user,setup?'setup_admin':'create_user','user',id,`${setup?'Creó el administrador inicial':'Creó el usuario'} ${user.name} (@${user.username})`,{role:user.role});return user;
   });
 }
-export async function editUser(db,id,b,actor){
+export async function editUser(db,id,b,actor,configure=null){
   const current=db.prepare('SELECT * FROM users WHERE id=?').get(Number(id));if(!current)fail('Usuario no encontrado.',404);
   if(typeof b.active!=='boolean')fail('Indica si el acceso está activo.');
   const profile=validatedProfile(b),active=b.active?1:0,secret=b.password?await passwordHash(b.password):null;
@@ -46,9 +47,10 @@ export async function editUser(db,id,b,actor){
     db.prepare('UPDATE users SET name=?,username=?,role=?,active=?,password_hash=?,password_salt=? WHERE id=?').run(profile.name,profile.username,profile.role,active,secret?.hash||current.password_hash,secret?.salt||current.password_salt,current.id);
     if(secret||!active||current.role!==profile.role||current.username!==profile.username){
       db.prepare('DELETE FROM sessions WHERE user_id=?').run(current.id);
-      if(db.prepare("SELECT 1 FROM sqlite_master WHERE type='table' AND name='site_sessions'").get())
+      if(db.prepare('PRAGMA table_info(site_sessions)').all().length)
         db.prepare('DELETE FROM site_sessions WHERE user_id=?').run(current.id);
     }
+    configure?.(publicUser(db.prepare('SELECT * FROM users WHERE id=?').get(current.id)));
     const changes=['name','username','role','active'].filter(k=>current[k]!==({...profile,active})[k]);if(secret)changes.push('password_reset');
     audit(db,actor,'update_user','user',id,`Actualizó el usuario ${profile.name} (@${profile.username})`,{changes,role:profile.role,active:Boolean(active),sessions_revoked:Boolean(secret||!active||current.role!==profile.role||current.username!==profile.username)});
     return publicUser(db.prepare('SELECT * FROM users WHERE id=?').get(current.id));

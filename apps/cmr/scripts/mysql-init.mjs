@@ -10,6 +10,8 @@ const connection=await mysql.createConnection(mysqlConfig());
 try{
   const sql=readFileSync(new URL('../database/mysql-schema.sql',import.meta.url),'utf8').replace(/^--.*$/gm,'');
   for(const statement of sql.split(';').map(s=>s.trim()).filter(Boolean))await connection.query(statement);
+  const [sessionFlag]=await connection.query("SHOW COLUMNS FROM access_site_sessions LIKE 'remembered'");
+  if(!sessionFlag.length)await connection.query("ALTER TABLE access_site_sessions ADD COLUMN remembered BIGINT NOT NULL DEFAULT 0");
   // Add the waitlist category to installations created before this field existed.
   for(const prefix of ['real','demo']){
     const table=prefix+'_medita_moksha_waitlist';
